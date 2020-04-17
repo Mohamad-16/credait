@@ -3,9 +3,13 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+  host: 'https://kapi.credait.com',
+  envName: 'prod',
+  digits : 'nqw90zJNzkZY9boGzEQ56jVvP',
+  osType : 'WEB',
+  platform : 'WEB'
 };
-
 /*
  * For easier debugging in development mode, you can import the following file
  * to ignore zone related error stack frames such as `zone.run`, `zoneDelegate.invokeTask`.

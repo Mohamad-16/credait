@@ -1,0 +1,11 @@
+{
+  "GENERAL": {
+    "EMAIL": "Email",
+    "PASS": "Password"
+  },
+  "LOGIN": {
+    "TITLE": "LOGIN",
+    "FORGOT": "Forgot Password",
+    "SIGNIN": "Sign In"
+  }
+}

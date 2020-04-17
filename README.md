@@ -1,3 +1,9 @@
+# Useful tips
+==============
+Sample test user > 9999912345 12345678 a@b.com
+
+
+
 # Webapp
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 10.0.0-next.0.
