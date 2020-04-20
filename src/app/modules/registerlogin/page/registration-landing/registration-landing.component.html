@@ -1,0 +1,16 @@
+<div class="flex-container fHeight"
+     fxLayout="row"
+     fxLayout.sm="column"
+     fxLayout.xs="column"
+     fxLayoutAlign="center center"
+     fxLayoutAlign.xs="start"
+     fxLayoutAlign.sm="start"
+     >
+    <div class="flex-item" fxFlex fxFlex.md="50%" fxFlex.sm="100%" fxFlex.xs="100%" >
+        <app-sign-mobile ></app-sign-mobile>
+        <app-registration class="mobileHide"></app-registration>
+    </div>
+    <div class="flex-item mobileHide" fxFlex  fxFlex.md="50%" fxFlex.sm="100%" fxFlex.xs="100%" fxFlexOffset.gt-md="-20%" >
+        <app-landing-page></app-landing-page>
+    </div>
+</div>

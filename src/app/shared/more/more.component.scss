@@ -1,0 +1,110 @@
+.moreStyle{
+  //margin-right: 200px;
+  font-family: 'Roboto', sans-serif;
+  word-spacing: 30px !important;
+  cursor: pointer;
+}
+.material-icons{
+  font-size: 28px !important;
+  color: #999999 !important;
+}
+/*
+.more_one{
+  display: inline-block;
+}
+.more_two{
+  display: inline-block;
+  select{
+    background-color: white !important;
+    border: none;
+    height: 32px !important;
+    border-bottom: 1px solid #dadada;
+  }
+  option{
+    background-color: white !important;
+    //height: 1em !important;
+    padding: 4px 4px 4px 4px;
+
+  }
+}
+.ng2dropdown{
+  width: 20px;
+}
+*/
+
+
+@media (max-width: 599px) {
+  .video{
+    width: 100%;
+    iframe {
+      width: 400px;
+    }
+  }
+  .moreStyle{
+    display: flex !important;
+  }
+
+}
+@media (max-width: 420px) {
+  .video{
+    width: 100%;
+    iframe {
+      height: 260px;
+      width: 300px;
+    }
+  }
+  .moreStyle{
+    display: flex !important;
+  }
+}
+@media (max-width: 768px) {
+  .video{
+    width: 100% !important;
+    iframe {
+      width:100% !important;
+    }
+  }
+  .moreStyle{
+    display: flex !important;
+    a{
+      i{
+        font-size: 24px !important;
+      }
+    }
+    md-icon {
+      font-size: 24px !important;
+    }
+  }
+
+}
+@media (min-width: 960px) and (max-width: 1024px) {
+  iframe{
+    //height: 264px !important;
+  }
+}
+@media (max-width: 375px) {
+  .moreStyle{
+    display: flex !important;
+  }
+  a{
+    i{
+      font-size: 20px !important;
+    }
+  }
+  md-icon{
+    font-size: 20px !important;
+  }
+}
+
+// adding close button for video instructions
+.closeBtn{
+  position: absolute;
+  right: -20px;
+  top: -20px;
+  z-index: 9999999 !important;
+  cursor: pointer;
+  i{
+    color: black;
+    font-size: 40px;
+  }
+}

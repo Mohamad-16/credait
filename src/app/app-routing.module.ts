@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { RegisterLayoutComponent } from './layout/register-layout/register-layout.component';
+import { ContentLayoutComponent } from './layout/content-layout/content-layout.component';
 
 
 const routes: Routes = [
@@ -10,6 +11,12 @@ const routes: Routes = [
     component: RegisterLayoutComponent,
     loadChildren: () =>
       import('./modules/registerlogin/registerlogin.module').then(m => m.RegisterloginModule)
+  },
+  {
+    path: 'profile-setup',
+    component: ContentLayoutComponent,
+    loadChildren: () =>
+      import('./modules/profile-setup/profile-setup.module').then(m => m.ProfileSetupModule)
   },
   // Fallback when no prior routes is matched
   { path: '**', redirectTo: '/registerlogin', pathMatch: 'full' }

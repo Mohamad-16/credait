@@ -1,9 +1,8 @@
-<div class="mat-app-background">
-  <!-- <app-nav></app-nav> -->
-
-    <div class="container">
+<div style="position: relative; top: 72px">
+  <app-toolbar [isShowLogin]="false"></app-toolbar>
+  <div>
       <router-outlet></router-outlet>
-    </div>
-
+  </div>
   <app-footer></app-footer>
 </div>
+

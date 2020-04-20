@@ -1,0 +1,19 @@
+
+.backIcon {
+  position: fixed;
+  top: 73px;
+  left: 2px;
+  button{
+    margin-top: 12px;
+    i{
+      color: #9E9E9E;
+
+    }
+  }
+}
+@media (max-width: 960px){
+  .backIcon {
+    top:78px;
+    position: fixed;
+  }
+}

@@ -1,0 +1,21 @@
+<div class="profileSelection">
+  <div class="profileTag">
+    <header>What Would you like to do first?</header>
+  </div>
+  <div class="profileCatrgory">
+      <a >
+        <button mat-raised-button class="btn-2"  color="primary" (click)="individualProfile()">
+           <span>Register your individual profile</span>
+        </button>
+      </a>
+      <a class="center">
+        <span>or</span>
+      </a>
+      <a style="display: inline-flex;flex-direction: column;">
+        <button mat-raised-button class="btn-2" (click)="companyProfile()">
+          <span>Register your company profile</span>
+        </button>
+        <p disabled class="mt15">(Recruiting is my first priority)</p>
+      </a>
+    </div>
+</div>

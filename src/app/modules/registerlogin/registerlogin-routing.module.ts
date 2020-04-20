@@ -1,12 +1,12 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 
-import { RegisterComponent } from './page/register/register.component';
+import { RegistrationLandingComponent } from './page/registration-landing/registration-landing.component';
 
 const routes: Routes = [
   {
     path: '',
-    component: RegisterComponent
+    component: RegistrationLandingComponent
   }
 ];
 

@@ -6,7 +6,8 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./register-layout.component.scss']
 })
 export class RegisterLayoutComponent implements OnInit {
-
+  isChecked: boolean = true;
+  isCheck: boolean = true;
   constructor() { }
 
   ngOnInit(): void {
