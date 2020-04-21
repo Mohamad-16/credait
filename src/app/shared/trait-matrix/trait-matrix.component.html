@@ -9,15 +9,17 @@
         Chosen order :
       </div>
     </div>
-    <!-- <div class="tm-sorting" dnd-sortable-container [sortableData]="userProfile.traitMatrix">
-      <mat-card *ngFor="let trait of userProfile.traitMatrix; let i=index" dnd-sortable [sortableIndex]="i" >
+    <!-- dnd-sortable-container [sortableData]="userProfile.traitMatrix"
+    dnd-sortable [sortableIndex]="i" -->
+    <div class="tm-sorting" >
+      <mat-card *ngFor="let trait of userProfile.traitMatrix; let i=index"  >
         <i class="material-icons cls" (click)="deleteArr(i,trait)">close</i>
         <span class="numPanel">
           <span>{{i+1}}</span>
         </span>
         <span>{{trait}}</span>
       </mat-card>
-    </div> -->
+    </div>
   <div class="tm-notifi">
     <span *ngIf="showTraitLegend">Rank your top 4 traits - With your 1st choice representing your MOST prominent trait and so on</span>
     <span *ngIf="!showTraitLegend">Rank your candidate's top 4 traits - With your 1st choice representing your MOST prominent trait and so on</span>

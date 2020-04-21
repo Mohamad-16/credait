@@ -34,7 +34,7 @@ import {MatTooltipModule} from '@angular/material/tooltip';
 import { AvailableFlagComponent } from './available-flag/available-flag.component';
 import { MatRadioModule } from '@angular/material/radio';
 import { GooglePlaceModule } from "ngx-google-places-autocomplete";
-
+import {MatChipsModule} from '@angular/material/chips';
 
 
 @NgModule({
@@ -102,7 +102,8 @@ import { GooglePlaceModule } from "ngx-google-places-autocomplete";
     MatCheckboxModule,
     MatRadioModule,
     MatTooltipModule,
-    GooglePlaceModule
+    GooglePlaceModule,
+    MatChipsModule
   ]
 })
 export class SharedModule { }
