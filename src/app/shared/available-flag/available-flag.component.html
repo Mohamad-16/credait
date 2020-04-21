@@ -1,0 +1,154 @@
+<h2 class="fs-title">Choose Your Availability Flag</h2>
+<h6 style="color: red;margin-bottom: 12px;font-size: 14px;font-weight: 400;display: flex;justify-content: center;"><label style="padding-top: 2px;padding-right: 6px">*</label> Marked fields are mandatory</h6>
+<div class="af-main" *ngIf="userProfile">
+
+    <div id="myModal" class="modal" [hidden]='showPopUp'>
+
+        <!-- Modal content -->
+        <div class="modal-content">
+          <div class="warning-txt">REGISTRATION WARNING!</div>
+            <div class="pupup-txt">All 4 steps must be completed in one shot for your profile to become visible for job opportunities. If you quit at any step, you have to start from beginning when you log in again.</div>
+         
+          <span class="close" (click)="closePupup()">Ok</span>
+        </div>
+      
+      </div>
+      
+  <div class="col-xs-12" id="availFlagsComp">
+    <div class="box border rounded-8px box-sd h-200px mb-2 pad ">
+      <div class="items">
+        <div class="col-xs-2 pl-0 text-left">
+          <span class="flagTitle">Full Time (F)</span>
+        </div>
+        <div style="display: inline-block;  margin-right: 15px; color: #999;"> :</div>
+        <div class="col-xs-9 pr-0">
+          <mat-radio-group name="fullTime" class="flagitems" [(ngModel)]="userProfile.flag.full">
+            <mat-radio-button color="primary" checked="true" name="fullTime" value="IMMEDIATE" required>
+              <img src="assets/flag_new/F-Green.png" alt="">
+            </mat-radio-button>
+
+            <mat-radio-button  color="primary" name="fullTime" value="AVAIL">
+              <img src="assets/flag_new/F-Yellow.png" alt="">
+            </mat-radio-button>
+
+            <mat-radio-button color="primary" name="fullTime" value="NOTAVAIL">
+              <img src="assets/flag_new/F-Red.png" alt="">
+            </mat-radio-button>
+          </mat-radio-group>
+        </div>
+      </div>
+      <div class="items">
+        <div class="col-xs-2 pl-0 text-left">
+            <span class="flagTitle">Part Time (P) / Internship </span>
+          </div>
+        <div style="display: inline-block;  margin-right: 15px; color: #999;"> :</div>
+        <div class="col-xs-9 pr-0">
+          <mat-radio-group name="partTime" [(ngModel)]="userProfile.flag.part" class="flagitems">
+
+            <mat-radio-button color="primary" checked="true" name="partTime" value="IMMEDIATE">
+              <img src="assets/flag_new/P-Green.png" alt="">
+            </mat-radio-button>
+
+            <mat-radio-button  color="primary" name="partTime" value="AVAIL">
+              <img src="assets/flag_new/P-Yellow.png" alt="">
+            </mat-radio-button>
+
+            <mat-radio-button color="primary" name="partTime" value="NOTAVAIL">
+              <img src="assets/flag_new/P-Red.png" alt="">
+            </mat-radio-button>
+          </mat-radio-group>
+        </div>
+      </div>
+      <div class="items">
+        <div class="col-xs-2 pl-0 text-left">
+          <span  class="flagTitle">Freelance (FL) </span>
+        </div>
+        <div style="display: inline-block; margin-right: 15px; color: #999;"> :</div>
+        <div class="col-xs-9 pr-0">
+          <mat-radio-group name="freelance" required class="flagitems" [(ngModel)]="userProfile.flag.freelance">
+
+            <mat-radio-button color="primary" name="freelance" value="IMMEDIATE">
+              <img src="assets/flag_new/FL-Green.png" alt="">
+            </mat-radio-button>
+
+            <mat-radio-button  color="primary" checked="true" name="freelance" value="AVAIL">
+              <img src="assets/flag_new/FL-Yellow.png" alt="">
+            </mat-radio-button>
+
+            <mat-radio-button color="primary" name="freelance" value="NOTAVAIL">
+              <img src="assets/flag_new/FL-Red.png" alt="">
+            </mat-radio-button>
+
+          </mat-radio-group>
+        </div>
+      </div>
+      <table class="av-footer">
+        <tr>
+          <td>
+            <img src="assets/images/flag.png" alt="">
+            <span>Immediately Available</span>
+            <br>
+            <i>(In less than 2 weeks)</i>
+          </td>
+          <td>
+            <img src="assets/images/flag-copy.png" alt="">
+            <span>Available</span>
+            <br>
+            <i>(After 2 or more weeks)</i>
+          </td>
+          <td>
+            <img src="assets/images/flag-copy-2.png" alt="">
+            <span>Not Available</span>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+  <mat-card class="expirenceCss">
+    <div class="Cardcontainer">
+      <table>
+      <tr>
+        <td style="padding-left: 0px !important; width: 140px !important">
+          <label>Work Experience</label>
+          <div style="display: inline-block; margin-left: 6px; color: #999;">:</div>
+        </td>
+        <mat-radio-group name="expirenceOp" [(ngModel)]="userProfile.experienceLevel" >
+        <td class="fresher">
+          <mat-radio-button color="primary" checked="true" name="expirenceOp" value="FRESHER" style="font-size: 15px;">Fresher
+            <br> <i style="font-size: 11px !important;">(Less than 1 year exp)</i></mat-radio-button>
+        </td>
+        <td class="exp">
+          <mat-radio-button color="primary" name="expirenceOp" value="EXPERIENCED" style="margin-left: 37px;font-size: 15px;">Experienced
+            <br><i style="font-size: 11px !important;">(More than 1 year exp)</i></mat-radio-button>
+        </td>
+        </mat-radio-group>
+      </tr>
+      </table>
+    </div>
+  </mat-card>
+  <mat-card class="expirenceCss" style="display: flex;">
+    <label style="color: red;padding-top: 10px;">*</label>
+    <div class="Cardcontainer">
+      <table>
+      <tr>
+        <td>
+          <label>Current City</label>
+          <div style="display: inline-block; margin-left: 45px; color: #999;">:</div>
+        </td>
+        <td class="loca">
+          <!--<app-googleautocomplete [(location)]="userProfile.location" (change)="locationChanged($event)"></app-googleautocomplete>-->
+          <input type="text" (click)="triggerClick()" required class="location" id="location" style="font-size: 15px;" 
+          (keyup)="isCheckValue()" 
+          [(ngModel)]="userProfile.location"
+           (keyup.enter)="isEnter($event)" 
+           #placesRef="ngx-places"
+           placeholder="Ex : Mumbai" (onAddressChange) = "getAddress($event)" ngx-google-places-autocomplete/>
+        </td>
+      </tr>
+    </table>
+    </div>
+  </mat-card>
+
+  <div class="popupNotifi"></div>
+
+</div>

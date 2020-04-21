@@ -1,17 +1,18 @@
 import { Injectable } from '@angular/core';
-import {Http, Response, Headers, RequestOptions} from "@angular/http";
-import {Observable} from 'rxjs/Rx';
+import { HttpClient } from '@angular/common/http';
 
 
-@Injectable()
+@Injectable({
+  providedIn:'root'
+})
 export class TraitMatrixService {
 
-  constructor(private http:Http){
+  constructor(private http:HttpClient){
   }
-  url = './app/data/traitMatrix.json';
+  url = '../../../data/traitMatrix.json';
 
   getList(){
-    return this.http.get(this.url).map((resp:Response) => resp.json());
+    return this.http.get(this.url)
   }
 
   // deleteList(id:number){

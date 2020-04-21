@@ -4,15 +4,18 @@ import { ProfileSelectionComponent } from './page/profile-selection/profile-sele
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { ProfileSetupRoutingModule } from './profile-setup-routing.module';
+import { ProfileSetupComponent } from './page/profile-setup/profile-setup.component';
+import { MatButtonModule } from '@angular/material/button';
 
 
 
 @NgModule({
-  declarations: [ProfileSelectionComponent],
+  declarations: [ProfileSelectionComponent,ProfileSetupComponent],
   imports: [
     CommonModule,
     FlexLayoutModule,
     SharedModule,
+    MatButtonModule,
     ProfileSetupRoutingModule
   ]
 })

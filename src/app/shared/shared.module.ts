@@ -24,6 +24,16 @@ import { MoreComponent, FillingInstructions } from './more/more.component';
 import { ConfirmDialogComponent } from './confirm-dialog/confirm-dialog.component';
 import {MatMenuModule} from '@angular/material/menu';
 import {MatIconModule} from '@angular/material/icon';
+import { PastCredentialComponent, IndustryDialog, NewFieldAddDialog } from './past-credential/past-credential.component';
+import { FutureCredentialComponent, NewFieldAddDialogFuture, FutureIndustryDialog } from './future-credential/future-credential.component';
+import { DreamCredentialComponent, DreamSubject, NewFieldAddDialogDream } from './dream-credential/dream-credential.component';
+import { TraitMatrixComponent } from './trait-matrix/trait-matrix.component';
+import { SuccessPopupComponent } from './success-popup/success-popup.component';
+import {MatCheckboxModule} from '@angular/material/checkbox';
+import {MatTooltipModule} from '@angular/material/tooltip';
+import { AvailableFlagComponent } from './available-flag/available-flag.component';
+import { MatRadioModule } from '@angular/material/radio';
+import { GooglePlaceModule } from "ngx-google-places-autocomplete";
 
 
 
@@ -39,6 +49,18 @@ import {MatIconModule} from '@angular/material/icon';
     MoreComponent,
     FillingInstructions,
     ConfirmDialogComponent,
+    AvailableFlagComponent,
+    PastCredentialComponent,
+    FutureCredentialComponent,
+    DreamCredentialComponent,
+    TraitMatrixComponent,
+    SuccessPopupComponent,
+    IndustryDialog,
+    NewFieldAddDialog,
+    NewFieldAddDialogFuture,
+    FutureIndustryDialog,
+    DreamSubject,
+    NewFieldAddDialogDream,
     GoBackComponent],
   exports: [FooterComponent,
     ToolbarComponent,
@@ -51,6 +73,16 @@ import {MatIconModule} from '@angular/material/icon';
     MoreComponent,
     ConfirmDialogComponent,
     FillingInstructions,
+    AvailableFlagComponent,
+    PastCredentialComponent,
+    FutureCredentialComponent,
+    DreamCredentialComponent,
+    TraitMatrixComponent,
+    SuccessPopupComponent,
+    IndustryDialog,
+    NewFieldAddDialog,
+    DreamSubject,
+    NewFieldAddDialogDream,
     GoBackComponent],
   imports: [
     CommonModule,
@@ -66,7 +98,11 @@ import {MatIconModule} from '@angular/material/icon';
     FormsModule,
     MatSelectModule,
     MatMenuModule,
-    MatIconModule
+    MatIconModule,
+    MatCheckboxModule,
+    MatRadioModule,
+    MatTooltipModule,
+    GooglePlaceModule
   ]
 })
 export class SharedModule { }

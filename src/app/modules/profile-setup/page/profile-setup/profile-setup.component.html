@@ -1,0 +1,62 @@
+<form id="msform" [hidden]="registrationSpinner">
+  <!-- progressbar -->
+  <ul id="progressbar">
+    <li class="active"></li>
+    <li></li>
+    <li></li>
+    <li></li>
+  </ul>
+  <!-- sections -->
+  <section class="availaBleFlag">
+    <app-available-flag (validatorEmit)="checkLocationValidation($event)" [userProfile]="userProfile" (keydown.enter)="preventPopup($event)"></app-available-flag>
+    <button type="button" style="margin-bottom: 60px;margin-top: 12px"  [ngClass]="availableArrow ? 'isDisableArrow' : ''"
+     mat-raised-button color="primary" [disabled]="availableArrow" class="next" name="next" (click)="setupCategory('Past')">
+      Next
+    </button>
+  </section>
+  <section>
+    <div class="parentCredential">
+      <div class="flex-container"
+           fxLayout="row"
+           fxLayout.xs="column"
+           fxLayout.sm="column"
+           fxLayoutAlign="start start">
+        <div class="flex-item" fxFlex="50%" fxFlex.xs="100%" fxFlex.sm="100%" class="block">
+          <app-past-credential [userProfile]="userProfile" (isOtherField)="isOtherField($event)" (isSuperSkill)="isSuperSkill($event)"  (isPastAvail)="isPastAvailable($event)" (onValidChange)="canGoNext($event)"></app-past-credential>
+        </div>
+        <div class="flex-item" fxFlex="50%" fxFlex.xs="100%" fxFlex.sm="100%" class="block">
+          <app-future-credential [userProfile]="userProfile" [isPast]="isPastAvail"></app-future-credential>
+        </div>
+      </div>
+    </div>
+      <button type="button" style="margin-bottom: 60px;" (click)="setupCategory('Avail')"  mat-raised-button color="primary"  class="previous material-icons"  name="previous">
+        Prev
+      </button>
+      <button type="button" style="margin-bottom: 60px;" [ngClass]="!canEnableNext ? 'isDisableArrow' : ''" mat-raised-button color="primary" (click)="setupCategory('Dream')" [disabled]="!canEnableNext" class="next" name="next">
+        Next
+      </button>
+  </section>
+  <section>
+    <div style="margin-bottom: 20px;" class="dream-credential">
+      <app-dream-credential [userProfile]="userProfile"></app-dream-credential>
+    </div>
+    <button type="button" style="margin-bottom: 60px;" (click)="setupCategory('Past')"  mat-raised-button color="primary"  class="previous material-icons"  name="previous">
+      Prev
+    </button>
+    <button type="button" style="margin-bottom: 60px;" (click)="setupCategory('Trait')"  mat-raised-button color="primary"  class="next material-icons"  name="next">
+      Next
+    </button>
+  </section>
+  <section>
+    <app-trait-matrix [userProfile]="userProfile"></app-trait-matrix>
+    <button type="button" style="margin-bottom: 60px;" (click)="setupCategory('Dream')"  mat-raised-button color="primary"  class="previous material-icons"  name="previous">
+      Prev
+    </button>
+     <!--<i style="color:#3cb54b" class="next material-icons arrow-right" name="next" >keyboard_arrow_right</i>-->
+    <button type="button" style="margin-bottom: 60px;" mat-raised-button color="primary" class="next" id="btn-right" (click)="submitProfile()" name="next" >
+            Submit
+          </button>
+  </section>
+</form>
+
+<app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>

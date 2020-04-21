@@ -15,7 +15,7 @@ import { CountryCodeService } from 'src/app/core/service/country-code.service';
 import { REGEX } from 'src/app/core/service/regex.service';
 import { PrivacyComponent } from 'src/app/shared/privacy/privacy.component';
 import { TermsAndConditionsComponent } from 'src/app/shared/terms-and-conditions/terms-and-conditions.component';
-import { Router } from '@angular/router';
+import { Router, ActivatedRouteSnapshot, ActivatedRoute, NavigationEnd } from '@angular/router';
 declare var $: any;
 
 
@@ -58,6 +58,7 @@ export class RegistrationComponent implements OnInit{
               private spinnerService:SpinnerService,
               // public uiRouter: UIRouter,
               private router : Router,
+              private activeRoute:ActivatedRoute,
               public ErrorshowService:ErrorshowService,
               private countryCode:CountryCodeService) {
     $(window).on('load', function(){
@@ -69,6 +70,7 @@ export class RegistrationComponent implements OnInit{
     }else {
       this.user = new User();
     }
+
     // uiRouter.transitionService.onSuccess({ to: 'login.*' }, transition => {
     //   let uiroute = transition.router.stateService;
     //   let trans= transition;

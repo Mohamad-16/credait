@@ -1,6 +1,7 @@
 import { Component,OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { SharedUserProfile } from 'src/app/core/service/shared-user-profile.service';
+import { Router } from '@angular/router';
 
 
 
@@ -12,7 +13,7 @@ import { SharedUserProfile } from 'src/app/core/service/shared-user-profile.serv
 
 export class ProfileSelectionComponent implements OnInit {
 
-  constructor(private sharedUserProfile : SharedUserProfile){
+  constructor(private router:Router){
   }
 
 
@@ -30,6 +31,7 @@ export class ProfileSelectionComponent implements OnInit {
 
   // uiSref="app.profileSetup"
   individualProfile(){
+    this.router.navigate(['/profile-setup/profile-register'])
     // this.router.stateService.go('app.profileSetup');
   }
   //uiSref="app.CompanyRegistrationComponent"
