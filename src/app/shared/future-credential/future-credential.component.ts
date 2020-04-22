@@ -64,7 +64,7 @@ const eachSeries = require('async/eachSeries')
           </div>
           <app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>
   `,
-  styleUrls: ['./future-credential.component.scss', '../../../assets/bootstrap/bootstrap_used.css']
+  styleUrls: ['./future-credential.component.scss']
 })
 
 export class FutureIndustryDialog implements OnInit{

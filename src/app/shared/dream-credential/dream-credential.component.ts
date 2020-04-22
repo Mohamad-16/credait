@@ -63,7 +63,7 @@ import { ErrorshowService } from '../../core/service/error_show.service';
     </div>
 <app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>
   `,
-  styleUrls: ['./dream-credential.component.scss', '../../../assets/bootstrap/bootstrap_used.css']
+  styleUrls: ['./dream-credential.component.scss']
 })
 export class DreamSubject implements OnInit{
   searchBtn = false;
