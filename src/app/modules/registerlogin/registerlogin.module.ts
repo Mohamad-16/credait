@@ -7,10 +7,8 @@ import { RegistrationComponent } from './components/registration/registration.co
 import { FormsModule } from '@angular/forms';
 import { RegistrationLandingComponent } from './page/registration-landing/registration-landing.component';
 import { FlexLayoutModule } from '@angular/flex-layout';
-import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
-import { NgxIntlTelInputModule } from 'ngx-intl-tel-input';
+import {MatSelectModule} from '@angular/material/select';
 import { AngularMaterialModule } from '../../material.module';
-
 
 @NgModule({
   declarations: [
@@ -25,8 +23,6 @@ import { AngularMaterialModule } from '../../material.module';
     FlexLayoutModule,
     SharedModule,
     FormsModule,
-    BsDropdownModule.forRoot(),
-    NgxIntlTelInputModule,
   ]
 })
 export class RegisterloginModule { }

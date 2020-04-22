@@ -16,8 +16,6 @@ import { REGEX } from 'src/app/core/service/regex.service';
 import { PrivacyComponent } from 'src/app/shared/components/privacy/privacy.component';
 import { TermsAndConditionsComponent } from 'src/app/shared/components/terms-and-conditions/terms-and-conditions.component';
 import { Router, ActivatedRouteSnapshot, ActivatedRoute, NavigationEnd } from '@angular/router';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
-import { SearchCountryField, TooltipLabel, CountryISO } from 'ngx-intl-tel-input';
 declare var $: any;
 
 
@@ -27,19 +25,6 @@ declare var $: any;
   styleUrls: ['./registration.component.scss']
 })
 export class RegistrationComponent implements OnInit{
-
-  separateDialCode = true;
-	SearchCountryField = SearchCountryField;
-	TooltipLabel = TooltipLabel;
-	CountryISO = CountryISO;
-	preferredCountries: CountryISO[] = [CountryISO.UnitedStates, CountryISO.UnitedKingdom];
-	phoneForm = new FormGroup({
-		phone: new FormControl(undefined, [Validators.required])
-	});
-
-	changePreferredCountries() {
-		this.preferredCountries = [CountryISO.India, CountryISO.Canada];
-	}
 
   @Input() user : User;
   selectedDay: any;
@@ -62,7 +47,7 @@ export class RegistrationComponent implements OnInit{
   public localCCode;
   isAutoComplete:boolean=false;
   isReload:boolean=false;
-
+  mobCountryCode;
   otp: string = "123456";  //default OTP
 
   constructor(public dialog: MatDialog, public vcr: ViewContainerRef,
@@ -109,6 +94,7 @@ export class RegistrationComponent implements OnInit{
 
 
   ngOnInit() {
+    this.mobCountryCode="+91"
     // clean cache
     $('#emailId').attr('autocomplete', 'off');
     this.getCountryCode();
