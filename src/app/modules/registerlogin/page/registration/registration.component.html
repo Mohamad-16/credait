@@ -14,21 +14,11 @@
       <!-- <mat-error align="start" *ngIf="errorMap.get('lName')!=null">{{errorMap.get('lName')|translate}}</mat-error> -->
     </mat-form-field>
 
-    <mat-form-field class="fill-12 tt-Cap">
-      <mat-label>Code</mat-label>
-      <mat-select>
-        <mat-option *ngFor="let code of ['+91']" [value]="code" [(ngModel)]="mobCountryCode">
-          {{code}}
-        </mat-option>
-      </mat-select>
+    <mat-form-field class="fill-100">
+      <mat-label>Your Mobile Number</mat-label>
+      <span matPrefix>+91 &nbsp;</span>
+      <input type="tel" name="mobile" [(ngModel)]="user.cntNo" OnlyNumber="true" (keyup)="isAlphabet($event)" placeholder="Your Mobile Number" matInput (blur)="validateRegister(4)">
     </mat-form-field>
-
-      <mat-form-field class="fill-88 tt-Cap">
-        <mat-label>Your Mobile Number</mat-label>
-        <input matInput id="test" name="mobile" OnlyNumber="true" placeholder="Your Mobile Number" (blur)="validateRegister(4)" (keyup)="isAlphabet($event)"
-        [(ngModel)]="user.cntNo">
-        <!-- <mat-error align="start" *ngIf="errorMap.get('lName')!=null">{{errorMap.get('lName')|translate}}</mat-error> -->
-      </mat-form-field>
      <!-- <section class="MblNo">
       <input type="tel" style="width: 100% !important;" OnlyNumber="true" (keyup)="isAlphabet($event)" id="phone"
         name="mobile" [(ngModel)]="user.cntNo" placeholder="Your Mobile Number" (blur)="validateRegister(4)">
