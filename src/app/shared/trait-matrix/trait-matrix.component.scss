@@ -82,12 +82,15 @@
         text-transform: capitalize;
         border: 1px solid rgba(191, 191, 191, 0.35);
         font-weight: bold;
-        span{
+        justify-content: center;
+        display: flex;
+        align-items: center;
+        div{
           color: white !important;
           font-size: 32px;
           position: absolute;
-          top: 9px;
-          left: 18px;
+          // top: 9px;
+          // left: 18px;
         }
 
       }
@@ -164,7 +167,7 @@
   .tm-main .tm-notifi {
     margin: 0;
   }
-  .tm-main .tm-sorting > mat-card span {
+  .tm-main .tm-sorting > mat-card div {
     font-size: 15px;
   }
   .tm-main .tm-panel .traitPanel {
@@ -228,5 +231,11 @@
 
 }
 
+
+
+
+.matCard{
+  padding: 24px;
+}
 
 
