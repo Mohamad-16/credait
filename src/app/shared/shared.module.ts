@@ -35,7 +35,7 @@ import { AvailableFlagComponent } from './available-flag/available-flag.componen
 import { MatRadioModule } from '@angular/material/radio';
 import { GooglePlaceModule } from "ngx-google-places-autocomplete";
 import {MatChipsModule} from '@angular/material/chips';
-
+import {DragDropModule} from '@angular/cdk/drag-drop';
 
 @NgModule({
   declarations: [FooterComponent,
@@ -83,7 +83,8 @@ import {MatChipsModule} from '@angular/material/chips';
     NewFieldAddDialog,
     DreamSubject,
     NewFieldAddDialogDream,
-    GoBackComponent],
+    GoBackComponent,
+    DragDropModule],
   imports: [
     CommonModule,
     MatToolbarModule,
@@ -103,7 +104,8 @@ import {MatChipsModule} from '@angular/material/chips';
     MatRadioModule,
     MatTooltipModule,
     GooglePlaceModule,
-    MatChipsModule
+    MatChipsModule,
+    
   ]
 })
 export class SharedModule { }

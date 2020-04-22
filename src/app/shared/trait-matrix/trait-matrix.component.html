@@ -11,11 +11,11 @@
     </div>
     <!-- dnd-sortable-container [sortableData]="userProfile.traitMatrix"
     dnd-sortable [sortableIndex]="i" -->
-    <div class="tm-sorting" >
-      <mat-card *ngFor="let trait of userProfile.traitMatrix; let i=index"  >
+    <div class="tm-sorting"  cdkDropList  (cdkDropListDropped)="drop($event)">
+      <mat-card  class="matCard" *ngFor="let trait of userProfile.traitMatrix; let i=index"  cdkDrag >
         <i class="material-icons cls" (click)="deleteArr(i,trait)">close</i>
-        <span class="numPanel">
-          <span>{{i+1}}</span>
+        <span  class="numPanel">
+           <div >{{i+1}}</div>
         </span>
         <span>{{trait}}</span>
       </mat-card>
