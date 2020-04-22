@@ -16,6 +16,8 @@ import { REGEX } from 'src/app/core/service/regex.service';
 import { PrivacyComponent } from 'src/app/shared/privacy/privacy.component';
 import { TermsAndConditionsComponent } from 'src/app/shared/terms-and-conditions/terms-and-conditions.component';
 import { Router, ActivatedRouteSnapshot, ActivatedRoute, NavigationEnd } from '@angular/router';
+import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { SearchCountryField, TooltipLabel, CountryISO } from 'ngx-intl-tel-input';
 declare var $: any;
 
 
@@ -25,6 +27,19 @@ declare var $: any;
   styleUrls: ['./registration.component.scss']
 })
 export class RegistrationComponent implements OnInit{
+
+  separateDialCode = true;
+	SearchCountryField = SearchCountryField;
+	TooltipLabel = TooltipLabel;
+	CountryISO = CountryISO;
+	preferredCountries: CountryISO[] = [CountryISO.UnitedStates, CountryISO.UnitedKingdom];
+	phoneForm = new FormGroup({
+		phone: new FormControl(undefined, [Validators.required])
+	});
+
+	changePreferredCountries() {
+		this.preferredCountries = [CountryISO.India, CountryISO.Canada];
+	}
 
   @Input() user : User;
   selectedDay: any;
@@ -92,25 +107,26 @@ export class RegistrationComponent implements OnInit{
     // this.state = this.trans.router.stateService;
   }
 
+
   ngOnInit() {
     // clean cache
     $('#emailId').attr('autocomplete', 'off');
     this.getCountryCode();
     const input = $("#phone");
-    input.intlTelInput({
-      initialCountry: "auto",
-      autoHideDialCode: false,
-      separateDialCode: true,
-      formatOnDisplay: true,
-      nationalMode: false,
-      allowDropdown: true,
-      geoIpLookup: function(callback) {
-        $.get("https://ipinfo.io", function() {}, "jsonp").always(function(resp) {
-          const countryCode = (resp && resp.country) ? resp.country : "";
-          callback(countryCode);
-        });
-      },
-    });
+    // input.intlTelInput({
+    //   initialCountry: "auto",
+    //   autoHideDialCode: false,
+    //   separateDialCode: true,
+    //   formatOnDisplay: true,
+    //   nationalMode: false,
+    //   allowDropdown: true,
+    //   geoIpLookup: function(callback) {
+    //     $.get("https://ipinfo.io", function() {}, "jsonp").always(function(resp) {
+    //       const countryCode = (resp && resp.country) ? resp.country : "";
+    //       callback(countryCode);
+    //     });
+    //   },
+    // });
   }
 
   getRegisterDetail(response: any): User {
