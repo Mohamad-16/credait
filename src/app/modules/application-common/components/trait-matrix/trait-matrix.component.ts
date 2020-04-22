@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 declare var $:any;
 
 import * as _ from 'underscore';
-import {App} from "../../app.common";
+import {App} from "../../../../app.common";
 import { AccountServices } from 'src/app/core/service/account.services';
 import { TraitMatrixService } from 'src/app/core/service/trait-matrix/trait-matrix.service';
 import {CdkDragDrop, moveItemInArray} from '@angular/cdk/drag-drop';

@@ -4,19 +4,24 @@ import { AngularMaterialModule } from './material.module';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { HeaderComponent } from './layout/header/header.component';
 import { ContentLayoutComponent } from './layout/content-layout/content-layout.component';
 import { RegisterLayoutComponent } from './layout/register-layout/register-layout.component';
 import { SharedModule } from './shared/shared.module';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { TokenInterceptor } from './core/interceptor/token.interceptor';
+import { FooterComponent } from './layout/footer/footer.component';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { ToolbarComponent } from './layout/toolbar/toolbar.component';
+import { FlexLayoutModule } from '@angular/flex-layout';
 
 @NgModule({
   declarations: [
     AppComponent,
-    HeaderComponent,
     ContentLayoutComponent,
-    RegisterLayoutComponent
+    RegisterLayoutComponent,
+    FooterComponent,
+    ToolbarComponent,
+  
   ],
   imports: [
     BrowserModule,
@@ -25,7 +30,9 @@ import { TokenInterceptor } from './core/interceptor/token.interceptor';
     AppRoutingModule,
     SharedModule,
     BrowserAnimationsModule,
-    AngularMaterialModule
+    AngularMaterialModule,
+    FontAwesomeModule,
+    FlexLayoutModule
   ],
   providers: [{
     provide:HTTP_INTERCEPTORS,

@@ -1,8 +1,7 @@
 import {Component, OnInit, Input, EventEmitter, Output,ChangeDetectionStrategy,ElementRef, ViewChild} from '@angular/core';
-import {App} from "../../app.common";
-import { on } from 'cluster';
-import { SharedUserProfile } from '../../core/service/shared-user-profile.service';
 import { GooglePlaceDirective } from 'ngx-google-places-autocomplete';
+import { SharedUserProfile } from 'src/app/core/service/shared-user-profile.service';
+
 declare var $: any;
 declare var jQuery: any;
 

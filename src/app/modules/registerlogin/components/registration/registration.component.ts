@@ -13,8 +13,8 @@ import { ErrorshowService } from '../../../../core/service/error_show.service';
 import { SharedUserProfile } from 'src/app/core/service/shared-user-profile.service';
 import { CountryCodeService } from 'src/app/core/service/country-code.service';
 import { REGEX } from 'src/app/core/service/regex.service';
-import { PrivacyComponent } from 'src/app/shared/privacy/privacy.component';
-import { TermsAndConditionsComponent } from 'src/app/shared/terms-and-conditions/terms-and-conditions.component';
+import { PrivacyComponent } from 'src/app/shared/components/privacy/privacy.component';
+import { TermsAndConditionsComponent } from 'src/app/shared/components/terms-and-conditions/terms-and-conditions.component';
 import { Router, ActivatedRouteSnapshot, ActivatedRoute, NavigationEnd } from '@angular/router';
 declare var $: any;
 
