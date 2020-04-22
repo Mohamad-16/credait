@@ -9,6 +9,7 @@ import { MatDialogRef, MatDialog } from '@angular/material/dialog';
 // import {MdDialog, MdDialogConfig, MdDialogRef} from "@angular/material";
 // import { DomSanitizer, SafeResourceUrl, SafeUrl} from '@angular/platform-browser';
 import { ConfirmDialogService } from '../../core/service/confirm-dialog.service';
+import { Router } from '@angular/router';
 
 declare var $:any;
 
@@ -57,6 +58,7 @@ export class MoreComponent {
     constructor(
               public dialog:MatDialog,
               // public transitionService: TransitionService,
+              private router:Router,
               private dialogsService: ConfirmDialogService,
               public vcr: ViewContainerRef, private location: PlatformLocation) {
       location.onPopState(() => {
@@ -184,6 +186,7 @@ export class MoreComponent {
           .subscribe(res => {
             if(res){
               localStorage.clear();
+              this.router.navigate(['/registerlogin']);
               // this.stateService.go('login.Home');
             }
           });

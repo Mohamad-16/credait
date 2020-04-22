@@ -7,7 +7,7 @@ declare var $:any;
 @Component({
   selector: 'app-privacy',
   templateUrl: './privacy.component.html',
-  styleUrls: ['./privacy.component.scss','../../../assets/bootstrap/bootstrap.css', '../../../assets/base/wave3.scss']
+  styleUrls: ['./privacy.component.scss']
 })
 export class PrivacyComponent implements OnInit {
   isShowNoLogin:boolean;

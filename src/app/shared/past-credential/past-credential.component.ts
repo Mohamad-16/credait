@@ -72,7 +72,7 @@ import { AccountServices } from 'src/app/core/service/account.services';
       </div>
       <app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>
   `,
-  styleUrls: ['./past-credential.component.scss', '../../../assets/bootstrap/bootstrap_used.css'],
+  styleUrls: ['./past-credential.component.scss'],
 
 
 })
