@@ -105,7 +105,7 @@ import {DragDropModule} from '@angular/cdk/drag-drop';
     MatTooltipModule,
     GooglePlaceModule,
     MatChipsModule,
-    DragDropModule
+    
   ]
 })
 export class SharedModule { }
