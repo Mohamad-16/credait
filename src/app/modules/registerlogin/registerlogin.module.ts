@@ -22,7 +22,7 @@ import { AngularMaterialModule } from '../../material.module';
     RegisterLoginRoutingModule,
     FlexLayoutModule,
     SharedModule,
-    FormsModule,
+    FormsModule
   ]
 })
 export class RegisterloginModule { }
