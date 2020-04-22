@@ -7,7 +7,6 @@ import { RegistrationComponent } from './components/registration/registration.co
 import { FormsModule } from '@angular/forms';
 import { RegistrationLandingComponent } from './page/registration-landing/registration-landing.component';
 import { FlexLayoutModule } from '@angular/flex-layout';
-import {MatSelectModule} from '@angular/material/select';
 import { AngularMaterialModule } from '../../material.module';
 
 @NgModule({
