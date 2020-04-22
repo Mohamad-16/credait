@@ -13,8 +13,8 @@ import {MatRadioModule} from '@angular/material/radio';
 import { RegistrationLandingComponent } from './page/registration-landing/registration-landing.component';
 import {MatTooltipModule} from '@angular/material/tooltip';
 import { FlexLayoutModule } from '@angular/flex-layout';
-
-
+import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
+import { NgxIntlTelInputModule } from 'ngx-intl-tel-input';
 
 
 @NgModule({
@@ -34,7 +34,9 @@ import { FlexLayoutModule } from '@angular/flex-layout';
     MatCardModule,
     FormsModule,
     MatRadioModule,
-    MatTooltipModule
+    MatTooltipModule,
+    BsDropdownModule.forRoot(),
+    NgxIntlTelInputModule,
   ]
 })
 export class RegisterloginModule { }
