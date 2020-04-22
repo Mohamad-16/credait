@@ -1,6 +1,5 @@
 import {Component, OnInit, Input, EventEmitter, Output,ChangeDetectionStrategy,ElementRef, ViewChild} from '@angular/core';
 import { GooglePlaceDirective } from 'ngx-google-places-autocomplete';
-import { SharedUserProfile } from 'src/app/core/service/shared-user-profile.service';
 
 declare var $: any;
 declare var jQuery: any;
@@ -19,7 +18,7 @@ export class AvailableFlagComponent implements OnInit {
   userProfile : any;
   flag=false;
   @ViewChild("placesRef") placesRef : GooglePlaceDirective;
-  constructor(private sharedProfile: SharedUserProfile,private element: ElementRef) {
+  constructor(private element: ElementRef) {
    }
 
   ngOnInit() {

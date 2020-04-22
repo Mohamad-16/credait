@@ -15,11 +15,11 @@ import {App} from "../../../../app.common";
 import * as waterfall from 'async/waterfall';
 import * as eachSeries from 'async/eachSeries';
 import { MatDialogRef, MatDialog } from '@angular/material/dialog';
-import { ErrorshowService } from 'src/app/core/service/error_show.service';
-import { MESSAGES, snakBarTimeOut } from 'src/app/app.constants';
-import { SharedUserProfile } from 'src/app/core/service/shared-user-profile.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { AccountServices } from 'src/app/core/service/account.services';
+import { ErrorshowService } from 'src/app/data/service/error_show.service';
+import { AccountServices } from 'src/app/data/service/account.services';
+import { MESSAGES, snakBarTimeOut } from 'src/app/app.constants';
+import { SharedUserProfile } from 'src/app/data/service/shared-user-profile.service';
 
 @Component({
   selector: 'industry',

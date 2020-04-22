@@ -1,21 +1,21 @@
 import {Component, OnInit, ViewContainerRef, Input, EventEmitter, AfterViewInit} from '@angular/core';
-import { UserServices } from 'src/app/core/service/user.services';
-import { User } from 'src/app/core/service/DTOs/user';
-import { UserProfile } from 'src/app/core/service/DTOs/profile';
-import { SpinnerService } from 'src/app/core/service/spinner.service';
 import { App } from 'src/app/app.common';
-import { MapService } from 'src/app/core/service/map.service';
 import { Utils } from 'src/app/utils/Utils';
 import { MESSAGES } from 'src/app/app.constants';
 import { ValidationHelper } from 'src/app/utils/validation-helper';
 import { MatDialog } from '@angular/material/dialog';
-import { ErrorshowService } from '../../../../core/service/error_show.service';
-import { SharedUserProfile } from 'src/app/core/service/shared-user-profile.service';
-import { CountryCodeService } from 'src/app/core/service/country-code.service';
-import { REGEX } from 'src/app/core/service/regex.service';
 import { PrivacyComponent } from 'src/app/shared/components/privacy/privacy.component';
 import { TermsAndConditionsComponent } from 'src/app/shared/components/terms-and-conditions/terms-and-conditions.component';
 import { Router, ActivatedRouteSnapshot, ActivatedRoute, NavigationEnd } from '@angular/router';
+import { User } from 'src/app/data/service/DTOs/user';
+import { UserProfile } from 'src/app/data/service/DTOs/profile';
+import { UserServices } from 'src/app/data/service/user.services';
+import { SharedUserProfile } from 'src/app/data/service/shared-user-profile.service';
+import { SpinnerService } from 'src/app/data/service/spinner.service';
+import { CountryCodeService } from 'src/app/data/service/country-code.service';
+import { MapService } from 'src/app/data/service/map.service';
+import { REGEX } from 'src/app/data/service/regex.service';
+import { ErrorshowService } from '../../../../data/service/error_show.service';
 declare var $: any;
 
 

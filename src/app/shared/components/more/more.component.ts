@@ -8,8 +8,8 @@ import { MatDialogRef, MatDialog } from '@angular/material/dialog';
 // import {ConfirmDialogService} from "../../services/confirm-dialog.service";
 // import {MdDialog, MdDialogConfig, MdDialogRef} from "@angular/material";
 // import { DomSanitizer, SafeResourceUrl, SafeUrl} from '@angular/platform-browser';
-import { ConfirmDialogService } from '../../../core/service/confirm-dialog.service';
 import { Router } from '@angular/router';
+import { ConfirmDialogService } from 'src/app/data/service/confirm-dialog.service';
 
 declare var $:any;
 

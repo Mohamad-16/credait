@@ -1,7 +1,5 @@
 import {Component, OnInit, ViewContainerRef, Input, ViewChild} from '@angular/core';
-import { UserProfile } from 'src/app/core/service/DTOs/profile';
 import { MatDialogRef, MatDialog } from '@angular/material/dialog';
-import { UserServices } from 'src/app/core/service/user.services';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { App } from 'src/app/app.common';
 import { MESSAGES, snakBarTimeOut } from 'src/app/app.constants';
@@ -19,8 +17,10 @@ import { MESSAGES, snakBarTimeOut } from 'src/app/app.constants';
 // import {MdSnackBar} from '@angular/material';
 // import { MESSAGES, snakBarTimeOut } from '../../app.constants'
 // import {ErrorshowService} from "../../services/error_show.service";
-import { ErrorshowService } from '../../../../core/service/error_show.service';
 import { SuccessPopupComponent } from 'src/app/shared/components/success-popup/success-popup.component';
+import { UserProfile } from 'src/app/data/service/DTOs/profile';
+import { UserServices } from 'src/app/data/service/user.services';
+import { ErrorshowService } from '../../../../data/service/error_show.service';
 
 declare var $: any;
 

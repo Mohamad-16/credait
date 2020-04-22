@@ -1,13 +1,13 @@
 import { Component, OnInit, ViewContainerRef, Input } from '@angular/core';
 import { MatDialogRef, MatDialog } from '@angular/material/dialog';
-import { AccountServices } from 'src/app/core/service/account.services';
 import { MESSAGES, snakBarTimeOut } from 'src/app/app.constants';
-import { SharedUserProfile } from 'src/app/core/service/shared-user-profile.service';
-import { Future } from 'src/app/core/service/DTOs/common';
-import { ErrorshowService } from '../../../../core/service/error_show.service';
 
 import * as _ from 'underscore'
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { AccountServices } from 'src/app/data/service/account.services';
+import { SharedUserProfile } from 'src/app/data/service/shared-user-profile.service';
+import { Future } from 'src/app/data/service/DTOs/common';
+import { ErrorshowService } from '../../../../data/service/error_show.service';
 const waterfall = require('async/waterfall')
 const eachSeries = require('async/eachSeries')
 
