@@ -20,7 +20,7 @@ import { MESSAGES, snakBarTimeOut } from 'src/app/app.constants';
 // import { MESSAGES, snakBarTimeOut } from '../../app.constants'
 // import {ErrorshowService} from "../../services/error_show.service";
 import { ErrorshowService } from '../../../../core/service/error_show.service';
-import { SuccessPopupComponent } from 'src/app/shared/success-popup/success-popup.component';
+import { SuccessPopupComponent } from 'src/app/shared/components/success-popup/success-popup.component';
 
 declare var $: any;
 

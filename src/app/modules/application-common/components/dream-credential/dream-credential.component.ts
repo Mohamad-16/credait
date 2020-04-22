@@ -1,14 +1,14 @@
 import { Component, OnInit, ViewContainerRef, Input } from '@angular/core';
 
 import * as _ from 'underscore';
-import {App} from "../../app.common";
+import {App} from "../../../../app.common";
 import * as waterfall from 'async/waterfall';
 import * as eachSeries from 'async/eachSeries';
 import { AccountServices } from 'src/app/core/service/account.services';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MESSAGES, snakBarTimeOut } from 'src/app/app.constants';
 import { MatDialogRef, MatDialog, MatDialogConfig } from '@angular/material/dialog';
-import { ErrorshowService } from '../../core/service/error_show.service';
+import { ErrorshowService } from '../../../../core/service/error_show.service';
 
 @Component({
   selector: 'Subject',

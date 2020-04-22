@@ -10,7 +10,7 @@ import { Component, OnInit, ViewContainerRef, Input, ViewChild, Output, EventEmi
 // import { MESSAGES, snakBarTimeOut } from "../../app.constants";
 
 import * as _ from 'underscore';
-import {App} from "../../app.common";
+import {App} from "../../../../app.common";
 // import {ErrorshowService} from "../../services/error_show.service";
 import * as waterfall from 'async/waterfall';
 import * as eachSeries from 'async/eachSeries';

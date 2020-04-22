@@ -5,7 +5,7 @@ import { FlexLayoutModule } from '@angular/flex-layout';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { ProfileSetupRoutingModule } from './profile-setup-routing.module';
 import { ProfileSetupComponent } from './page/profile-setup/profile-setup.component';
-import { MatButtonModule } from '@angular/material/button';
+import { ApplicationCommonModule } from '../application-common/application-common.module';
 
 
 
@@ -15,7 +15,7 @@ import { MatButtonModule } from '@angular/material/button';
     CommonModule,
     FlexLayoutModule,
     SharedModule,
-    MatButtonModule,
+    ApplicationCommonModule,
     ProfileSetupRoutingModule
   ]
 })
