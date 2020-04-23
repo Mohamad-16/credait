@@ -3,6 +3,13 @@
   font-family: 'Roboto', sans-serif;
   word-spacing: 30px !important;
   cursor: pointer;
+  display: flex;
+  width: 110px;
+  justify-content: space-between;
+  position: relative;
+  left: 60px;
+  top: 15px;
+
 }
 .material-icons{
   font-size: 28px !important;
