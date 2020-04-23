@@ -35,6 +35,7 @@ export class ProfileSelectionComponent implements OnInit {
   }
   //uiSref="app.CompanyRegistrationComponent"
   companyProfile(){
+    this.router.navigate(['/profile-setup/company-register'])
     // this.router.stateService.go('app.CompanyRegistrationComponent');
   }
 }

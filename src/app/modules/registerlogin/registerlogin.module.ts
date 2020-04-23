@@ -8,12 +8,14 @@ import { FormsModule } from '@angular/forms';
 import { RegistrationLandingComponent } from './page/registration-landing/registration-landing.component';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { AngularMaterialModule } from '../../material.module';
+import { RegistrationMobileComponent } from './components/registration-mobile/registration-mobile.component';
 
 @NgModule({
   declarations: [
     RegistrationLandingComponent,
     RegistrationComponent,
-    SignMobileComponent
+    SignMobileComponent,
+    RegistrationMobileComponent
   ],
   imports: [
     CommonModule,

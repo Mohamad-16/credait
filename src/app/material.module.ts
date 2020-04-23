@@ -38,7 +38,8 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
       MatRadioModule,
       MatTooltipModule,
       MatButtonModule,
-      DragDropModule
+      DragDropModule,
+      MatIconModule
    ],
    exports: [
       MatIconModule,
@@ -60,7 +61,8 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
       MatRadioModule,
       MatTooltipModule,
       MatButtonModule,
-      DragDropModule
+      DragDropModule,
+      MatIconModule
    ]
 })
 

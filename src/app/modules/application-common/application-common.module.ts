@@ -9,6 +9,8 @@ import { AngularMaterialModule } from '../../material.module';
 import { SharedModule } from '../../shared/shared.module';
 import { GooglePlaceModule } from 'ngx-google-places-autocomplete';
 import { FlexLayoutModule } from '@angular/flex-layout';
+import { CompanyRegistrationComponent, CompanyRegistrationDialog } from './components/company-registration/company-registration.component';
+import { CredentialsPickerDialogComponent } from './components/credentials-picker-dialog/credentials-picker-dialog.component';
 
 
 
@@ -24,7 +26,10 @@ import { FlexLayoutModule } from '@angular/flex-layout';
     NewFieldAddDialogFuture,
     FutureIndustryDialog,
     DreamSubject,
-    NewFieldAddDialogDream
+    NewFieldAddDialogDream,
+    CompanyRegistrationComponent,
+    CompanyRegistrationDialog,
+    CredentialsPickerDialogComponent
   ],
   exports:[
     AvailableFlagComponent,
@@ -37,7 +42,10 @@ import { FlexLayoutModule } from '@angular/flex-layout';
     NewFieldAddDialogFuture,
     FutureIndustryDialog,
     DreamSubject,
-    NewFieldAddDialogDream
+    NewFieldAddDialogDream,
+    CompanyRegistrationComponent,
+    CompanyRegistrationDialog,
+    CredentialsPickerDialogComponent
   ],
   imports: [
     CommonModule,
