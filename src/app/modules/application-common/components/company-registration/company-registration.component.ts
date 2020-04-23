@@ -161,7 +161,7 @@ export class CompanyRegistrationComponent implements OnInit {
         this.ErrorshowService.Showerror(error.status);
       }
     );
-    $("#phone").intlTelInput("setCountry", this.company.cCode);
+   // $("#phone").intlTelInput("setCountry", this.company.cCode);
 
   }
 
@@ -173,21 +173,21 @@ export class CompanyRegistrationComponent implements OnInit {
     //$(window).on('popstate', self.backKeyHandler);
 
     var input = $("#phone");
-    input.intlTelInput({
-      initialCountry: "auto",
-      autoHideDialCode: false,
-      separateDialCode: true,
-      formatOnDisplay: true,
-      nationalMode: false,
-      allowDropdown: true,
-      placeholderNumberType: "MOBILE",
-      geoIpLookup: function(callback) {
-        $.get("https://ipinfo.io", function() {}, "jsonp").always(function(resp) {
-          var countryCode = (resp && resp.country) ? resp.country : "";
-          callback(countryCode);
-        });
-      },
-    });
+    // input.intlTelInput({
+    //   initialCountry: "auto",
+    //   autoHideDialCode: false,
+    //   separateDialCode: true,
+    //   formatOnDisplay: true,
+    //   nationalMode: false,
+    //   allowDropdown: true,
+    //   placeholderNumberType: "MOBILE",
+    //   geoIpLookup: function(callback) {
+    //     $.get("https://ipinfo.io", function() {}, "jsonp").always(function(resp) {
+    //       var countryCode = (resp && resp.country) ? resp.country : "";
+    //       callback(countryCode);
+    //     });
+    //   },
+    // });
 
   }
   
@@ -222,7 +222,7 @@ export class CompanyRegistrationComponent implements OnInit {
   }
   changeCntNo(){
     var input = $("#phone");
-    var iniCode = input.intlTelInput("getSelectedCountryData");
+    var iniCode// = input.intlTelInput("getSelectedCountryData");
     let localCCode = JSON.parse(JSON.stringify(iniCode));
     this.company.cCode=localCCode.iso2;
     this.company.mbNo = '+' + localCCode.dialCode + this.company.cntNo;
@@ -375,7 +375,7 @@ export class CompanyRegistrationComponent implements OnInit {
 
       var input = $("#phone");
 
-      var iniCode =input.intlTelInput("getSelectedCountryData");
+      var iniCode ;//=input.intlTelInput("getSelectedCountryData");
 
       let localCCode=JSON.parse(JSON.stringify(iniCode));
 
@@ -436,7 +436,7 @@ export class CompanyRegistrationComponent implements OnInit {
       // let locationsArr = this.locations.split(',').map(location => location.trim());
       this.company.locations = this.companyLocationArr;
       var input = $("#phone");
-      var iniCode =input.intlTelInput("getSelectedCountryData");
+      var iniCode ;//=input.intlTelInput("getSelectedCountryData");
       let localCCode=JSON.parse(JSON.stringify(iniCode));
       this.company.cCode=localCCode.iso2;
       // let dialCode = this.allCountries.find( country => country.code == this.company.cCode).dial_code;

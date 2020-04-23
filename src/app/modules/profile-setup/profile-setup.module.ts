@@ -7,13 +7,12 @@ import { ProfileSetupRoutingModule } from './profile-setup-routing.module';
 import { ProfileSetupComponent } from './page/profile-setup/profile-setup.component';
 import { ApplicationCommonModule } from '../application-common/application-common.module';
 import { AngularMaterialModule } from '../../material.module';
-import { CompanyRegistrationPageComponent } from './page/company-registration-page/company-registration-page.component';
-import { MatDialogModule } from '@angular/material/dialog';
+import { MatDialogModule ,MatDialogRef} from '@angular/material/dialog';
 
 
 
 @NgModule({
-  declarations: [ProfileSelectionComponent,ProfileSetupComponent, CompanyRegistrationPageComponent],
+  declarations: [ProfileSelectionComponent,ProfileSetupComponent],
   imports: [
     CommonModule,
     FlexLayoutModule,
@@ -22,6 +21,10 @@ import { MatDialogModule } from '@angular/material/dialog';
     ApplicationCommonModule,
     ProfileSetupRoutingModule,
     AngularMaterialModule
-  ]
+  ],
+  providers:[ {
+    provide: MatDialogRef,
+    useValue: {}
+  }]
 })
 export class ProfileSetupModule { }

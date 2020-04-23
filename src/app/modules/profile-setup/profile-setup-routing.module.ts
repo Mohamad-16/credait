@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { ProfileSelectionComponent } from './page/profile-selection/profile-selection.component';
 import { ProfileSetupComponent } from './page/profile-setup/profile-setup.component';
-import { CompanyRegistrationPageComponent } from './page/company-registration-page/company-registration-page.component';
+import { CompanyRegistrationComponent } from '../application-common/components/company-registration/company-registration.component';
 
 
 const routes: Routes = [
@@ -16,7 +16,7 @@ const routes: Routes = [
   },
   {
     path: 'company-register',
-    component: CompanyRegistrationPageComponent
+    component: CompanyRegistrationComponent
   }
 ];
 

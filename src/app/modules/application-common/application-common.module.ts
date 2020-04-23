@@ -53,6 +53,7 @@ import { CredentialsPickerDialogComponent } from './components/credentials-picke
     SharedModule,
     GooglePlaceModule,
     FlexLayoutModule
-  ]
+  ],
+  entryComponents:[CompanyRegistrationDialog]
 })
 export class ApplicationCommonModule { }
