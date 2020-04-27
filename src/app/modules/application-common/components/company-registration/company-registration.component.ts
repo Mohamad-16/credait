@@ -1,4 +1,4 @@
-import { Component, OnInit ,ViewContainerRef,Input, Output, EventEmitter} from '@angular/core';
+import { Component, OnInit ,ViewContainerRef,Input, Output, EventEmitter,ElementRef} from '@angular/core';
 import { MatDialogRef, MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { Company } from 'src/app/data/service/DTOs/company';
 import { AccountServices } from 'src/app/data/service/account.services';
@@ -93,6 +93,9 @@ export class CompanyRegistrationComponent implements OnInit {
   autocompleteItemsForIndustory: Array<string>;
   autocompleteItemsForSubIndustory: Array <string>;
 
+  @Output() validatorEmit = new EventEmitter();
+  flag=false;
+
   constructor(  public dialog: MatDialog,
                 private companyService: CompanyServices,
                 private accountService: AccountServices,
@@ -105,7 +108,8 @@ export class CompanyRegistrationComponent implements OnInit {
                 private countryCodeService:CountryCodeService,
                 private snackBar:MatSnackBar,
                 // public uiRouter: UIRouter,
-                public ErrorshowService:ErrorshowService
+                public ErrorshowService:ErrorshowService,
+                public element :ElementRef
   ) {
     this.isBusy = true;
     // translate.use('en');
@@ -204,27 +208,30 @@ export class CompanyRegistrationComponent implements OnInit {
     }
   }
   city: String;
-  getAddress(event: any){
-    var address = event['formatted_address'];
-    console.log(this.city);
-    if(address) {
-      this.city = '';
-    }
-    if(this.companyLocationArr){
-      if(this.companyLocationArr && (this.companyLocationArr.indexOf(address) == -1) && (this.companyLocationArr.length < 10)){
-        console.log('city',address)
-        this.companyLocationArr.push(address);
-      } else if(!this.companyLocationArr || !this.companyLocationArr.length){
-        this.companyLocationArr = [];
-        this.companyLocationArr.push(address);
-      }
-    }
-  }
+  // getAddress(event: any){
+  //   var address = event['formatted_address'];
+  //   console.log(this.city);
+  //   if(address) {
+  //     this.city = '';
+  //   }
+  //   if(this.companyLocationArr){
+  //     if(this.companyLocationArr && (this.companyLocationArr.indexOf(address) == -1) && (this.companyLocationArr.length < 10)){
+  //       console.log('city',address)
+  //       this.companyLocationArr.push(address);
+  //     } else if(!this.companyLocationArr || !this.companyLocationArr.length){
+  //       this.companyLocationArr = [];
+  //       this.companyLocationArr.push(address);
+  //     }
+  //   }
+  // }
   changeCntNo(){
     var input = $("#phone");
     var iniCode// = input.intlTelInput("getSelectedCountryData");
-    let localCCode = JSON.parse(JSON.stringify(iniCode));
-    this.company.cCode=localCCode.iso2;
+    // let localCCode = JSON.parse(JSON.stringify(iniCode));
+    // this.company.cCode=localCCode.iso2;
+    this.company.cCode = 'in';
+    let localCCode:any = {};
+     localCCode.dialCode = '91';
     this.company.mbNo = '+' + localCCode.dialCode + this.company.cntNo;
     if(this.phoneValid()) {
       this.isBusy=true;
@@ -363,24 +370,27 @@ export class CompanyRegistrationComponent implements OnInit {
     this.allCountries = this.countryCodeService.countryCodeList();
   }
 
-  isEnter(eve){
+  // isEnter(eve){
     
-  }
+  // }
 
   companyRegistration(){
-    if(this.validateCompany(0)){
+    console.log('location', this.companyLocationArr)
+    // if(this.validateCompany(0)){
       // let locationsArr = this.locations.split(',').map(location=> location.trim());
 
-      this.company.locations = this.companyLocationArr;
+      // this.company.locations = this.companyLocationArr;
 
       var input = $("#phone");
 
       var iniCode ;//=input.intlTelInput("getSelectedCountryData");
 
-      let localCCode=JSON.parse(JSON.stringify(iniCode));
+      // let localCCode=JSON.parse(JSON.stringify(iniCode));
 
-      this.company.cCode=localCCode.iso2;
-
+      // this.company.cCode=localCCode.iso2;
+      this.company.cCode ='in'
+      let localCCode :any ={};
+       localCCode.dialCode ="91";
       // let dialCode = this.allCountries.find( country => country.code == this.company.cCode).dial_code;
 
       let mobileNo = "+" + localCCode.dialCode + this.company.cntNo;
@@ -427,12 +437,13 @@ export class CompanyRegistrationComponent implements OnInit {
           }
         }
       );
-    }
+    // }
   }
 
   updateCompany(){
     // console.log("update company");
-    if(this.validateCompany(0)){
+    // if(this.validateCompany(0)){
+      console.log('location', this.companyLocationArr)
       // let locationsArr = this.locations.split(',').map(location => location.trim());
       this.company.locations = this.companyLocationArr;
       var input = $("#phone");
@@ -454,7 +465,7 @@ export class CompanyRegistrationComponent implements OnInit {
           this.ErrorshowService.Showerror(error.status);
         }
       );
-    }
+    // }
   }
 
   backKeyHandler(){
@@ -708,5 +719,45 @@ export class CompanyRegistrationComponent implements OnInit {
           this.dialogRef =null;
         }
     )
+      }
+
+  getAddress(event: any){
+    var address = event['formatted_address'];
+    this.companyLocationArr.push(address);
+    this.validatorEmit.emit(false);
+    setTimeout(() =>{
+      var fileUpload = $(this.element.nativeElement).find("input[type='text']");
+      this.flag=true;
+      fileUpload.trigger("click");
+    },500)
+  }
+
+  
+  check():void {
+
+  }
+
+  triggerClick(){
+    // alert('click')
+    if(this.flag){
+      this.validatorEmit.emit(false);
+    }else{
+      this.validatorEmit.emit(true); 
+    }
+    
+  }
+
+  isEnter(event){
+    if (event.keyCode == 13) {
+      event.preventDefault();
+    }
+  }
+  isCheckValue(){
+    this.flag = false;
+    if(this.companyLocationArr){
+      // this.validatorEmit.emit(false);
+    }else {
+      this.validatorEmit.emit(true);
+    }
   }
 }

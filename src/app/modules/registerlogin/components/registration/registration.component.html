@@ -43,7 +43,7 @@
         <i style="color:#683091;cursor: pointer;font-size: 12px;">(Why?)</i>
       </span>
     </label>
-    <section class="dob fill-100">
+    <section class="dob fill-100 matSelect">
       <app-date-picker [setDate]="user.dob" (blur)="validateRegister(6)" (select)="onDateSelect($event)">
       </app-date-picker>
       <!-- <span class="dobErrMsg" *ngIf="errorMap.get('dob')!=null">{{errorMap.get('dob')|translate}}</span> -->
@@ -68,4 +68,4 @@
   </div>
 </form>
 
-<app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>
+<app-progress-spinner [spinnerStatus]="isBusy" ></app-progress-spinner>
