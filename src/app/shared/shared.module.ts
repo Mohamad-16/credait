@@ -13,6 +13,7 @@ import { SuccessPopupComponent } from './components/success-popup/success-popup.
 import { AngularMaterialModule } from '../material.module';
 import { LoginComponent } from './components/login/login.component';
 import { MoreComponent, FillingInstructions } from './components/more/more.component';
+import { AlertPopupComponent } from './components/alert-popup/alert-popup.component';
 
 
 @NgModule({
@@ -27,7 +28,8 @@ import { MoreComponent, FillingInstructions } from './components/more/more.compo
     DatePickerComponent,
     ConfirmDialogComponent,
     SuccessPopupComponent,
-    GoBackComponent],
+    GoBackComponent,
+    AlertPopupComponent],
   exports: [
     LoginComponent,
     MoreComponent,
@@ -38,7 +40,7 @@ import { MoreComponent, FillingInstructions } from './components/more/more.compo
     TermsAndConditionsComponent,
     DatePickerComponent,
     ConfirmDialogComponent,
-    SuccessPopupComponent,
+    SuccessPopupComponent,AlertPopupComponent,
     GoBackComponent],
   imports: [
     CommonModule,

@@ -13,7 +13,7 @@ import { ErrorshowService } from '../../../../data/service/error_show.service';
   template: `
     <div class="industry-main">
            <span class="closeBtn" (click)="done()">
-                 <i class="fa fa-times-circle" aria-hidden="true"></i>
+           <img style="width:30px" src="../../../../../assets/images/download.png" alt="">
                 </span>
     <div class="industry-select">
     <span>{{titleName}}</span>
@@ -42,7 +42,9 @@ import { ErrorshowService } from '../../../../data/service/error_show.service';
     <div class="panel-window">
     <mat-card>
     <form action="">
+    <mat-form-field class="mySearch">
     <input matInput name="search" placeholder="Search {{titleName}}" [(ngModel)]="searchText" (input)="search()">
+        </mat-form-field>
 
     <button style="width: 130px;" name="add" md-raised-button color="primary" *ngIf="canShowAdd" (click)="add()">Suggest</button>
     <!-- <span class="msgInitHelp" *ngIf="catagory == 'PSUBJECT'" md-tooltip="Yet you didn't find the match. Try in Passionate activities/sports.">
@@ -239,7 +241,7 @@ export class DreamCredentialComponent implements OnInit {
   public strLength: number = 0;
   public onlyForAutoComplete: boolean = false;
 
-
+  placeHoldersArr:any=["Ex : Cold War, Batman","Ex : Wrestling, Eating","Ex : Obesity, Rape"];
   rawPassionateSubjects: Array<Credential>
   rawPassionateSkills: Array<Credential>
   rawSocialIssues: Array<Credential>
@@ -313,7 +315,9 @@ export class DreamCredentialComponent implements OnInit {
         this.ErrorshowService.Showerror(error.status);
       }
     );
-
+    this.checkLabel(this.userProfile.dreamJob.passionateSubject,0);
+    this.checkLabel(this.userProfile.dreamJob.passionateWork,1);
+    this.checkLabel(this.userProfile.dreamJob.socialIssues,2);
 
   }
 
@@ -487,6 +491,7 @@ export class DreamCredentialComponent implements OnInit {
 
 
   dreamCredential(key) {
+    
     let config = new MatDialogConfig();
     config.viewContainerRef = this.viewContainerRef;
 
@@ -539,6 +544,20 @@ export class DreamCredentialComponent implements OnInit {
     this.dialogRef.afterClosed().subscribe(res => this.dialogRef = null);
   }
 
+  checkLabel(data,i){
+    if(data.length){
+      this.placeHoldersArr[i]='';
+    }
+    else{
+      switch(i){
+        case 0:{this.placeHoldersArr[0]="Ex : Cold War"; break; }
+        case 1:{this.placeHoldersArr[1]="Ex : Wrestling, Eating";break;}
+        case 2:{this.placeHoldersArr[2]="Ex : Obesity, Rape";}
+
+      }
+      
+    }
+  }
   // updateCredentials(Key) {
   //   if (this.userProfile.past && this.userProfile.past.industry) {
   //     //if (this.userProfile.past.industry.length > 0) {

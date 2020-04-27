@@ -1,6 +1,8 @@
 import {Component, OnInit, Input, EventEmitter, Output,ChangeDetectionStrategy,ElementRef, ViewChild} from '@angular/core';
 import { GooglePlaceDirective } from 'ngx-google-places-autocomplete';
-
+import { MatDialogRef, MatDialog } from '@angular/material/dialog';
+import { AlertPopupComponent } from 'src/app/shared/components/alert-popup/alert-popup.component';
+import { App } from 'src/app/app.common';
 declare var $: any;
 declare var jQuery: any;
 
@@ -17,8 +19,9 @@ export class AvailableFlagComponent implements OnInit {
   @Input()
   userProfile : any;
   flag=false;
+  dialogRef: MatDialogRef<AlertPopupComponent>;
   @ViewChild("placesRef") placesRef : GooglePlaceDirective;
-  constructor(private element: ElementRef) {
+  constructor(private element: ElementRef,public dialog:MatDialog) {
    }
 
   ngOnInit() {
@@ -36,20 +39,25 @@ export class AvailableFlagComponent implements OnInit {
 
   //this function used for show popup in registeration page
   popupActivate(){
-    var url = window.location.href;
-    var origin   = window.location.origin; 
+    // var url = window.location.href;
+    // var origin   = window.location.origin; 
 
-    if(origin.includes('localhost')){
-      var hashes = url.split("0/")[1];
-    }else{
-      var hashes = url.split("m/")[1];
-    }
+    // if(origin.includes('localhost')){
+    //   var hashes = url.split("0/")[1];
+    // }else{
+    //   var hashes = url.split("m/")[1];
+    // }
     
-    if(hashes == "profile-setup"){
-      this.showPopUp = false;
-    }else{
-      this.showPopUp = true;
-    }
+    // if(hashes == "profile-setup"){
+    //   this.showPopUp = false;
+    // }else{
+    //   this.showPopUp = true;
+    // }
+    this.dialogRef = this.dialog.open(AlertPopupComponent, {
+      disableClose:true,width:"440px",
+      data: {name: "alertPopup", type: "success"}
+    });
+    const context = this;
   }
 
   closePupup(){

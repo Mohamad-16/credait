@@ -193,7 +193,8 @@ export class ProfileSetupComponent implements OnInit {
       // config.viewContainerRef = this.vcr;
       // config.disableClose = true;
       this.dialogRef = this.dialog.open(SuccessPopupComponent, {
-        disableClose:true
+        disableClose:true,
+        data: {name: "SuccessPopup", type: "success"}
       });
       // this.dialogRef.afterClosed().subscribe(res => this.dialogRef = null);
       const context = this;

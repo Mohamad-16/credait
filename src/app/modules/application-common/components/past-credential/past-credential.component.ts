@@ -26,7 +26,7 @@ import { SharedUserProfile } from 'src/app/data/service/shared-user-profile.serv
   template: `
       <div class="industry-main">
           <span class="closeBtn" (click)="done()">
-              <i class="fa fa-times-circle" aria-hidden="true"></i>
+          <img style="width:30px" src="../../../../../assets/images/download.png" alt="">
           </span>
           <div class="industry-select">
               <span>{{titleName}}</span>
@@ -51,7 +51,9 @@ import { SharedUserProfile } from 'src/app/data/service/shared-user-profile.serv
           <div class="panel-window">
               <mat-card>
                   <form>
+                      <mat-form-field class="mySearch">
                       <input matInput name="search" placeholder="Search {{titleName}}" [(ngModel)]="searchText" (input)="search()">
+                    </mat-form-field>
                       <button name="add" mat-raised-button color="primary" *ngIf="canShowAdd" (click)="add()">Suggest</button>
                       <!--<span class="msgInitHelp" *ngIf="catagory == 'INDUSTRY' || catagory == 'SUBJECTEXPERTISE'" mat-tooltip="Yet you didn't find the match. Try in Subindustry.">
                         <i style="color:#683091;cursor: pointer;font-size: 12px;">Need help?</i>
