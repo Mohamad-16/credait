@@ -14,7 +14,7 @@
     <div class="form-brand" *ngIf="isUpdateCompany">
       <span>Update Company</span>
     </div>
-    <div class="form-container">
+    <div class="form-container ">
       <mat-form-field>
         <mat-label>Your Google Business Link</mat-label>
         <input matInput name="googlelink" [(ngModel)]="company.googleBusinessLink"
@@ -32,7 +32,7 @@
         <!-- <tag-input [placeholder]="''" [secondaryPlaceholder]="'Industry'" [(ngModel)]="company.industry"
           name="compIndustry" [onlyFromAutocomplete]="true" [maxItems]="1" [disabled]="isDisable"
           [modelAsStrings]="true" [displayBy]="'value'" (keypress)="onType($event)"> -->
-          <mat-form-field>
+          <mat-form-field class="wper-100">
             <mat-chip-list #Industry >
               <mat-chip *ngFor="let industry of company.industry" [selectable]="true"
                        [removable]="true" (removed)="company.industry.splice(company.industry.indexOf(industry),1)">
@@ -58,7 +58,7 @@
           [modelAsStrings]="true" [displayBy]="'value'" (keypress)="onType($event)"> -->
           <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForSubIndustory"></tag-input-dropdown>-->
         <!-- </tag-input> -->
-        <mat-form-field>
+        <mat-form-field class="wper-100">
           <mat-chip-list #subIndustry >
             <mat-chip *ngFor="let industry of company.subIndustry" [selectable]="true"
                      [removable]="true" (removed)="company.subIndustry.splice(company.subIndustry.indexOf(industry),1)">
@@ -75,14 +75,29 @@
           <!--<i class="material-icons">more_vert</i>--> Pick
         </button>
       </div>
-      <section class="MblNoCompany">
+      <!-- <section class="MblNoCompany" >
         <section style="width: 100% !important;" [ngClass]="isUpdateCompany ? 'w-400px' : 'inputField' ">
+           -->
+      <mat-form-field class="fill-100" [ngClass]="isUpdateCompany ? 'w-400px' : 'inputField' ">
+      <mat-label>Your Mobile Number</mat-label>
+      <span matPrefix>+91 &nbsp;</span>
+      <input type="tel" id="phone" name="mobile" [(ngModel)]="company.cntNo" OnlyNumber="true" (input)="onMobileChanged()" (keyup)="isAlphabet($event)"  placeholder="Your Mobile Number" matInput >
+    </mat-form-field>
+    <!-- </section>
+      </section> -->
+      <section class="MblNoCompany" style="display: none;">
+        <section style="width: 100% !important;" [ngClass]="isUpdateCompany ? 'w-400px' : 'inputField' ">
+          <!-- <mat-form-field> -->
+          <mat-label>Your Mobile Number</mat-label>
+          <span matPrefix>+91 &nbsp;</span>
           <input type="tel" (keyup)="isAlphabet($event)" OnlyNumber="true" (input)="onMobileChanged()"
             placeholder="Company Mobile Number" [(ngModel)]="company.cntNo" id="phone" name="mobile">
           <!-- <mat-hint align="start" *ngIf="errorMap.get('cMobile')!= null">{{errorMap.get('cMobile')|translate}}</mat-hint> -->
           <!-- <mat-hint align="start" *ngIf="errorMap.get('cMobile')== null" style="color:#683091 !important;">You can add -->
           <!-- only 3 companies without dedicated company mobiles</mat-hint> -->
+     <!-- </mat-form-field> -->
         </section>
+
         <button mat-raised-button color="primary" class="disableBtn" *ngIf="isUpdateCompany"
           [disabled]="mobileNotChanged" (click)="changeCntNo()">Change</button>
       </section>
@@ -100,13 +115,13 @@
             <mat-hint align="start" *ngIf="errorMap.get('cLocation')!=null">{{errorMap.get('cLocation')|translate}}</mat-hint>
           </mat-input>
         </div> -->
-      <div>
-        <mat-form-field>
+      <!-- <div>
+        <mat-form-field class="wper-100">
           <mat-label>Address</mat-label>
           <input matInput name="companyaddress" type="text" [(ngModel)]="company.address" placeholder="Address"
             [disabled]="isDisable">
         </mat-form-field>
-      </div>
+      </div> -->
       <div class="credentialTagInput city_loc">
         <div class="cred-label loc_label">
           <span>City</span>
@@ -115,7 +130,7 @@
           [secondaryPlaceholder]="''" [onlyFromAutocomplete]="true" [editable]="false" [maxItems]="10"
           [removable]="true" [modelAsStrings]="true" [displayBy]="'value'">
         </tag-input> -->
-        <mat-form-field>
+        <mat-form-field class="wper-100" >
           <mat-chip-list #companyLocationArr >
             <mat-chip *ngFor="let industry of companyLocationArr" [selectable]="true"
                      [removable]="true" >
@@ -127,19 +142,25 @@
                    [matChipInputFor]="companyLocationArr">
           </mat-chip-list>
         </mat-form-field>
-        <input flex="100" class="location" id="location" style="font-size: 15px;" [(ngModel)]="city"
+        <!-- <input flex="100" class="location" id="location" style="font-size: 15px;" [(ngModel)]="city"
           placeholder="Ex : Mumbai" (keyup.enter)="isEnter($event)" (setAddress)="getAddress($event)"
-          ng2-google-place-autocomplete />
+          ng2-google-place-autocomplete /> -->
+          <input type="text" (click)="triggerClick()" required class="location" id="location" style="font-size: 15px;" 
+          (keyup)="isCheckValue()" 
+          [(ngModel)]="city"
+           (keyup.enter)="isEnter($event)" 
+           #placesRef="ngx-places"
+           placeholder="Ex : Mumbai" (onAddressChange) = "getAddress($event)" ngx-google-places-autocomplete/>
       </div>
-      <div style="width: 100%;">
-        <mat-form-field>
+      <!-- <div style="width: 100%;">
+        <mat-form-field class="wper-100">
           <mat-label>Company GST Number (For Billing)</mat-label>
           <input matInput name="companygstnumber" type="text" [(ngModel)]="company.gstnumber"
             placeholder="Company GST Number (For Billing)" [disabled]="isDisable">
         </mat-form-field>
-      </div>
+      </div> -->
       <div style="width: 100%;">
-        <mat-form-field>
+        <mat-form-field class="wper-100">
           <mat-label>Company Website (URL)</mat-label>
           <input matInput name="companysite" type="text" [(ngModel)]="company.website"
             placeholder="Company Website (URL)" [disabled]="isDisable">
@@ -147,17 +168,17 @@
         <!--<mat-hint align="start" *ngIf="errorMap.get('cSite')!=null">{{errorMap.get('cSite')|translate}}</mat-hint>-->
       </div>
       <section style="display: flex;flex-direction: row;">
-        <div class="w-48per d-IB">
-          <mat-form-field>
-            <mat-label>Company Website (URL)</mat-label>
+        <div class="wper-50 d-IB">
+          <mat-form-field  class="wper-100">
+            <mat-label>Company Email ID </mat-label>
             <input matInput name="companymail" [(ngModel)]="company.emailId" placeholder="Company Email ID"
               (blur)="validateCompany(7)" [disabled]="isDisable">
             <!-- <mat-hint align="start" *ngIf="errorMap.get('cMail')!=null">{{errorMap.get('cMail')|translate}}</mat-hint> -->
           </mat-form-field>
         </div>
-        <div class="w-48per d-IB">
-          <mat-form-field>
-            <mat-label>Company Website (URL)</mat-label>
+        <div class="wper-50 d-IB">
+          <mat-form-field class="wper-100">
+            <mat-label>Company Landline Number </mat-label>
             <input matInput name="companylandline" (keyup)="isAlphabetLandline($event)" OnlyNumber="true"
               [(ngModel)]="company.landLine" placeholder="Company Landline Number" [disabled]="isDisable">
             <!-- <mat-hint align="start" *ngIf="errorMap.get('cMail')!=null">{{errorMap.get('cMail')|translate}}</mat-hint> -->
@@ -165,6 +186,7 @@
         </div>
       </section>
       <section class="noOfEmp">
+        <mat-form-field class="wper-100">
         <mat-select name="emp" id="empNo" placeholder="Number of Employees" (blur)="validateCompany(8)"
           [(ngModel)]="company.noOfEmployee" [disabled]="isDisable">
           <!--<option class="selectLabel" value="employee"></option>-->
@@ -175,14 +197,19 @@
           <mat-option class="selectLabel" value="250-500">250-500</mat-option>
           <mat-option class="selectLabel" value="500+">500+</mat-option>
         </mat-select>
+        </mat-form-field>
         <!-- <mat-hint align="start" class="errMsgEmp" *ngIf="errorMap.get('empNo')!=null">{{errorMap.get('empNo')|translate}}
         </mat-hint> -->
       </section>
       <div class="agreementCheckBox" *ngIf="!isUpdateCompany">
+        
         <mat-checkbox name="termsAndConditions" [(ngModel)]="isAgreed">
+          <div class="flex flex-wrap">
           I verify that I am the official representative of this company, in line with Credait's
-          <a uiSref="app.terms" style="color:#683091;">terms & conditions, </a>and have the rights to act on behalf of
-          my company in the creation of this page</mat-checkbox>
+          <a routerLink="app.terms" style="color:#683091;">terms & conditions, </a>and have the rights to act on behalf of
+          my company in the creation of this page
+        </div>
+      </mat-checkbox>
         <!-- <mat-hint align="start" class="errMsgCheckBox" *ngIf="errorMap.get('agreement')!=null">
           {{errorMap.get('agreement')|translate}}</mat-hint> -->
       </div>

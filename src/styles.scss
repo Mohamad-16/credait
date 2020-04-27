@@ -1582,5 +1582,7 @@ md-dialog-container{
     color: #000000;
   }
 }
-
-
+  
+.mat-progress-spinner circle, .mat-spinner circle {
+  stroke: #3cb54b !important;
+}

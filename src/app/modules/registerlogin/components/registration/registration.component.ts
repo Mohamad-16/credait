@@ -157,14 +157,15 @@ export class RegistrationComponent implements OnInit{
   }
   registerUser() {
     if(this.validateRegister(0)) {
-      var input = $("#phone"),
-          output = $("#output");
-      var iniCode = input.intlTelInput("getSelectedCountryData");
+      // var input = $("#phone"),
+      //     output = $("#output");
+      // var iniCode = input.intlTelInput("getSelectedCountryData");
 
-      let localCCode = JSON.parse(JSON.stringify(iniCode));
+      // let localCCode = JSON.parse(JSON.stringify(iniCode));
 
-
-      this.user.cCode = localCCode.iso2 || +91;
+      let localCCode:any = {};
+      this.user.cCode = localCCode.iso2 || 'in';
+      localCCode.dialCode  ='91';
 
       this.user.mbNo = '+' + localCCode.dialCode + this.user.cntNo;
       this.isBusy = true;
