@@ -1,0 +1,183 @@
+<!--RECUIRTER INBOX VIEW-->
+<div class="flex-container inboxdetail" fxLayout="row">
+  <div class="flex-item" fxFlex fxFlex.md="50%"  fxFlex.lg="50%">
+    <!--[hidden]="!threadDetail.isOwner" -->
+    <div *ngIf="threadDetail.isOwner" class="flex-item" fxFlex>
+      <div class="inboxIfo">
+        <!--<app-go-back></app-go-back>-->
+        <h2>{{threadDetail.searchData.searchName}}</h2>
+        <div class="detail mb-2">
+          <div class="recuirInbox">
+            <div>
+              <ul>
+                <li *ngFor="let mail of threadDetail.threadValue.values; let i=index"  [style.background-color]="mail.fromUser.id == indexVal ? '#dadada' : ''" (click)="candidateSelected(mail)">
+                  <span *ngIf="mail.isShared" class="capitalize" >{{mail.fromUser.name.firstName}}</span>
+                  <span *ngIf="!mail.isShared">
+                    Candidate {{i+1}}
+                    <br>
+                  <small>C = {{getRoundNumber(mail.credentialsInPercentage)}}% and T = {{getRoundNumber(mail.traitsInPercentage)}}%</small>
+                  </span>
+                  </li>
+              </ul>
+            </div>
+            <div>
+              <div class="userInfo" *ngIf=" userProfile" >
+                <div>
+                  <p [hidden]="!userProfile.name && (!userProfile.name.firstName || !userProfile.name.lastName)">{{userProfile.name.firstName}} {{userProfile.name.lastName}}</p>
+                  <span *ngIf=" userProfile.gender">{{userProfile.gender | lowercase}}</span>
+                </div>
+                <div>
+                  <p [hidden]="!userProfile.location">{{userProfile.location}}</p>
+                  <span *ngIf=" userProfile.dob">{{userProfile.dob | date: 'dd MMM yyyy' }}</span>
+                </div>
+                <div>
+                  <p [hidden]="!userProfile.mbNo">{{userProfile.mbNo}}</p>
+                  <span *ngIf=" userProfile.emailId">{{userProfile.emailId}}</span>
+                </div>
+                <div *ngIf="!userProfile">
+                  <h1>
+                    Not Yet Shared
+                  </h1>
+                </div>
+              </div>
+              <!--<div style="width: 100%; height: 200px;display: flex;flex-direction: column;justify-content: center;" *ngIf="!userProfile" >-->
+                <!--<label style="                -->
+                  <!--line-height: 60px;-->
+                  <!--vertical-align: middle;-->
+                  <!--width: 100%;-->
+                  <!--text-align: center;-->
+                  <!--color: #979797;-->
+                  <!--font-size: medium;-->
+                  <!--display: block;-->
+                  <!--margin-top: 20px;-->
+                <!--">-->
+                  <!--Contact not yet shared.-->
+                <!--</label>-->
+              <!--</div>-->
+              <div class="spinnerStatus" *ngIf="isProfileDetails">
+              <div class="loader">
+                <md-progress-circle color="primary"  mode="indeterminate" [style.width]="'30px'"></md-progress-circle>
+              </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!--Job Request Detail-->
+    <div *ngIf="!threadDetail.isOwner && (threadDetail.threadValue.values[0].docType == 'INVITE')" class="flex-item" fxFlex>
+      <div class="inboxIfo">
+        <h2>{{threadDetail.threadValue.values[0].subject}}</h2>
+        <div class="detail mb-2">
+          <p>{{threadDetail.threadValue.values[0].msg}}</p>
+          <button  md-icon-button [mdMenuTriggerFor]="menu" class="toggleIcon">
+            <md-icon>more_vert</md-icon>
+          </button>
+          <md-menu #menu="mdMenu">
+            <button md-menu-item (click)="changeMind()" [disabled]="threadDetail.threadValue.values[0].inviteStatus != 'NOT_INTERESTED'">
+              <span>Change Mind</span>
+            </button>
+            <button [disabled]="threadDetail.threadValue.values[0].isSpam" md-menu-item (click)="reportSpamPopup()">
+              <span>Report Spam / Abuse</span>
+            </button>
+            <button [disabled]="threadDetail.threadValue.values[0].isBlocked" md-menu-item (click)="blockCompany()" >
+              <span>Block this company</span>
+            </button>
+          </md-menu>
+        </div>
+      </div>
+      <div class="moreOptions">
+        <!--*ngIf="threadDetail && threadDetail.fromUser && (threadDetail.fromUser.name || threadDetail.fromUser.companyName)"-->
+        <div class="col-xs-4">
+          <!--*ngFor="let fromUser of threadDetail.threadValue.values[0].fromUser"-->
+          <span style="display: flex">
+          <p style="display: flex" *ngIf="threadDetail.threadValue.values[0].fromUser.name">From: <span style="display: flex;margin-left: 12px;"> : </span><span style="color: #dadada;margin-left: 12px;">{{threadDetail.threadValue.values[0].fromUser.name.firstName}} {{threadDetail.threadValue.values[0].fromUser.name.lastName}}</span></p>
+          <p *ngIf="threadDetail.threadValue.values[0].fromUser.companyName" class="capitalize"><span style="color: #dadada;">Company Name : </span>{{threadDetail.threadValue.values[0].fromUser.companyName}}</p>
+          </span>
+        </div>
+        <div class="col-xs-8">
+          <h3>Response time left: <span [style.color]="isDiffTime ? '#3cb54b' : '#FF0000'">{{getEndDate(threadDetail.threadValue.values[0].expiryDate | date : 'yyyy MM dd')}}</span></h3>
+          <button md-raised-button class="btn light-green" (click)="shareContactDetail()" [disabled]="threadDetail.threadValue.values[0].inviteStatus == 'SHARED' || threadDetail.threadValue.values[0].inviteStatus == 'NOT_INTERESTED' || threadDetail.threadValue.values[0].inviteStatus == 'SPAM' || threadDetail.threadValue.values[0].inviteStatus == 'BLOCKED'">
+            {{ threadDetail.threadValue.values[0].inviteStatus == 'SHARED' ? 'Shared' : 'Share Contact Details' }}
+          </button>
+          <button md-raised-button class="btn btn-red" (click)="notIntersted()" [disabled]="threadDetail.threadValue.values[0].inviteStatus == 'SHARED' || threadDetail.threadValue.values[0].inviteStatus == 'NOT_INTERESTED' || threadDetail.threadValue.values[0].inviteStatus == 'SPAM' || threadDetail.threadValue.values[0].inviteStatus == 'BLOCKED'">Not Interested</button>
+          <br>
+          <span class="list-no" *ngIf="threadDetail.threadValue.values[0].inviteStatus =='NOT_INTERESTED'">To change your mind, click on options link above</span>
+        </div>
+      </div>
+      <div class="d-flex d-list">
+        <div class="col-xs-12">
+          <ul class="list-unstyled list-no" style="line-height: 26px;">
+            <li>Unless "Share Contact Details" or "Not Interested" is clicked, message will be automatically deleted when response time ends.</li>
+            <li>If a candidate clicks "Not Interested," message will still remain until response time expires. This allows candidate to change their mind. "Change Mind" can be found in more options above.</li>
+            <li>"Change mind" will be applicable only within response time.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+
+    <!--Custom message UI-->
+    <div *ngIf="threadDetail.threadValue.values[0].docType != 'INVITE'" class="flex-item" fxFlex>
+      <div class="inboxIfo">
+        <h2>{{threadDetail.threadValue.values[0].subject}}</h2>
+        <div class="detail mb-2">
+          <p [innerHtml]="threadDetail.threadValue.values[0].msg"></p> 
+        </div>
+      </div>
+      <div class="moreOptions">
+        <!--*ngIf="threadDetail && threadDetail.fromUser && (threadDetail.fromUser.name || threadDetail.fromUser.companyName)"-->
+        <div class="col-xs-4">
+          <!--*ngFor="let fromUser of threadDetail.threadValue.values[0].fromUser"-->
+          <span>
+          <p *ngIf="threadDetail.threadValue.values[0].fromUser.name"><span style="color: #dadada;">From : </span>{{threadDetail.threadValue.values[0].fromUser.name.firstName}} {{threadDetail.threadValue.values[0].fromUser.name.lastName}}</p>
+          <p *ngIf="threadDetail.threadValue.values[0].fromUser.companyName"><span style="color: #dadada;">Company Name : </span>{{threadDetail.threadValue.values[0].fromUser.companyName}}</p>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!--Chat module UI-->
+  <div class="flex-item" fxFlex fxFlex.md="50%" fxFlex.lg="50%" *ngIf="threadDetail.threadValue.values[0].docType == 'INVITE'">
+    <div class="inboxIfo">
+      <h2>Ask Questions</h2>
+      <div class="chatdetail">
+        <div class="chatbox">
+          <div class="msg-details">
+            <ul>
+              <li class="sender">
+                <p *ngFor="let message of chatList">
+                  <b *ngIf="message.fromUser.companyName" [style.color]="ownerId == message.fromUser.id ? '#3db54a' : '#683091'">{{ (ownerId == message.fromUser.id) ? 'You' :message.fromUser.companyName}} :</b>
+                  <!--{{message.fromUser.name.firstName}}-->
+                  <b *ngIf="message.fromUser.name" [style.color]="ownerId == message.fromUser.id ? '#3db54a' : '#683091'">
+                    {{(ownerId == message.fromUser.id) ? 'You' : (threadDetail.isOwner)? 'Candidate' : 'Recruiter'}} :</b>
+                  <span style="word-wrap: break-word;max-width: 100%;">{{message.msg}}</span>
+                </p>
+              </li>
+            </ul>
+            <div class="quesChat" *ngIf="value">
+              <p contenteditable="true" *ngFor="let msg of value" [style.color]="ownerId == message.fromUser.id ? '#3db54a' : '#683091'">
+                <b>You :</b>
+                {{msg}}</p>
+            </div>
+          </div>
+        </div>
+        <div class="msgBox1">
+          <div>
+            <textarea  placeholder="Type Message here" [(ngModel)]="chatMessage" (keyup.enter)="sendNewChat($event)"></textarea>
+          </div>
+          <div class="cursorpointer" (click)="sendNewChat()">
+            <i class="material-icons">&#xE163;</i>
+          </div>
+        </div>
+      </div>
+      <!--<button type="submit" md-raised-button class="btn pull-right my-2 d-none" (click)="sendNewChat()">Submit</button>-->
+    </div>
+  </div>
+</div>
+
+<app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>

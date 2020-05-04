@@ -1,0 +1,123 @@
+.flag-main{
+    margin-top: 12px;
+    min-height: 110px;
+}
+
+.card-view{
+    padding: 0px;
+}
+
+.profile-container{
+    width: 100%;
+}
+
+.panel-header-container{
+    width: auto;
+    background-color: #FBFBFB;
+    padding-left: 30px;
+    height: 32px !important;
+    border-bottom: 1px solid #e8e7e4;
+    i{
+        height: 32px !important;
+    }
+}
+
+.panel-header-container * , .panel-header-container label{ 
+    height: 50px;
+    line-height: 32px;
+    vertical-align: middle;
+}
+
+.panel-header{
+    color: #545454;
+     font-family: 'Roboto', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.falg-edit{
+    float: right;
+    margin-right: 8px;
+    font-size: 16px;
+    color: #999999 !important;
+}
+
+.flag-col{
+    min-width: 70px;
+
+}
+.flag-img{
+height: 25px;
+}
+
+.flag-lbl{
+        width: 100%;
+        display: block;
+        text-align: center;
+        color: #545454;
+      font-family: 'Roboto', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+    //text-transform: capitalize !important;
+}
+
+table{
+    width: 100%;
+    text-align: center;
+    color: #545454;
+    padding: 12px;
+    tr{
+        &:first-child{
+            td{
+                border-right: 1px solid #e8e7e4;
+                &:last-child{
+                    border-right: none;
+                }
+            }
+        }
+    }
+}
+
+
+td.last{
+    border: none;
+}
+
+.flagLocation{
+    border-top: 1px solid #dadada;
+    color: #545454;
+    font-family: 'Roboto', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    //margin-top: 4px;
+    padding-top: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    text-align: center;
+    i{
+        padding-right: 6px;
+        padding-left: 6px;
+        font-size: 12px;
+        color: #3DB54A;
+    }
+}
+
+//
+.EditFlag{
+    text-align: center;
+    width: 620px;
+    //padding: 24px;
+    .footer-btn {
+        width: 100%;
+        display: inline-block;
+        margin-top: 18px;
+        .btn1-msg {
+            display: inline-block;
+        }
+        .btn2-msg {
+            display: inline-block;
+        }
+    }
+}
+

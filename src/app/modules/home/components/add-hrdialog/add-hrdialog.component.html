@@ -1,0 +1,33 @@
+<div class="addHrContainer">
+  <span class="closeBtn" (click)="done()">
+      <i class="fa fa-times-circle" aria-hidden="true"></i>
+  </span>
+  <div class="addHrlabel">
+    <span *ngIf="isNewHR">Add New Recruiter / Hiring Manager</span>
+    <span *ngIf="!isNewHR">Update Recruiter / Hiring Manager</span>
+  </div>
+  <div class="addHrForm">
+    <form>
+      <md-input placeholder="Their Email Id" name="emailHR" [(ngModel)]="recruiter.userEmailId" (blur)="validateInputs(1)" [disabled]="!isNewHR">
+        <md-hint align="start" *ngIf="errorMap.get('emailId')!=null">{{errorMap.get('emailId')|translate}}</md-hint>
+      </md-input>
+      <md-input placeholder="Department/s or Outsourcing Company" name="outsourcing" [(ngModel)]="recruiter.department"></md-input>
+      <div class="checkBox">
+        <label name="designation">Choose Designation</label>
+        <md-radio-group (change)="isChangeGender($event)" name="designationGroup" [(ngModel)]="recruiter.recruiterRole"  (blur)="validateInputs(2)" style="display: flex;justify-content: space-between;width: 60%;">
+          <md-radio-button  name="designationGroup" value="MANAGER" ngDefaultControl>Hiring Manager</md-radio-button>
+          <md-radio-button   name="designationGroup" value="RECRUITER" ngDefaultControl>HR Recruiter</md-radio-button>
+        </md-radio-group>
+        <span align="start" class="genderErrMsg" *ngIf="errorMap.get('recruiterRole')!=null">{{errorMap.get('recruiterRole')|translate}}</span>
+      </div>
+      <div class="assignCheck">
+        <md-checkbox name="makeAdmin" *ngIf="isOwner" [(ngModel)]="recruiter.isAdmin">
+          Make Admin
+        </md-checkbox>
+      </div>
+      <button md-raised-button color="primary" *ngIf="isNewHR" (click)="add()">Add Recruiter / Hiring Manager</button>
+      <button md-raised-button color="primary" *ngIf="!isNewHR" (click)="update()">Update Recruiter / Hiring Manager</button>
+    </form>
+  </div>
+</div>
+<app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>

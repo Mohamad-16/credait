@@ -1,0 +1,19 @@
+<div class="flex-container profile-container overflowAuto"
+     fxLayout="row"
+     fxLayout.xs = "column"
+     fxLayout.sm = "column"
+     fxLayoutAlign="start start"
+     *ngIf="!registrationSpinner">
+    <div class="pc-left" fxFlex="50%" fxFlex.xs="100%" fxFlex.sm="100%">
+        <app-profile-view [userProfile]="userProfile" [isOwnProfile]="true"></app-profile-view>
+        <!--(onProfileUpdate)="onUpdate($event)"-->
+        <app-flags-view [userProfile]="userProfile" [isOwnProfile]="true" ></app-flags-view> 
+        <app-trait-matrix-view [userProfile]="userProfile" [isOwnProfile]="true"></app-trait-matrix-view>
+        <app-dream-job-view [profileCategory]="'user'" [userProfile]="userProfile" [isOwnProfile]="true"></app-dream-job-view>
+    </div>
+    <div class="left-container" fxFlex="50%" fxFlex.xs="100%" fxFlex.sm="100%">
+        <app-credentials-view [profileCategory]="'user'" [userProfile]="userProfile" [isOwnProfile]="true"></app-credentials-view>
+    </div>
+</div>
+
+<app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>

@@ -1,0 +1,75 @@
+
+.sub-container{
+    margin-bottom: 30px;
+}
+
+.left-container{
+    margin: 10px;
+}
+
+.right-container{
+    margin: 10px;
+}
+.cursorpointer {
+    cursor: pointer;
+}
+
+
+//Profile Detail Page
+
+.profile-container{
+    width: 100%;
+    height: auto;
+    padding: 18px;
+    .pc-left{
+        padding: 12px;
+        height: 100% !important;
+    }
+}
+.CredentialTd{
+    color: #999;
+     font-family: 'Roboto', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 20px;
+    display: block;
+    text-align: center;
+}
+
+.associate-header {
+    display: inline-block;
+    width: 100%;
+    .ng2-select {
+        padding-left: 16px;
+        padding-top: 10px;
+        display: inline-block;
+        width: 230px !important;
+    }
+    .rightMenu {
+        display: inline-block;
+        float: right;
+        padding-top: 12px;
+        padding-right: 12px;
+    }
+}
+
+.ng2-dropdown-menu-container{
+    z-index: 999999999 !important;
+}
+
+@media (max-width: 960px) {
+    .profile-container{
+        padding: 0 !important;
+        position: relative;
+        top:20px;
+        .pc-left{
+            width: 100% !important;
+            padding: 0;
+        }
+        .left-container{
+            margin-left: 0px;
+            width: 100%;
+        }
+    }
+
+}

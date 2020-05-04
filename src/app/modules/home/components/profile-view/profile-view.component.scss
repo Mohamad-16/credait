@@ -1,0 +1,263 @@
+.card-holder{
+    //margin-bottom: 30px;
+}
+.card-view{
+    padding: 0px;
+}
+
+#user-box{
+    width: 34%;
+    margin-right: 5px;
+    border: 1px solid #e8e7e4;
+}
+
+.ful-wid{
+    width: 100%
+}
+#condidate-ful-wid{
+    width: 100%;
+}
+
+#condidate-box{
+    width: 65%;
+    border: 1px solid #e8e7e4;
+}
+.display-flex{
+ display: flex;
+}
+
+.profile-container{
+    width: 100%;
+    margin-top: 0px;
+    min-height: 110px;
+}
+
+#content-pad{
+    padding-left: 30px;
+}
+
+.content-txt{
+    font-size: 0.75em;
+    margin-bottom: 5px;
+    margin-top: 5px;
+}
+.candidate-btn-sec{
+    display: flex;
+    width: 100%;
+}
+
+.content-mar{
+    margin-top: 5px;
+}
+
+.candidate-txt-sec{
+    font-size: 0.75em;
+    width: 77%;
+}
+
+.grn-txt{
+color: #57b54b;
+}
+
+.btn-buy{
+    background-color: #57b54b;
+    border: 1px solid #57b54b;
+    font-size: 0.7em;
+    padding: 5px;
+    cursor: pointer;
+    color: #fff;
+    border-radius: 2px;
+}
+
+#toggle-sec{
+    line-height: 34px;
+    vertical-align: middle;
+    height: 20px;
+    font-size: 0.78em;
+}
+
+#toggle-btn{
+    margin: 4px 0px 0px 3px;
+}
+
+.toggle-wrapper{
+    // display: flex;
+    margin-top: 2px;
+}
+
+.small-txt{
+    color: #683091 !important;
+    font-size: 9px;
+    cursor: pointer;
+    margin-top: 7px;
+    // margin-left: 5px;
+}
+
+.label-pad{
+    padding: 0px !important;
+}
+
+.panel-header-container{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #FBFBFB;
+    padding-left: 30px;
+    height: 32px !important;
+    border-bottom: 1px solid #e8e7e4;
+}
+
+.panel-header-container * , .panel-header-container label{ 
+    line-height: 34px;
+    vertical-align: middle;
+}
+
+.panel-header{
+    color: #545454;
+     font-family: 'Roboto', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.panel-content{
+    padding: 0px 10px;
+    color: #545454;
+}
+
+table{
+    width: 100%;
+    tr{
+        width: 100%;
+        overflow: hidden;
+        td{
+            max-width: 50%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+}
+
+td label{
+    padding-left: 20px;
+    line-height: 30px;
+    color: #545454;
+    font-family: 'Roboto', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.toggle{
+    color: #545454;
+    display: flex;
+    flex-direction: row;
+    height: 40px;
+    margin-top: -6px;
+    md-slide-toggle{
+        margin-top: 10px;
+    }
+    label{
+        padding: 6px;
+    }
+}
+
+.right-align{
+    float: right;
+    margin-right: 8px;
+    font-size: 16px;
+    color: #999999 !important;
+    text-decoration: none !important;
+}
+
+.switch-label-on{
+
+}
+
+.panel-action{
+    
+}
+
+.profile-button{
+    display: none;
+}
+
+
+.profileEditDialog{
+    //padding: 24px !important;
+    //text-align: center !important;
+    //padding: 30px !important;
+}
+
+
+table td {
+    color: #5d5d5d !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+}
+@media (max-width: 1024px)  {
+    /*.toggle {
+        margin-right: 115px;
+    }*/
+}
+
+
+
+@media (max-width: 1150px) and (min-width: 961px){
+
+    .profile-container {
+        padding: 0px !important;
+    }
+    
+    .card-holder .display-flex{
+        display: unset;
+    }
+    #user-box{
+        width: unset;
+        margin-bottom: 10px;
+    }
+    #condidate-box{
+        width: unset;
+    }
+    
+    }
+
+@media (max-width: 1255px) and (min-width: 961px){
+
+    .toggle-wrapper{
+        display: unset;
+    }
+    #toggle-sec{
+        height: 25px;
+    }
+}
+
+
+@media (max-width: 1250px) and (min-width: 1150px){
+
+    .card-holder{
+        font-size: 0.75em;
+    }
+    .small-txt{
+        margin-left: 0px;
+    }
+}
+
+@media (max-width: 760px){
+
+
+    .profile-container {
+        padding: 0px !important;
+    }
+    
+    .card-holder .display-flex{
+        display: unset;
+    }
+    #user-box{
+        width: unset;
+        margin-bottom: 10px;
+    }
+    #condidate-box{
+        width: unset;
+    }
+    
+}

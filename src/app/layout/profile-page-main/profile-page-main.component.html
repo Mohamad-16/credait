@@ -1,0 +1,74 @@
+<div style="position: relative; top: 72px">
+  <app-toolbar [isShowLogin]="false"></app-toolbar>
+  <div class="navbar">
+    <div id="nav">
+      <mat-icon>menu</mat-icon>
+    </div>
+  </div>
+  <div class="mp-sidebar">
+    <!--<mat-input name="newSearch" [(ngModel)]="newSearch"></mat-input>-->
+    <ul class="mainSideBar">
+      <li *ngIf="isDynLink=='home'"  [routerLink]="['/home']" routerLinkActive="active" >
+        <a href="javascript:0;" >
+            {{isBrandName}}
+        </a>
+      </li>
+      <li *ngIf="isDynLink=='associate'" [routerLink]="['/home/associate']" routerLinkActive="active">
+        <a href="javascript:0;" >
+          {{isBrandName}}
+        </a>
+      </li>
+      <li *ngIf="isDynLink=='company'" [routerLink]="['/home/company']" routerLinkActive="active">
+        <a href="javascript:0;" >
+          {{isBrandName}}
+        </a>
+      </li>
+        <li *ngIf="catId == 'profile'" [routerLink]="['/home/inbox',{categoryId : catId }]" routerLinkActive="active">
+            <a href="javascript:0;">My Inbox <span *ngIf="inboxCount && inboxCount != '0'">({{inboxCount}})</span></a>
+        </li>
+      <li *ngIf="catId == 'associate'" [routerLink]="['/home/inbox',{categoryId : catId }]" routerLinkActive="active">
+        <a href="javascript:0;">People's Inbox <span *ngIf="inboxCount && inboxCount != '0'" >({{inboxCount}})</span></a>
+      </li>
+      <li *ngIf="catId == 'company'"  [routerLink]="['/home/inbox',{categoryId : catId }]" routerLinkActive="active">
+        <a href="javascript:0;">Company Inbox <span *ngIf="inboxCount && inboxCount != '0'">({{inboxCount}})</span></a>
+      </li>
+      <!-- <li *ngIf="catId == 'company'" uiSref="app.CredaitHome.CompanyPayment" [uiParams]="{}" routerLinkActive="active">
+          <a href="javascript:0;">Company Payments</a>
+      </li> -->
+        <li *ngIf="catId == 'profile'" [routerLink]="['/home/active-search',{isCategory : catId }]"  routerLinkActive="active">
+            <a href="javascript:0;">My Search</a>
+        </li>
+      <li *ngIf="catId == 'associate'"  [routerLink]="['/home/active-search',{isCategory : catId }]" routerLinkActive="active">
+        <a href="javascript:0;">People's Search</a>
+      </li>
+      <!-- <li *ngIf="catId == 'profile'" uiSref="app.CredaitHome.Payment" [uiParams]="{}" routerLinkActive="active">
+        <a href="javascript:0;">My Payments</a>
+    </li> -->
+    </ul>
+    <button mat-raised-button color="primary" class="seachCandidateBtn" (click)="searchCandidates()" >
+      Search Candidates
+      <i class="material-icons app-input-icon">search</i>
+    </button>
+  </div>
+  <div class="mp-landing">
+    <div style="width: 100%; position: relative">
+      <div class="tabGrp" id="tabGrpSec">
+        <a mat-raised-button  (click)="onClickMain('me')" [ngClass]="isActive == 'me' ? 'activeTab' : '' " routerLinkActive="active">
+          Me {{categoryId}}
+        </a>
+        <a mat-raised-button (click)="onClickMain('associate')" [ngClass]="isActive == 'associate' ? 'activeTab' : '' " routerLinkActive="active">
+          My People
+        </a>
+        <a mat-raised-button (click)="onClickMain('company')" [ngClass]="isActive == 'company' ? 'activeTab' : '' "  routerLinkActive="active">
+          My Company
+        </a>
+      </div>
+      <div class="mp-uiView">
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  
+  </div>
+  <app-footer></app-footer>
+</div>
+

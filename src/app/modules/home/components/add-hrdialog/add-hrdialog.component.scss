@@ -1,0 +1,38 @@
+md-hint{
+    color: red;
+}
+
+.genderErrMsg{
+    color: red;
+    font-size: 11px;
+    pointer-events: none;
+    //display: flex;
+    position: absolute;
+    top: 20px;
+}
+@media (max-width: 599px) {
+    .addHrContainer .addHrForm .checkBox {
+        display: flex;
+        flex-direction: column;
+        md-radio-group {
+            display: flex !important;
+            justify-content: space-between !important;
+            width: 50% !important;
+            flex-direction: column !important;
+        }
+    }
+}
+.addHrContainer{
+    position: relative;
+    .closeBtn{
+        position: absolute;
+        right: -20px;
+        top: -20px;
+        z-index: 9999999 !important;
+        cursor: pointer;
+        i{
+            color: black;
+            font-size: 40px;
+        }
+    }
+}

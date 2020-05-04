@@ -1,0 +1,175 @@
+.table-condensed > thead > tr > th,
+.table-condensed > tbody > tr > th,
+.table-condensed > tfoot > tr > th,
+.table-condensed > thead > tr > td,
+.table-condensed > tbody > tr > td,
+.table-condensed > tfoot > tr > td {
+  padding: 5px;
+}
+.table-responsive {
+  margin-top: 15px;
+}
+.table-condensed {
+  thead {
+    display: block;
+    width: 100%;
+    background: #f2f2f2;
+    border: 1px solid rgba(221, 221, 221,0);
+    th {
+      padding: 12px 8px;
+      background: #f2f2f2;
+      color: #737373;
+      font-size: 14px;
+      font-weight: 500;
+      float:left;
+      border: 1px solid rgba(221, 221, 221,0);
+      &:first-child {
+        padding-left: 36px !important;
+      }
+      &:last-child {
+        padding-right: 20px !important;
+      }
+      label {
+        width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        margin: 0;
+      }
+    }
+  }
+  tbody {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: auto;
+   // border: 1px solid rgb(221, 221, 221);
+    height: 430px;
+    tr {
+      width: 100%;
+      background: white;
+      display: block;
+      overflow: hidden;
+    }
+    td {
+      color: #585858;
+      font-weight: lighter;
+      font-size: 13px;
+      vertical-align: middle !important;
+      padding: 10px 9px 10px !important;
+      float: left;
+      &:first-child {
+        padding-left: 32px !important;
+      }
+      &:last-child {
+        padding-right: 30px !important;
+      }
+      .fa {
+        font-size: 28px;
+        color: #adadad;
+      }
+    }
+    &::-webkit-scrollbar
+    {
+      width: 6px;
+      background-color: #f0efed;
+    }
+
+    &::-webkit-scrollbar-thumb
+    {
+      -webkit-box-shadow: inset 0 0 2px rgba(255,255,255,.3);
+      background-color: #fff;
+    }
+  }
+}
+
+.material-icons {
+  color: #8f8f8f;
+}
+.text-light-red {
+  color: #ff7682 !important;
+}
+.text-light-green {
+  color: #5ed980 !important;
+}
+.f-bold {
+  font-weight: bold !important;
+}
+.inPad {
+  padding: 40px 9px 20px !important;
+}
+.inPadnor{
+  padding: 10px 9px 18px !important;
+}
+.tod {
+  position: absolute;
+  top: 10px;
+}
+.selectUser {
+  margin-top: 25px;
+}
+@media ( max-width: 1024px) {
+   .table {
+     margin-top: 0px;
+     width: 980px !important;
+   }
+}
+@media ( max-width: 960px) {
+  .flex-container {
+    margin-left: inherit !important;
+    margin-right: inherit !important;
+  }
+}
+.delIcon {
+  position: relative !important;
+  a{
+    i {
+      position: relative;
+      top: 3px;
+      left: 5px;
+      outline: none !important;
+      &:focus{
+        outline: none !important;
+        outline-color: white;
+      }
+    }
+    &:focus{
+      outline: none !important;
+      outline-width: 0px !important;
+      outline-color: white !important;
+    }
+  }
+}
+
+.fromName{
+  width: 220px !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.unreadmsg {
+  background: #f9f9f9 !important;
+  >td{
+    //color: #000000 !important;
+  }
+
+}
+td label {
+  font-weight: normal;
+  margin: 0;
+}
+
+.isRead{
+
+}
+
+@media (max-width: 375px){
+  md-select{
+    width: 100% !important;
+  }
+}
+
+a[_ngcontent-unp-120]:focus{
+  outline: 0px auto -webkit-focus-ring-color !important;
+  outline-offset: 0px !important;
+}

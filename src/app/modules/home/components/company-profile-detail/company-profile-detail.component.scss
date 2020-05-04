@@ -1,0 +1,24 @@
+.flagLocation{
+    border-top: 1px solid #dadada;
+    color: #545454;
+    font-family: 'Roboto', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    width: 100%;
+    //margin-top: 4px;
+    padding-top: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    text-align: center;
+    i{
+        padding-right: 6px;
+        padding-left: 6px;
+        font-size: 12px;
+        color: #3DB54A;
+    }
+}
+
+.location-col{
+    width: 100%!important;
+}

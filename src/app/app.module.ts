@@ -13,6 +13,7 @@ import { FooterComponent } from './layout/footer/footer.component';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { ToolbarComponent } from './layout/toolbar/toolbar.component';
 import { FlexLayoutModule } from '@angular/flex-layout';
+import { ProfilePageMainComponent } from './layout/profile-page-main/profile-page-main.component';
 
 @NgModule({
   declarations: [
@@ -21,7 +22,7 @@ import { FlexLayoutModule } from '@angular/flex-layout';
     RegisterLayoutComponent,
     FooterComponent,
     ToolbarComponent,
-  
+    ProfilePageMainComponent
   ],
   imports: [
     BrowserModule,

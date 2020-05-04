@@ -1,0 +1,43 @@
+import { NgModule } from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
+import { ProfilePageMainComponent } from '../../layout/profile-page-main/profile-page-main.component';
+import { ProfilePageComponent } from './page/profile-page/profile-page.component';
+import { AssociateProfileComponent } from './page/associate-profile/associate-profile.component';
+import { CompanyHomeComponent } from './page/company-home/company-home.component';
+import { CredaitInboxComponent } from './page/credait-inbox/credait-inbox.component';
+import { InboxDetailComponent } from './page/inbox-detail/inbox-detail.component';
+import { ActiveSearchComponent } from './page/active-search/active-search.component';
+
+
+const routes: Routes = [
+  {
+    path: '',
+    component: ProfilePageComponent
+  },
+  {
+    path: 'associate',
+    component: AssociateProfileComponent
+  },
+  {
+    path: 'company',
+    component: CompanyHomeComponent
+  },
+  {
+    path: 'inbox',
+    component: CredaitInboxComponent
+  },
+  {
+    path: 'inbox-detail',
+    component: InboxDetailComponent
+  },
+  {
+    path: 'active-search',
+    component: ActiveSearchComponent
+  },
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule]
+})
+export class ProfileSetupRoutingModule { }

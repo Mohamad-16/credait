@@ -1,0 +1,24 @@
+<div class="flag-main">
+  <mat-card class="card-view">
+    <mat-card-content>
+
+      <div class="flags-container">
+        <div class="panel-header-container">
+          <label class="panel-header"> Trait Matrix </label>
+          <i class="fa fa-pencil-square-o falg-edit pointer" aria-hidden="true" (click)="TraitEdit()"></i>
+        </div>
+        <table *ngIf="userProfile" >
+          <tr class="tflex">
+            <td *ngIf="userProfile.traitMatrix && userProfile.traitMatrix.length == 0" >
+              <label class="flag-lbl">N/A</label>                
+            </td>
+            <td *ngFor="let trait of userProfile.traitMatrix; let i=index" >
+              <span class="flag-lbl"><span>{{i+1}}</span><small> . </small>{{trait}}</span>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+

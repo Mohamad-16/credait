@@ -1,0 +1,44 @@
+<div class="trait-container">
+  <mat-card class="card-view">
+    <mat-card-content>
+      <div class="flags-container">
+
+        <div class="panel-header-container">
+          <label class="panel-header">Dream Credentials</label>
+          <i class="fa fa-pencil-square-o trait-edit cursorpointer" aria-hidden="true" (click)="DreamEdit()"></i>
+        </div>
+
+        <div class="panel-content tableResponsive" *ngIf="userProfile" >
+          <table class="tResponsive">
+            <thead class="bg-gray">
+            <th> Passionate Subject</th>
+            <th> Passionate PA / Sports</th>
+            <th class="last"> Social Issues</th>
+            </thead>
+            <tr style="border: 1px solid #dadada">
+              <td style="border: 1px solid #dadada">
+                <div *ngIf="userProfile.dreamJob">
+                  <p class="trait-text" *ngIf="!isPassionateSubjectAvailable">  N/A<br></p>
+                  <p class="trait-text" *ngFor="let subject of userProfile.dreamJob.passionateSubject" >  {{subject}} <br></p>
+                </div>
+              </td>
+              <td>
+                <div *ngIf="userProfile.dreamJob">
+                  <p class="trait-text" *ngIf="!isPassionateWorkAvailable" >  N/A<br></p> 
+                  <p class="trait-text" *ngFor="let subject of userProfile.dreamJob.passionateWork" >  {{subject}} <br></p>
+                </div>
+              </td>
+              <td class="last">
+                <div *ngIf="userProfile.dreamJob">
+                  <p class="trait-text" *ngIf="!isSocialIssuesAvailable" >  N/A<br></p> 
+                  <p class="trait-text" *ngFor="let subject of userProfile.dreamJob.socialIssues" >  {{subject}} <br></p>
+                </div>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

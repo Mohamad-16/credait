@@ -1,0 +1,111 @@
+<div class="associate-list" *ngIf="!registrationSpinner">
+  <div class="associate-header">
+    <div class="flex-item" style="display: flex;">
+      <div class="backIcon" style="width: initial !important; margin:0px !important;padding-right: 12px;cursor: pointer;"  *ngIf="isSelected ? true: false" (click)="onBackPressed()">
+        <mat-icon class="back cursorpointer ">arrow_backward</mat-icon>
+      </div>
+      <mat-select class="mat-menu"  name="associate" id="associate" placeholder="Choose People" [(ngModel)]="selectedAssociateName" (onClose)="associateSelected()">
+        <!--<mat-option disabled selected value>Choose Associate</mat-option>-->
+        <mat-option class="capitalize" *ngFor="let name of associatesNames" [value]="name" >{{name}}</mat-option>
+      </mat-select>
+    </div>
+    <div class="flex-item"  [style.display]="isSelected ? 'none': 'inline-block'">
+      <mat-select [(ngModel)]="filterBy" placeholder="Filter by" (onClose)="filter()">
+        <mat-option value="All">All</mat-option>
+        <mat-option value="Family">Family</mat-option>
+        <mat-option value="Friend">Friends</mat-option>
+        <mat-option value="Other">Others</mat-option>
+      </mat-select>
+    </div>
+    <div class="flex-item searchField"  [style.display]="isSelected ? 'none': 'inline-block'">
+      <mat-form-field style="position: relative;">
+        <span style="color: rgb(192, 188, 188);" class="fa fa-search" mat-suffix aria-hidden="true"></span>
+        <input matInput placeholder="Search People" name="stringFilter" [(ngModel)]="searchText" (ngModelChange)="filter()"/>
+      </mat-form-field>
+    </div>
+    <div class="flex-item rightMenu" [style.display]="isSelected ? 'inline-block': 'none'" [ngClass]="isSelected ? 'text-right' : ''">
+      <button mat-button (click)="detachAssociate()" *ngIf="selectedAssociateProfile && selectedAssociateProfile.cntNo">
+        Detach Account to this user
+      </button>
+
+      <button mat-button (click)="deleteAssociate()">
+        <i class="material-icons">delete</i>
+        Delete This Associate
+      </button>
+
+    </div>
+  </div>
+  <div [style.visibility]="isSelected ? 'hidden': 'visible'">
+    <!--<button mat-raised-button color="primary"> [options]="associatesNames" -->
+    <!--Add Associate-->
+    <!--</button>-->
+    <button class="btnAdd" [disabled]="isAddEnabled" mat-fab color="primary" uiSref="app.CredaitHome.associateRegistration">
+      <mat-icon>add</mat-icon>
+    </button>
+  </div>
+  <div style="width: 100%;position: relative" *ngIf="associateList.length == 0 && !isSelected" >
+    <div class="waterMark">
+      <label>
+        No people available
+      </label>
+      <span>"Enable other people's career and dreams here..."</span>
+      <div class="instruction">
+      <small>Examples: </small>
+      <ul>
+        <li>Add your grandmother who's an expert in Italian Cuisine</li>
+        <li>Add your retired dad who loves to coach basketball</li>
+        <li>Add your niece who's looking for a career in automotive racing</li>
+        <li>Add a street musician who's an expert violist</li>
+        <li>Add a friend who's a good singer (but too lazy to fill their own profile)</li>
+      </ul>
+      <small>Check FAQ for more details...</small>
+      </div>
+    </div>
+  </div>
+  <!--associateList && canShowGrid-->
+  <div class="associate-container" *ngIf="associateList && canShowGrid" >
+    <mat-card class="matcard" *ngFor="let associate of associateList " id="associate.id" (click)="associateSelected(associate.id)" ><!-- | filter : stringsFilter  uiSref="app.CredaitHome.associateProfilePage"-->
+      <table>
+        <tr>
+          <td>
+            <i class="fa fa-user" aria-hidden="true"></i>
+          </td>
+          <td>
+            <div class="associate-data">
+              <span class="d1 capitalize">{{associate.name.firstName}} {{associate.name.lastName}}</span>
+              <br>
+              <span class="d2">{{associate.relation}}</span>
+              <br>
+              <span class="d3">{{getAge(associate)}}</span>
+              <br>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </mat-card>
+  </div>
+  <!--*ngIf="selectedAssociateProfile"-->
+  <div class="profile-container flex-container overflowAuto"
+       flexLayout="row"
+       fxLayout.xs="column"
+       fxLayout.sm="column"
+       fxLayoutAlign="start"
+       *ngIf="selectedAssociateProfile">
+    <div class="pc-left" fxFlex="50%" fxFlex.xs="100%" fxFlex.sm="100%">
+      <app-profile-view [userProfile]="selectedAssociateProfile"  [isOwnProfile]="false" (onProfileUpdate)="onProfileUpdate($event)"></app-profile-view>
+      <!---->
+      <app-flags-view [userProfile]="selectedAssociateProfile"  [isOwnProfile]="false" ></app-flags-view>
+      <app-trait-matrix-view [userProfile]="selectedAssociateProfile" [isOwnProfile]="false"></app-trait-matrix-view>
+      <app-dream-job-view [profileCategory]="'associate'" [userProfile]="selectedAssociateProfile" [isOwnProfile]="false"></app-dream-job-view>
+    </div>
+
+    <div class="left-container" fxFlex="50%" fxFlex.xs="100%" fxFlex.sm="100%">
+      <app-credentials-view [profileCategory]="'associate'" [userProfile]="selectedAssociateProfile" ></app-credentials-view>
+    </div>
+  </div>
+
+</div>
+
+<app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>
+
+

@@ -1,0 +1,120 @@
+<div class="card-holder">
+  
+<div class="display-flex">
+
+    <div id="user-box" class="profile-container">
+        <div id="ful-wid" class="panel-header-container">
+          <div>
+            <label class="panel-header">User Details</label>
+          </div>
+     
+          <div>
+            <i class="fa fa-pencil-square-o right-align pointer" aria-hidden="true" (click)="ProfileEdit()"></i>
+          </div>
+        </div>
+
+        <div id="content-pad" class="panel-content" *ngIf="userProfile">
+            <div class="profile-left-text capitalize content-mar">{{userProfile.name.firstName}} {{userProfile.name.lastName}}</div> 
+            <div *ngIf="userProfile.mbNo" class="profile-left-text content-mar" style="color: #949494 !important;text-decoration: none !important;">{{userProfile.mbNo}}</div>
+       
+            <div class="toggle-wrapper">
+                <div class="toggle" *ngIf="userProfile" id="toggle-sec">
+                  <label style="padding: 0px">Private</label>
+                  <mat-slide-toggle [(ngModel)]="profileVisibility" (change)="profileVisibilityChanged($event)" id="toggle-btn"></mat-slide-toggle>
+                  <label style="padding: 0px">Public</label>
+                </div>
+                <small class="small-txt" md-tooltip="Private: Discloses all your profile details expect your name and contact details.     Public: Discloses all your details, including your name and contact details.">(What's this?)</small>
+            </div>
+       
+        </div>
+    </div>
+
+    <div id="condidate-box" class="profile-container">
+        <div id="condidate-ful-wid" class="panel-header-container">
+          <div>
+            <label class="panel-header">Candidate Search info</label>
+          </div>
+     
+        </div>
+
+        <div id="content-pad" class="panel-content" *ngIf="userProfile">
+          <div class="content-txt" style="color: #673090 !important;text-decoration: none !important;">
+            Each search token, when activated is valid for 24 hours or 10 searches per day - whichever is earlier.
+          </div>
+
+          <div class="candidate-btn-sec">
+
+            <div class="candidate-txt-sec">
+            <div class="" style="color: #949494 !important;text-decoration: none !important;">
+                <span style="text-transform: capitalize;">{{tokenType}}</span>
+                 tokens remaining:
+                 <span class="grn-txt">{{tokenCount}}</span>
+            </div>
+            
+            <div style="color: #949494 !important;text-decoration: none !important;">
+                Expiry Date & Time : 
+                <span class="grn-txt" *ngIf="expirytokenDate" style="font-size: 0.88em;">{{expirytokenDate | date:'MMM d, y h:mm a'}}</span>
+                <span class="grn-txt" *ngIf="!expirytokenDate" ></span>
+                <!-- expirytokenDate | date:'MMM d, y h:mm a'  -->
+            </div>
+            </div>
+            <div>
+              <button class="btn-buy" (click)="buyMoreBtn()">Buy More</button>
+            </div>
+
+          </div>
+         
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<!-- 
+      <div class="profile-container">
+        <div class="panel-header-container">
+          <div>
+            <label class="panel-header">User Details</label>
+          </div>
+          <div style="display: flex;">
+            <div class="toggle" *ngIf="userProfile" >
+              <label>Private</label>
+              <md-slide-toggle [(ngModel)]="profileVisibility" (change)="profileVisibilityChanged($event)" ></md-slide-toggle>
+              <label>Public</label>
+            </div>
+            <small style="color: #683091 !important;font-size: 9px;cursor: pointer;" md-tooltip="Private: Discloses all your profile details expect your name and contact details.     Public: Discloses all your details, including your name and contact details.">(What's this?)</small>
+          </div>
+          <div>
+            <i class="fa fa-pencil-square-o right-align pointer" aria-hidden="true" (click)="ProfileEdit()"></i>
+          </div>
+        </div>
+        </div>
+
+     
+
+        <div class="panel-content" *ngIf="userProfile">
+          <table>
+            <tr>
+              <td>
+                <label class="profile-left-text capitalize">{{userProfile.name.firstName}} {{userProfile.name.lastName}}</label> <br>
+              </td>
+              <td>
+                <label class="profile-left-text" style="text-transform: capitalize !important;">{{userProfile.gender | lowercase}} / {{dateOfBirth | date: 'dd MMM yyyy' }}</label><br>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <label *ngIf="userProfile.mbNo" class="profile-right-text" style="color: #949494 !important;text-decoration: none !important;">{{userProfile.mbNo}}</label><br>
+              </td>
+              <td>
+                <label class="profile-right-text">{{userProfile.emailId}}</label><br>
+              </td>
+            </tr>
+          </table>
+        </div>
+     -->
+</div>
+<app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>
