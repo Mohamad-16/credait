@@ -2,7 +2,7 @@
      fxLayout="row"
      fxLayoutAlign="start start">
 <div class="activeSearchMain">
-  <mat-select name="associate" style="margin: 25px 0 20px; width: 20%" placeholder="Select Associate" [(ngModel)]="selectedAssociateName" (selectionChange)="associateSelected()" class="selectUser" *ngIf="isShowList">
+  <mat-select name="associate" style="margin: 25px 0 20px; width: 20%" placeholder="Select Associate" [(ngModel)]="selectedAssociateName" (selectionChange)="associateSelected('')" class="selectUser" *ngIf="isShowList">
     <mat-option *ngFor="let name of associatesNames" [value]="name">{{name}}</mat-option>
   </mat-select>
   <mat-tab-group id="search-box-mar" style="margin-top: 20px;" [style.width]="isCompanyActive ? '100%' : ''" [ngClass]="isAssociatedSelect || isShowProfile || companySelected ?  '' : 'displayN'" [selectedIndex]="selectedIndexVal" (selectedIndexChange)="selectedIndexValue($event)" >

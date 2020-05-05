@@ -25,6 +25,7 @@ import { AssociateRegistrationComponent } from './components/associate-registrat
 import { RegistrationUpdateComponent } from './components/registration-update/registration-update.component';
 import {MatSnackBarModule} from '@angular/material/snack-bar';
 import {MatInputModule} from '@angular/material/input';
+import {MatTabsModule} from '@angular/material/tabs';
 
 @NgModule({
   declarations: [
@@ -66,7 +67,8 @@ import {MatInputModule} from '@angular/material/input';
     ProfileSetupRoutingModule,
     AngularMaterialModule,
     MatInputModule,
-    MatSnackBarModule
+    MatSnackBarModule,
+    MatTabsModule
   ]
 })
 export class HomeModule { }
