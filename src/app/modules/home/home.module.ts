@@ -21,7 +21,9 @@ import { CompanyProfileDetailComponent, CompanyEditDialog } from './components/c
 import { RecruiterListComponent } from './components/recruiter-list/recruiter-list.component';
 import { AddHRDialogComponent } from './components/add-hrdialog/add-hrdialog.component';
 import { TokenDialogComponent } from './components/tokendialog/tokendialog.component';
-
+import { AssociateRegistrationComponent } from './components/associate-registration/associate-registration.component';
+import { RegistrationUpdateComponent } from './components/registration-update/registration-update.component';
+import {MatSnackBarModule} from '@angular/material/snack-bar';
 
 
 @NgModule({
@@ -51,7 +53,9 @@ import { TokenDialogComponent } from './components/tokendialog/tokendialog.compo
     ProfileViewComponent,
     TraitMatrixEditDialog,
     AddHRDialogComponent,
-    TokenDialogComponent
+    TokenDialogComponent,
+    AssociateRegistrationComponent,
+    RegistrationUpdateComponent
   ],
   imports: [
     CommonModule,

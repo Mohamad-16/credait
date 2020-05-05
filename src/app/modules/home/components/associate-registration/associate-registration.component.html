@@ -1,0 +1,71 @@
+<form class="container" style="position: relative;" [style.width]="isEdit ? '100%' : '50%' " [hidden]="isShowVCode">
+  <p *ngIf="!isEdit">Register Your Associate</p>
+  <p *ngIf="isEdit">Update Associate</p>
+  <br/>
+  <div class="form-inline">
+    <div class="relation">
+      <md-select name="relation" placeholder="Choose Your Relationship ?" [(ngModel)]="associate.relation" [disabled]="isChangeMobileNo">
+        <md-option *ngFor="let item of relations" [value]="item">{{item}}</md-option>
+      </md-select>
+      <md-hint align="start" class="relationErrMsg" *ngIf="errorMap.get('relation')!=null">{{errorMap.get('relation')|translate}}</md-hint>
+    </div>
+    <md-input name="first" class="fill-49" placeholder="First Name" [(ngModel)]="associate.name.firstName" (blur)="validateassociateRegister(2)"
+      [disabled]="isChangeMobileNo">
+      <md-hint align="start" *ngIf="errorMap.get('fName')!=null">{{errorMap.get('fName')|translate}}</md-hint>
+    </md-input>
+    <md-input name="last" class="fill-49" placeholder="Last Name" [(ngModel)]="associate.name.lastName" (blur)="validateassociateRegister(3)"
+      [disabled]="isChangeMobileNo">
+      <md-hint align="start" *ngIf="errorMap.get('lName')!=null">{{errorMap.get('lName')|translate}}</md-hint>
+    </md-input>
+    <!--<md-input name="nickName" placeholder="Nick Name" class="fill-100" [disabled]="isChangeMobileNo"></md-input>-->
+    <section class="MblNoAssociate">
+      <section [ngClass]="isEdit ? 'w-420px' : 'inputField'">
+      <input type="tel"  (keyup)="isAlphabet($event)" placeholder="Their Mobile Number" class="inputField"  (input)="changeNo()" max-length="15" [(ngModel)]="associate.cntNo" OnlyNumber="true"  id="phone" name="mobile">
+      <span align="start">You can add only 5 associates without mobile numbers under your responsibility.</span>
+      </section>
+      <!--<section class="w-20per mobileNo" >-->
+        <button md-raised-button class="disableBtn" color="primary" *ngIf="isEdit" [disabled]="!isChangeMobileNo" (click)="changeMobileNum()">Change</button>
+      <!--</section>-->
+    </section>
+    <!-- Otp-->
+    <section style="display: flex;justify-content: flex-end;height: 40px;" *ngIf="canShowVerificationCode">
+      <md-input name="vCode"   class="w-30per" placeholder="Verification Code" (keyup)="onKeyOtp()" [(ngModel)]="otpNumber" ></md-input>
+      <button md-raised-button name="vcodeBtn" style="height: 32px;margin-top: 8px;" color="primary"  [disabled]="canEnableVerifyBtn" (click)="verifyAssociateOtp()">Verify</button>
+    </section>
+
+    <md-input name="email" class="fill-100 margin-bottom-20" placeholder="Associate's Email ID" max-length="100"  [(ngModel)]="associate.emailId"
+      [disabled]="isChangeMobileNo">
+      <!--<md-hint align="start" *ngIf="errorMap.get('email')!=null">{{errorMap.get('email')|translate}}</md-hint>-->
+    </md-input>
+    <label class="label-input">Associate's Date of Birth<span>
+    <i md-tooltip="Strictly for verification by your associate's prospective employer only and prevent fake profile creation.">(Why?)</i>
+  </span>
+</label>
+    <section class="dob">
+      <app-date-picker [setDate]="associate.dob" (select)="onDateSelect($event)"></app-date-picker>
+      <span class="dobErrMsg" *ngIf="errorMap.get('dob')!=null">{{errorMap.get('dob')|translate}}</span>
+    </section>
+    <md-radio-group name="genderGroup" class="radio-group" (change)="isChangeGender($event)" [(ngModel)]="associate.gender" (blur)="validateassociateRegister(8)"
+      [disabled]="isChangeMobileNo">
+      <md-radio-button name="genderGroup" value="MALE" ngDefaultControl>Male</md-radio-button>
+      <md-radio-button name="genderGroup" value="FEMALE" ngDefaultControl>Female</md-radio-button>
+      <md-radio-button name="genderGroup" value="TRANSGENDER" ngDefaultControl>Transgender</md-radio-button>
+      <span align="start" class="genderErrMsg" *ngIf="errorMap.get('gender')!=null">{{errorMap.get('gender')|translate}}</span>
+    </md-radio-group>
+    <div class="button-container">
+      <button name="register" *ngIf="!isEdit" md-raised-button color="primary" type="submit" class="button-register button-text"
+        (click)="registerAssociate()">Add Associate</button>
+      <!--uiSref="app.CredaitHome.associateprofilesetup"-->
+      <button name="update" *ngIf="isEdit" md-raised-button color="primary" type="submit" class="button-register button-text" [disabled]="isChangeMobileNo"
+        (click)="updateAssociate()">Update Associate</button>
+    </div>
+  </div>
+  <md-hint style="position: absolute;bottom: 4px;right: 12px" *ngIf="isShowAssociateDetach">Please update associate mobile number</md-hint>
+</form>
+
+<section class="VCode" *ngIf="isShowVCode">
+  <!--<md-input style="width: 30% !important;;" name="vCode" placeholder="verification Code" [(ngModel)]="otp" (keyup)="isTypeotp()"></md-input>-->
+  <!--<button md-raised-button  color="primary"  style="height: 32px;margin-top: 8px;" (click)="checkAsOtp()" [disabled]="isShowVCodeBtn">Verify Code</button>-->
+</section>
+
+<app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>

@@ -1,0 +1,57 @@
+<form class="containerUpdate"  >
+  <p>Update Credait</p>
+  <br>
+  <div class="form-inline" >
+    <md-input name="first"   class="fill-49" placeholder="First Name" [(ngModel)]="cloneProfile.name.firstName" (blur)="validateRegisterUpdate(1)" [disabled]="isDisable" >
+      <md-hint align="start" *ngIf="errorMap.get('fName')!=null">{{errorMap.get('fName')|translate}}</md-hint>
+    </md-input>
+    <md-input name="last"   class="fill-49" placeholder="Last Name" [(ngModel)]="cloneProfile.name.lastName" (blur)="validateRegisterUpdate(2)" [disabled]="isDisable" >
+      <md-hint align="start" *ngIf="errorMap.get('lName')!=null">{{errorMap.get('lName')|translate}}</md-hint>
+    </md-input>
+    <section class="MblNoUpdate">
+      <input type="tel" class="inputField" OnlyNumber="true" [disabled]="isMobileNumDisable" id="phone" (input)="onMobileChanged()" name="mobile" placeholder="Mobile Number" [(ngModel)]="cloneProfile.cntNo" max-length="15" >
+      <button md-raised-button class="disableBtn" color="primary" name="changeMbNo" (click)="updatePhoneNumber()" [disabled]="mobileNotChanged">Change</button>
+    </section>
+     <!--  style="display: flex;justify-content: flex-end;height: 40px;"-->
+    <section style="display: flex;justify-content: flex-end;height: 40px;" *ngIf="canShowVerificationCode">
+      <md-input name="vCode"   class="w-30per" placeholder="Verification Code" (keyup)="onKeyOtp()" [(ngModel)]="otpNumber" ></md-input>
+      <button md-raised-button name="vcodeBtn" style="height: 32px;margin-top: 8px;" color="primary"  [disabled]="canEnableVerifyBtn" (click)="oldVerifyOtp()">Verify</button>
+    </section>
+    <md-input name="email" (blur)="validateRegisterUpdate(10)" class="fill-100" placeholder="Your Email ID" max-length="100" [(ngModel)]="cloneProfile.emailId" [disabled]="isDisable">
+      <md-hint align="start" *ngIf="errorMap.get('email')!=null">{{errorMap.get('email')|translate}}</md-hint>
+    </md-input>
+
+    <md-textarea   class="fill-100" placeholder="Address Line 1" [(ngModel)]="cloneProfile.userAddress1" (blur)="validateRegisterUpdate(11)" name="userAddress1">
+      <md-hint align="start" *ngIf="errorMap.get('userAddress1Valid')!=null">{{errorMap.get('userAddress1Valid')|translate}}</md-hint>
+    </md-textarea>
+
+    <md-textarea   class="fill-100" placeholder="Address Line 2" [(ngModel)]="cloneProfile.userAddress2" (blur)="validateRegisterUpdate(12)" name="userAddress2">
+      <md-hint align="start" *ngIf="errorMap.get('userAddress2Valid')!=null">{{errorMap.get('userAddress2Valid')|translate}}</md-hint>
+    </md-textarea>
+
+    <!--<md-input name="password" type="password"   class="fill-100" placeholder="Set a Password" max-length="20" [(ngModel)]="cloneProfile.password" [disabled]="isDisable"></md-input>-->
+    <label class="label-input">Date of Birth<span>
+    <i md-tooltip="Strictly for verification by your prospective employer only and prevent fake profile creation.">(Why?)</i>
+    </span>
+    </label>
+    <section class="dob fill-100">
+      <app-date-picker [setDate]="cloneProfile.dob" (select)="onDateSelected($event)"></app-date-picker>
+      <span class="dobErrMsg"  *ngIf="errorMap.get('dob')!=null">{{errorMap.get('dob')|translate}}</span>
+    </section>
+    <md-radio-group name="genderGroup" (change)="isChangeGender($event)"   class="radio-group" [(ngModel)]="cloneProfile.gender" [disabled]="isDisable" (blur)="validateRegisterUpdate(8)">
+      <md-radio-button style="width: 20%;" name="genderGroup" value="MALE" ngDefaultControl>Male</md-radio-button>
+      <md-radio-button style="width: 20%;" name="genderGroup" value="FEMALE" ngDefaultControl>Female</md-radio-button>
+      <md-radio-button class="fill-30" name="genderGroup" value="TRANSGENDER" ngDefaultControl>Transgender</md-radio-button>
+      <span align="start" class="genderErrMsg" *ngIf="errorMap.get('gender')!=null">{{errorMap.get('gender')|translate}}</span>
+    </md-radio-group>
+    <div class="button-container">
+      <button  name="register" md-raised-button color="primary"  type="submit" (click)="updateUser()" class="button-register button-text" [disabled]="isDisable">Update</button>
+    </div>
+  </div>
+</form>
+<!-- <section style="overflow: hidden;display: flex;" *ngIf="canShowVerificationCode" class="verify-digits"> -->
+  <!--<md-input name="vCode"   class="w-30per" placeholder="Verification Code" (keyup)="onKeyOtp()" [(ngModel)]="otpNumber" ></md-input>-->
+  <!--<button md-raised-button name="vcodeBtn" style="height: 32px;margin-top: 8px;" color="primary"  [disabled]="canEnableVerifyBtn" (click)="verifyOtp()">Verify</button>-->
+<!-- </section> -->
+
+<app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>
