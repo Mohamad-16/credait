@@ -24,7 +24,8 @@
           </div>
         </div>
       </div>
-      <div id="tableMain" class="tableMain" infinite-scroll
+      <div id="tableMain" class="tableMain"
+            infiniteScroll
            [infiniteScrollDistance]="1"
            [infiniteScrollThrottle]="10"
            (scrolled)="onLoadMoreDraft()"
@@ -36,7 +37,7 @@
             <td style="width:210px;">{{getDataActive(draftList.cDate)}}</td>
             <td (click)="preventFucn($event)" width="20px">
               <mat-icon [matMenuTriggerFor]="menu">more_vert</mat-icon>
-              <mat-menu x-position="before" #menu="mdMenu">
+              <mat-menu x-position="before" #menu="matMenu">
                 <button mat-menu-item (click)="editDraft(draftList)">Edit</button>
                 <button mat-menu-item (click)="deleteDraft(draftList.id,i)">Delete</button>
               </mat-menu>
@@ -71,7 +72,7 @@
         </div>
       </div>
       <div id="tableMain" class="tableMain"
-           infinite-scroll
+            infiniteScroll
            [infiniteScrollDistance]="1"
            [infiniteScrollThrottle]="10"
            (scrolled)="onLoadMoreActive()"
@@ -90,7 +91,7 @@
             <td style="width: 200px;">{{getEndTime(activeList.expiryDate)}} left</td>
             <td (click)="preventFucn($event)" width="20px">
               <mat-icon [matMenuTriggerFor]="menu">more_vert</mat-icon>
-              <mat-menu x-position="before" #menu="mdMenu">
+              <mat-menu x-position="before" #menu="matMenu">
                 <button mat-menu-item (click)="showSearchResult(activeList)">Show Results</button>
                 <button mat-menu-item (click)="duplicateActive(activeList)">Duplicate</button>
               </mat-menu>
@@ -158,7 +159,7 @@
         </div>
       </div>
       <div id="tableMain" class="tableMain"
-           infinite-scroll
+      infiniteScroll
            [infiniteScrollDistance]="1"
            [infiniteScrollThrottle]="10"
            (scrolled)="onLoadMoreCompleted()"
@@ -176,7 +177,7 @@
             <td style="width:250px;">{{getDataActive(completedList.cDate)}}</td>
             <td (click)="preventFucn($event)" width="20px">
               <mat-icon [matMenuTriggerFor]="menu">more_vert</mat-icon>
-              <mat-menu x-position="before" #menu="mdMenu">
+              <mat-menu x-position="before" #menu="matMenu">
                 <button mat-menu-item (click)="completedShowResult(completedList)">Show Results</button>
                 <button mat-menu-item (click)="completedDuplicate(completedList)">Duplicate</button>
               </mat-menu>

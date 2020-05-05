@@ -16,6 +16,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatChipsModule } from '@angular/material/chips';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import {MatSlideToggleModule} from '@angular/material/slide-toggle';
+import { MatTabsModule } from '@angular/material/tabs';
 
 
 
@@ -42,7 +43,8 @@ import {MatSlideToggleModule} from '@angular/material/slide-toggle';
       MatButtonModule,
       DragDropModule,
       MatIconModule,
-      MatSlideToggleModule
+      MatSlideToggleModule,
+      MatTabsModule
    ],
    exports: [
       MatIconModule,
@@ -66,7 +68,8 @@ import {MatSlideToggleModule} from '@angular/material/slide-toggle';
       MatButtonModule,
       DragDropModule,
       MatIconModule,
-      MatSlideToggleModule
+      MatSlideToggleModule,
+      MatTabsModule
    ]
 })
 

@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SharedModule } from '../../shared/shared.module';
 import { FlexLayoutModule } from '@angular/flex-layout';
-import { MatDialogModule } from '@angular/material/dialog';
 import { ApplicationCommonModule } from '../application-common/application-common.module';
 import { ProfileSetupRoutingModule } from '../profile-setup/profile-setup-routing.module';
 import { AngularMaterialModule } from 'src/app/material.module';
@@ -21,11 +20,9 @@ import { CompanyProfileDetailComponent, CompanyEditDialog } from './components/c
 import { RecruiterListComponent } from './components/recruiter-list/recruiter-list.component';
 import { AddHRDialogComponent } from './components/add-hrdialog/add-hrdialog.component';
 import { TokenDialogComponent } from './components/tokendialog/tokendialog.component';
-import { AssociateRegistrationComponent } from './components/associate-registration/associate-registration.component';
+import { AssociateRegistrationComponent, AssociateMobileOtpComponent } from './components/associate-registration/associate-registration.component';
 import { RegistrationUpdateComponent } from './components/registration-update/registration-update.component';
-import {MatSnackBarModule} from '@angular/material/snack-bar';
-import {MatInputModule} from '@angular/material/input';
-import {MatTabsModule} from '@angular/material/tabs';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -56,19 +53,17 @@ import {MatTabsModule} from '@angular/material/tabs';
     AddHRDialogComponent,
     TokenDialogComponent,
     AssociateRegistrationComponent,
+    AssociateMobileOtpComponent,
     RegistrationUpdateComponent
   ],
   imports: [
     CommonModule,
     SharedModule,
     FlexLayoutModule,
-    MatDialogModule,
     ApplicationCommonModule,
     ProfileSetupRoutingModule,
     AngularMaterialModule,
-    MatInputModule,
-    MatSnackBarModule,
-    MatTabsModule
+    FormsModule
   ]
 })
 export class HomeModule { }

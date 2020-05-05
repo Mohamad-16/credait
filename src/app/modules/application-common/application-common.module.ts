@@ -11,6 +11,7 @@ import { GooglePlaceModule } from 'ngx-google-places-autocomplete';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { CompanyRegistrationComponent, CompanyRegistrationDialog } from './components/company-registration/company-registration.component';
 import { CredentialsPickerDialogComponent } from './components/credentials-picker-dialog/credentials-picker-dialog.component';
+import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 
 
 
@@ -45,14 +46,16 @@ import { CredentialsPickerDialogComponent } from './components/credentials-picke
     NewFieldAddDialogDream,
     CompanyRegistrationComponent,
     CompanyRegistrationDialog,
-    CredentialsPickerDialogComponent
+    CredentialsPickerDialogComponent,
+    InfiniteScrollModule
   ],
   imports: [
     CommonModule,
     AngularMaterialModule,
     SharedModule,
     GooglePlaceModule,
-    FlexLayoutModule
+    FlexLayoutModule,
+    InfiniteScrollModule
   ],
   entryComponents:[CompanyRegistrationDialog]
 })

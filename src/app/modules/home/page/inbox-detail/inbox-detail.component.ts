@@ -19,7 +19,6 @@ var humanizeDuration = require('humanize-duration');
 @Component({
   selector: 'app-inbox-detail',
   templateUrl: './inbox-detail.component.html',
-  //styleUrls: ['./inbox-detail.component.scss','../../../assets/bootstrap/bootstrap.css', '../../../assets/base/wave3.scss']
   styleUrls: ['./inbox-detail.component.scss']
 })
 export class InboxDetailComponent implements OnInit {
@@ -263,7 +262,7 @@ export class InboxDetailComponent implements OnInit {
         }
         // return humanizeDuration(rafDateSec,{ units: ['d', 'h'] , round : true});
     }
-  sendNewChat(event) {
+  sendNewChat() {
         if(/\S/.test(this.chatMessage)) {
             let request: any = {};
             request.fromUserId = this.ownerId;
