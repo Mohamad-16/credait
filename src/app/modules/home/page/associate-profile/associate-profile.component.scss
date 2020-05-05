@@ -11,7 +11,7 @@
     flex-direction: row;
     justify-content: space-between !important;
     margin-top: 15px;
-    md-select{
+    mat-select{
         width: 100%;
     }
     .rightMenu {
@@ -39,7 +39,7 @@
         margin-top: 5px;
         color: #989898;
         z-index: 999;
-        md-icon {
+        mat-icon {
             color: #969696;
         }
     }*/
@@ -269,7 +269,7 @@
 }
 
 @media (max-width: 960px) {
-    flex-direction: column !important;
+    //flex-direction: column !important;
     .profile-container {
         .pc-left {
             width: 100%;
@@ -375,7 +375,7 @@
 }
 
 @media (max-width: 960px) {
-    flex-direction: column !important;
+    //flex-direction: column !important;
     .profile-container{
         padding: 0 !important;
         position: relative;
@@ -398,7 +398,7 @@
         margin-top: 10px !important;
         width: 88% !important;
     }
-    .associate-header > .flex-item > md-select{
+    .associate-header > .flex-item > mat-select{
         width: 88% !important;
     }
     .associate-header > .rightMenu{
@@ -409,7 +409,7 @@
             font-size: 12px !important;
         }
     }
-    //.companyHeader > .flex-item > md-select
+    //.companyHeader > .flex-item > mat-select
     //{
     //  width: 88% !important;
     //  margin-top: 16px !important;

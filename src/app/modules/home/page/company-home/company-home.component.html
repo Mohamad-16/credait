@@ -6,7 +6,7 @@
         </div>
         <mat-select class="mat-menu"  name="companyList" id="companyList"
                     placeholder="Choose Company" [(ngModel)]="selectedCompanyName"
-                    (onClose)="onCompanySelected('')">
+                    (selectionChange)="onCompanySelected('')">
           <!--<mat-option disabled selected value>Choose Company</mat-option>-->
           <mat-option class="capitalize" *ngFor="let company of companyList" [value]="company.companyName"> {{company.companyName}}</mat-option>
         </mat-select>
@@ -20,7 +20,7 @@
         </div>
       </div>
       <div *ngIf="!isCompanySelected"  class="flex-item" style="margin-top: 0px !important;;">
-        <mat-select [(ngModel)]="filterText" placeholder="Filter by" (onClose)="filterBy()">
+        <mat-select [(ngModel)]="filterText" placeholder="Filter by" (selectionChange)="filterBy()">
           <mat-option selected value="ALL">All</mat-option>
           <mat-option value="OWNER">Own</mat-option>
           <mat-option value="OTHERS">Others</mat-option>

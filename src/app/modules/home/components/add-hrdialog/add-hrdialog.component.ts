@@ -1,15 +1,16 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
-import {MdDialog, MdDialogConfig, MdDialogRef} from '@angular/material';
+import {MatDialog, MatDialogConfig, MatDialogRef} from '@angular/material/dialog';
 
-import { CompanyServices } from '../../services/company.services'
-import { Recruiter } from '../../services/DTOs/recruiter'
-import {App} from '../../app.common'
-import {MapService} from "../../services/map.service";
-import {MESSAGES, snakBarTimeOut} from "../../app.constants";
-import {MdSnackBar} from '@angular/material';
-import {UIRouter} from "ui-router-ng2";
-import {REGEX} from "../../services/regex.service";
-import {ErrorshowService} from "../../services/error_show.service";
+//import { CompanyServices } from 'src/app/data/services/company.services'
+import { Recruiter } from 'src/app/data/service/DTOs/recruiter'
+import {App} from 'src/app/app.common'
+import {MapService} from "src/app/data/service/map.service";
+import {MESSAGES, snakBarTimeOut} from "src/app/app.constants";
+import {MatSnackBar} from '@angular/material/snack-bar';
+//import {UIRouter} from "ui-router-ng2";
+import {REGEX} from "src/app/data/service/regex.service";
+import {ErrorshowService} from "src/app/data/service/error_show.service";
+import { CompanyServices } from 'src/app/data/service/company.services';
 
 @Component({
   selector: 'app-add-hrdialog',
@@ -36,8 +37,9 @@ export class AddHRDialogComponent implements OnInit {
 
   constructor(private companyService:  CompanyServices,
               public ErrorshowService:ErrorshowService,
-              private dialogRef: MdDialogRef<AddHRDialogComponent>,
-              private router: UIRouter,private snackBar:MdSnackBar)
+              private dialogRef: MatDialogRef<AddHRDialogComponent>,
+              //private router: UIRouter,
+              private snackBar:MatSnackBar)
   {
       console.log('is owner',this.isOwner)
     this.errorMap = new MapService();

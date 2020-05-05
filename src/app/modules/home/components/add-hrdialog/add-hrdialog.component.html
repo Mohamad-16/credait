@@ -8,17 +8,23 @@
   </div>
   <div class="addHrForm">
     <form>
-      <md-input placeholder="Their Email Id" name="emailHR" [(ngModel)]="recruiter.userEmailId" (blur)="validateInputs(1)" [disabled]="!isNewHR">
-        <md-hint align="start" *ngIf="errorMap.get('emailId')!=null">{{errorMap.get('emailId')|translate}}</md-hint>
-      </md-input>
-      <md-input placeholder="Department/s or Outsourcing Company" name="outsourcing" [(ngModel)]="recruiter.department"></md-input>
+      <mat-form-field class="example-full-width">
+        <input matInput placeholder="Their Email Id" name="emailHR" [(ngModel)]="recruiter.userEmailId" (blur)="validateInputs(1)" [disabled]="!isNewHR">
+      </mat-form-field>
+      <!-- <md-input placeholder="Their Email Id" name="emailHR" [(ngModel)]="recruiter.userEmailId" (blur)="validateInputs(1)" [disabled]="!isNewHR">
+        <!-- <mat-hint align="start" *ngIf="errorMap.get('emailId')!=null">{{errorMap.get('emailId')|translate}}</mat-hint> 
+      </md-input> -->
+      <mat-form-field class="example-full-width">
+        <input matInput placeholder="Department/s or Outsourcing Company" name="outsourcing" [(ngModel)]="recruiter.department">
+      </mat-form-field>
+      <!-- <md-input placeholder="Department/s or Outsourcing Company" name="outsourcing" [(ngModel)]="recruiter.department"></md-input> -->
       <div class="checkBox">
         <label name="designation">Choose Designation</label>
         <md-radio-group (change)="isChangeGender($event)" name="designationGroup" [(ngModel)]="recruiter.recruiterRole"  (blur)="validateInputs(2)" style="display: flex;justify-content: space-between;width: 60%;">
           <md-radio-button  name="designationGroup" value="MANAGER" ngDefaultControl>Hiring Manager</md-radio-button>
           <md-radio-button   name="designationGroup" value="RECRUITER" ngDefaultControl>HR Recruiter</md-radio-button>
         </md-radio-group>
-        <span align="start" class="genderErrMsg" *ngIf="errorMap.get('recruiterRole')!=null">{{errorMap.get('recruiterRole')|translate}}</span>
+        <!-- <span align="start" class="genderErrMsg" *ngIf="errorMap.get('recruiterRole')!=null">{{errorMap.get('recruiterRole')|translate}}</span> -->
       </div>
       <div class="assignCheck">
         <md-checkbox name="makeAdmin" *ngIf="isOwner" [(ngModel)]="recruiter.isAdmin">

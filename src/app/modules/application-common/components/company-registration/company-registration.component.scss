@@ -60,7 +60,7 @@ input::-webkit-input-placeholder {
 
 @media (max-width: 375px) {
   .company-container>.company-form>.form-container>.MblNoCompany {
-    md-hint {
+    mat-hint {
       font-size: 8px !important;
     }
   }

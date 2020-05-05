@@ -60,7 +60,7 @@ body{
   padding-bottom: 70px;
   padding-top: 28px;
 }
-md-card {
+mat-card {
   box-shadow: none !important;
   border: 1px solid #e8e7e4;
 }
@@ -113,7 +113,7 @@ md-card {
 }
 
 /*APPLy CSS*/
-input, .md-input-element ,select ,md-option, textarea {
+input, .md-input-element ,select ,mat-option, textarea {
   color: #949494 !important;
   font-size: 13px !important;
   font-weight: 300 !important;
@@ -126,7 +126,7 @@ input, .md-input-element ,select ,md-option, textarea {
 //    @extend .content;
 //  }
 //}
-.md-select-trigger {
+.mat-select-trigger {
   border-bottom: 1px solid rgb(158, 158, 158) !important;
 }
 

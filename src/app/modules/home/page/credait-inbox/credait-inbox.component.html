@@ -2,13 +2,13 @@
      fxLayout="row"
      fxLayoutAlign="start start">
     <div style="width: 100%" fxFlex="100%" fxFlex.sm="100%" fxFlex.xs="100%">
-        <md-select name="associate" style="width: 20%" placeholder="Select People" class="selectUser" (onClose)="associateSelected()" *ngIf="isShowList && paramId == 'associate'" [(ngModel)]="selectedAssociateName">
-            <md-option *ngFor="let name of associatesNames" [value]="name">{{name}}</md-option>
-        </md-select>
-        <md-select name="company" style="width: 20%" placeholder="Select Company" class="selectUser" *ngIf="isShowList && paramId == 'company'" [(ngModel)]="selectedCompanyName"
-                   (onClose)="onCompanySelected()">
-            <md-option *ngFor="let company of companyList" [value]="company.companyName">{{company.companyName}}</md-option>
-        </md-select>
+        <mat-select name="associate" style="width: 20%" placeholder="Select People" class="selectUser" (selectionChange)="associateSelected()" *ngIf="isShowList && paramId == 'associate'" [(ngModel)]="selectedAssociateName">
+            <mat-option *ngFor="let name of associatesNames" [value]="name">{{name}}</mat-option>
+        </mat-select>
+        <mat-select name="company" style="width: 20%" placeholder="Select Company" class="selectUser" *ngIf="isShowList && paramId == 'company'" [(ngModel)]="selectedCompanyName"
+                   (selectionChange)="onCompanySelected()">
+            <mat-option *ngFor="let company of companyList" [value]="company.companyName">{{company.companyName}}</mat-option>
+        </mat-select>
         <div class="table-responsive bor" *ngIf="!isAssociateSelected || !isCompanySelected || isShowProfile">
             <table class="table table-condensed" style="margin-bottom: 0px !important;">
                 <thead>

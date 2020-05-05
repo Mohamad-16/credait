@@ -2,21 +2,25 @@
      fxLayout="row"
      fxLayoutAlign="start start">
 <div class="activeSearchMain">
-  <md-select name="associate" style="margin: 25px 0 20px; width: 20%" placeholder="Select Associate" [(ngModel)]="selectedAssociateName" (onClose)="associateSelected()" class="selectUser" *ngIf="isShowList">
-    <md-option *ngFor="let name of associatesNames" [value]="name">{{name}}</md-option>
-  </md-select>
-  <md-tab-group id="search-box-mar" style="margin-top: 20px;" [style.width]="isCompanyActive ? '100%' : ''" [ngClass]="isAssociatedSelect || isShowProfile || companySelected ?  '' : 'displayN'" [selectedIndex]="selectedIndexVal" (selectedIndexChange)="selectedIndexValue($event)" >
-    <md-tab><!--<a (click)="isDraft()">-->
-      <template md-tab-label>
+  <mat-select name="associate" style="margin: 25px 0 20px; width: 20%" placeholder="Select Associate" [(ngModel)]="selectedAssociateName" (selectionChange)="associateSelected()" class="selectUser" *ngIf="isShowList">
+    <mat-option *ngFor="let name of associatesNames" [value]="name">{{name}}</mat-option>
+  </mat-select>
+  <mat-tab-group id="search-box-mar" style="margin-top: 20px;" [style.width]="isCompanyActive ? '100%' : ''" [ngClass]="isAssociatedSelect || isShowProfile || companySelected ?  '' : 'displayN'" [selectedIndex]="selectedIndexVal" (selectedIndexChange)="selectedIndexValue($event)" >
+    <mat-tab><!--<a (click)="isDraft()">-->
+      <template mat-tab-label>
         Search Draft
       </template>
       <!--</a>-->
       <div class="fixedFilter">
         <div class="mr-16">
           <div class="inputIcon">
-            <md-input-container style="width: 100%">
+            <mat-form-field class="example-full-width">
+              <input matInput class="w-100" [(ngModel)]="searchFilter" (input)="filterSearch()" type="search" placeholder="Search" value="">
+            </mat-form-field>
+
+            <!-- <md-input-container style="width: 100%">
               <input md-input class="w-100" [(ngModel)]="searchFilter" (input)="filterSearch()" type="search" placeholder="Search" value="">
-            </md-input-container>
+            </md-input-container> -->
           </div>
         </div>
       </div>
@@ -31,11 +35,11 @@
             <td>{{draftList.searchName}}</td>
             <td style="width:210px;">{{getDataActive(draftList.cDate)}}</td>
             <td (click)="preventFucn($event)" width="20px">
-              <md-icon [mdMenuTriggerFor]="menu">more_vert</md-icon>
-              <md-menu x-position="before" #menu="mdMenu">
-                <button md-menu-item (click)="editDraft(draftList)">Edit</button>
-                <button md-menu-item (click)="deleteDraft(draftList.id,i)">Delete</button>
-              </md-menu>
+              <mat-icon [matMenuTriggerFor]="menu">more_vert</mat-icon>
+              <mat-menu x-position="before" #menu="mdMenu">
+                <button mat-menu-item (click)="editDraft(draftList)">Edit</button>
+                <button mat-menu-item (click)="deleteDraft(draftList.id,i)">Delete</button>
+              </mat-menu>
             </td>
           </tr>
           <tr>
@@ -44,9 +48,9 @@
           </tbody>
         </table>
       </div>
-    </md-tab>
-    <md-tab>
-      <template md-tab-label>
+    </mat-tab>
+    <mat-tab>
+      <template mat-tab-label>
         Active Search
       </template>
       <div class="fixedFilter">
@@ -57,9 +61,12 @@
         </div>-->
         <div class="mr-16">
           <div class="inputIcon">
-            <md-input-container style="width: 100%">
+            <mat-form-field class="example-full-width">
+              <input matInput class="w-100" [(ngModel)]="searchFilter" (input)="filterSearch()" type="search" placeholder="Search" value="">
+            </mat-form-field>
+            <!-- <md-input-container style="width: 100%">
               <input md-input class="w-100" [(ngModel)]="searchFilter" (input)="filterSearch()" type="search" placeholder="Search" value="">
-            </md-input-container>
+            </md-input-container> -->
           </div>
         </div>
       </div>
@@ -82,11 +89,11 @@
             <td style="width:150px;">{{getDataActive(activeList.cDate)}}</td>
             <td style="width: 200px;">{{getEndTime(activeList.expiryDate)}} left</td>
             <td (click)="preventFucn($event)" width="20px">
-              <md-icon [mdMenuTriggerFor]="menu">more_vert</md-icon>
-              <md-menu x-position="before" #menu="mdMenu">
-                <button md-menu-item (click)="showSearchResult(activeList)">Show Results</button>
-                <button md-menu-item (click)="duplicateActive(activeList)">Duplicate</button>
-              </md-menu>
+              <mat-icon [matMenuTriggerFor]="menu">more_vert</mat-icon>
+              <mat-menu x-position="before" #menu="mdMenu">
+                <button mat-menu-item (click)="showSearchResult(activeList)">Show Results</button>
+                <button mat-menu-item (click)="duplicateActive(activeList)">Duplicate</button>
+              </mat-menu>
             </td>
           </tr>
           <tr  class="lastChildTR" *ngIf="indexVal == activeList.id ? isShowFullDetailActive : ''">
@@ -128,9 +135,9 @@
           </tbody>
         </table>
       </div>
-    </md-tab>
-    <md-tab>
-      <template md-tab-label>
+    </mat-tab>
+    <mat-tab>
+      <template mat-tab-label>
         Completed Search
       </template>
       <div class="fixedFilter">
@@ -141,9 +148,12 @@
         </div>-->
         <div class="mr-16">
           <div class="inputIcon">
-            <md-input-container style="width: 100%">
+            <mat-form-field class="example-full-width">
+              <input matInput class="w-100" [(ngModel)]="searchFilter" (input)="filterSearch()" type="search" placeholder="Search" value="">
+            </mat-form-field>
+            <!-- <md-input-container style="width: 100%">
               <input md-input class="w-100" [(ngModel)]="searchFilter" (input)="filterSearch()" type="search" placeholder="Search" value="">
-            </md-input-container>
+            </md-input-container> -->
           </div>
         </div>
       </div>
@@ -165,11 +175,11 @@
             <td style="width:250px;">{{completedList.searchName}}</td>
             <td style="width:250px;">{{getDataActive(completedList.cDate)}}</td>
             <td (click)="preventFucn($event)" width="20px">
-              <md-icon [mdMenuTriggerFor]="menu">more_vert</md-icon>
-              <md-menu x-position="before" #menu="mdMenu">
-                <button md-menu-item (click)="completedShowResult(completedList)">Show Results</button>
-                <button md-menu-item (click)="completedDuplicate(completedList)">Duplicate</button>
-              </md-menu>
+              <mat-icon [matMenuTriggerFor]="menu">more_vert</mat-icon>
+              <mat-menu x-position="before" #menu="mdMenu">
+                <button mat-menu-item (click)="completedShowResult(completedList)">Show Results</button>
+                <button mat-menu-item (click)="completedDuplicate(completedList)">Duplicate</button>
+              </mat-menu>
             </td>
           </tr>
           <tr *ngIf="indexVal == completedList.id ? isShowFullDetailCompleted  : '' " class="lastChildTR">
@@ -212,8 +222,8 @@
           </tbody>
         </table>
       </div>
-    </md-tab>
-  </md-tab-group>
+    </mat-tab>
+  </mat-tab-group>
 
   <div *ngIf="!isAssociatedSelect && paramId == 'associate'">
     <span style="display: flex;flex-direction: column;align-items: center;font-size: 20px;color: #dadada">No Associate Selected</span>

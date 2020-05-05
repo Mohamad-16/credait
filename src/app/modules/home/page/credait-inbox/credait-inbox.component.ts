@@ -1,29 +1,30 @@
 import {Component, OnInit, ViewContainerRef, Input} from '@angular/core';
-import { Transition, StateService } from "ui-router-ng2"
-import {ConfirmDialogService} from "../../services/confirm-dialog.service";
-import {CredaitInboxSerivces} from "../../services/credait-inbox-service"
-import {MESSAGES,snakBarTimeOut} from "../../app.constants";
-import {MdSnackBar} from '@angular/material';
-import {CredaitInboxParam, CredaitInboxList, JobList} from '../../services/DTOs/credait-inbox'
-import {Utils} from "../../utils/Utils";
+//import { Transition, StateService } from "ui-router-ng2"
+import {ConfirmDialogService} from "src/app/data/service/confirm-dialog.service";
+import {CredaitInboxSerivces} from "src/app/data/service/credait-inbox-service"
+import {MESSAGES,snakBarTimeOut} from "src/app/app.constants";
+import {MatSnackBar} from '@angular/material/snack-bar';
+import {CredaitInboxParam, CredaitInboxList, JobList} from 'src/app/data/service/DTOs/credait-inbox'
+import {Utils} from "src/app/utils/Utils";
 import * as moment from 'moment';
-import {App} from "../../app.common";
-import {AssociateServices} from "../../services/associate.services";
-import {Associate} from "../../services/DTOs/associate";
-import {Company} from "../../services/DTOs/company";
-import {CompanyServices} from "../../services/company.services";
-import {ErrorshowService} from "../../services/error_show.service";
-import {observableServices} from "../../services/observables.services";
+import {App} from "src/app/app.common";
+import {AssociateServices} from "src/app/data/service/associate.services";
+import {Associate} from "src/app/data/service/DTOs/associate";
+import {Company} from "src/app/data/service/DTOs/company";
+import {CompanyServices} from "src/app/data/service/company.services";
+import {ErrorshowService} from "src/app/data/service/error_show.service";
+import {observableServices} from "src/app/data/service/observables.services";
 var humanizeDuration = require('humanize-duration');
 
 @Component({
   selector: 'app-credait-inbox',
   templateUrl: './credait-inbox.component.html',
-  styleUrls: ['./credait-inbox.component.scss','../../../assets/bootstrap/bootstrap.css', '../../../assets/base/wave3.scss']
+  // styleUrls: ['./credait-inbox.component.scss','../../../assets/bootstrap/bootstrap.css', '../../../assets/base/wave3.scss']
+  styleUrls: ['./credait-inbox.component.scss']
 })
 export class CredaitInboxComponent implements OnInit {
   public CurrId:boolean = true;
-  state: StateService;
+  //state: StateService;
   paramObj:any;
   paramId:string;
   isShowList:boolean=false;
@@ -64,17 +65,18 @@ export class CredaitInboxComponent implements OnInit {
   @Input() categoryId;
 
 
-  constructor(private trans: Transition,
+  constructor(
+    //private trans: Transition,
               private dialogsService: ConfirmDialogService,
               public vcr: ViewContainerRef,
               private credaitInboxServices : CredaitInboxSerivces,
-              private snackBar:MdSnackBar,
+              private snackBar:MatSnackBar,
               private observableService : observableServices,
               private associateService: AssociateServices,
               public errorshowService:ErrorshowService,
               private companyService: CompanyServices) {
-                this.state = this.trans.router.stateService;
-                this.paramObj = trans.params();
+                //this.state = this.trans.router.stateService;
+               // this.paramObj = trans.params();
                 this.paramId = this.paramObj.categoryId;
                 if(this.paramId == "associate"){
                   this.isShowList = true;
@@ -197,7 +199,7 @@ export class CredaitInboxComponent implements OnInit {
         //   } );
     }
     App.inboxDetails = JSON.stringify(thread);
-    this.state.go('app.CredaitHome.CredaitInboxDetail');
+    //this.state.go('app.CredaitHome.CredaitInboxDetail');
   }
   makeUnreadThread(threadId, userId){
     this.credaitInboxServices.inboxRead(threadId,userId).subscribe(
@@ -214,7 +216,7 @@ export class CredaitInboxComponent implements OnInit {
   getAssociateList(){
     this.associateService.getAssociateList().subscribe(
         resp => {
-          this.associateList = resp.data;
+          //this.associateList = resp.data;
           this.associatesNames = this.getAssociatesNames();
           this.setAssociateProfileIfSelected();
           this.isBusy=false;
@@ -268,12 +270,12 @@ export class CredaitInboxComponent implements OnInit {
     this.inboxList(true);
       this.credaitInboxServices.credaitCount(App.currentAssociateId).subscribe(
           resp => {
-              if(resp.inbox){
-                  console.log("Ass  count",resp.inbox.unreadCount)
-                  //observable
-                  // this.observableService.setCount(resp.inbox.unreadCount)
-                  App.inboxCount = resp.inbox.unreadCount || 0;
-              }
+              // if(resp.inbox){
+              //     console.log("Ass  count",resp.inbox.unreadCount)
+              //     //observable
+              //     // this.observableService.setCount(resp.inbox.unreadCount)
+              //     App.inboxCount = resp.inbox.unreadCount || 0;
+              // }
           },
           error => {
 
@@ -327,11 +329,11 @@ export class CredaitInboxComponent implements OnInit {
           this.inboxList(true);
             this.credaitInboxServices.credaitCount(App.currentCompanyId).subscribe(
                 resp => {
-                    if(resp.inbox){
-                        //observable
-                        // this.observableService.setCount(resp.inbox.unreadCount)
-                        App.inboxCount = resp.inbox.unreadCount || '0';
-                    }
+                    // if(resp.inbox){
+                    //     //observable
+                    //     // this.observableService.setCount(resp.inbox.unreadCount)
+                    //     App.inboxCount = resp.inbox.unreadCount || '0';
+                    // }
                 },
                 error => {
                   App.inboxCount = '0';

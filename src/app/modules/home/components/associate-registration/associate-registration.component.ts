@@ -6,7 +6,7 @@ import { AssociateServices } from 'src/app/data/service/associate.services';
 //import {TranslateService} from 'ng2-translate';
 //import {DateModel, DatePickerOptions} from "ng2-datepicker/src/components/ng2-datepicker.component";
 import {MatDialog, MatDialogConfig, MatDialogRef} from '@angular/material/dialog';
-import { MatSnackBar }from '@angular';
+import {MatSnackBar} from '@angular/material/snack-bar';
 //import {Transition, StateService, UIRouter} from "ui-router-ng2"
 //import { Observable } from 'rxjs/Observable';
 
@@ -42,9 +42,14 @@ declare var $:any;
             </span>
           </p>
         </div>
-        <md-input placeholder="Enter OTP" name="mobileOTP" [(ngModel)]="otp" (blur)="validateOTP(1)" >
-        <md-hint align="start" *ngIf="errorMap.get('otpMsg')!=null">{{errorMap.get('otpMsg')|translate}}</md-hint>
-        </md-input>
+
+        <mat-form-field class="example-full-width">
+        <input matInput placeholder="Enter OTP" name="mobileOTP" [(ngModel)]="otp" (blur)="validateOTP(1)">
+      </mat-form-field>
+
+      <!-- <md-input placeholder="Enter OTP" name="mobileOTP" [(ngModel)]="otp" (blur)="validateOTP(1)" >
+         <mat-hint align="start" *ngIf="errorMap.get('otpMsg')!=null">{{errorMap.get('otpMsg')|translate}}</mat-hint> 
+        </md-input> -->
         <br>
         <button md-raised-button color="primary" type="submit" (click)="checkOtp()">
           Submit

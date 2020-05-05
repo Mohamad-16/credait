@@ -161,30 +161,30 @@
 .md-ripple-focused .md-ripple-background {
   background-color: rgba(255, 64, 129, 0.1); }
 
-[md-button].md-button-focus.md-primary::after, [md-icon-button].md-button-focus.md-primary::after, [md-raised-button].md-button-focus.md-primary::after, [md-fab].md-button-focus.md-primary::after, [md-mini-fab].md-button-focus.md-primary::after {
+[md-button].md-button-focus.md-primary::after, [mat-icon-button].md-button-focus.md-primary::after, [md-raised-button].md-button-focus.md-primary::after, [md-fab].md-button-focus.md-primary::after, [md-mini-fab].md-button-focus.md-primary::after {
   background-color: rgba(63, 81, 181, 0.12); }
 
-[md-button].md-button-focus.md-accent::after, [md-icon-button].md-button-focus.md-accent::after, [md-raised-button].md-button-focus.md-accent::after, [md-fab].md-button-focus.md-accent::after, [md-mini-fab].md-button-focus.md-accent::after {
+[md-button].md-button-focus.md-accent::after, [mat-icon-button].md-button-focus.md-accent::after, [md-raised-button].md-button-focus.md-accent::after, [md-fab].md-button-focus.md-accent::after, [md-mini-fab].md-button-focus.md-accent::after {
   background-color: rgba(255, 64, 129, 0.12); }
 
-[md-button].md-button-focus.md-warn::after, [md-icon-button].md-button-focus.md-warn::after, [md-raised-button].md-button-focus.md-warn::after, [md-fab].md-button-focus.md-warn::after, [md-mini-fab].md-button-focus.md-warn::after {
+[md-button].md-button-focus.md-warn::after, [mat-icon-button].md-button-focus.md-warn::after, [md-raised-button].md-button-focus.md-warn::after, [md-fab].md-button-focus.md-warn::after, [md-mini-fab].md-button-focus.md-warn::after {
   background-color: rgba(244, 67, 54, 0.12); }
 
-[md-button], [md-icon-button] {
+[md-button], [mat-icon-button] {
   background: transparent; }
-[md-button].md-primary, [md-icon-button].md-primary {
+[md-button].md-primary, [mat-icon-button].md-primary {
   color: #3f51b5; }
-[md-button].md-accent, [md-icon-button].md-accent {
+[md-button].md-accent, [mat-icon-button].md-accent {
   color: #ff4081; }
-[md-button].md-warn, [md-icon-button].md-warn {
+[md-button].md-warn, [mat-icon-button].md-warn {
   color: #f44336; }
-[md-button].md-primary[disabled], [md-button].md-accent[disabled], [md-button].md-warn[disabled], [md-button][disabled][disabled], [md-icon-button].md-primary[disabled], [md-icon-button].md-accent[disabled], [md-icon-button].md-warn[disabled], [md-icon-button][disabled][disabled] {
+[md-button].md-primary[disabled], [md-button].md-accent[disabled], [md-button].md-warn[disabled], [md-button][disabled][disabled], [mat-icon-button].md-primary[disabled], [mat-icon-button].md-accent[disabled], [mat-icon-button].md-warn[disabled], [mat-icon-button][disabled][disabled] {
   color: rgba(0, 0, 0, 0.38); }
-[md-button]:hover.md-primary::after, [md-icon-button]:hover.md-primary::after {
+[md-button]:hover.md-primary::after, [mat-icon-button]:hover.md-primary::after {
   background-color: rgba(63, 81, 181, 0.12); }
-[md-button]:hover.md-accent::after, [md-icon-button]:hover.md-accent::after {
+[md-button]:hover.md-accent::after, [mat-icon-button]:hover.md-accent::after {
   background-color: rgba(255, 64, 129, 0.12); }
-[md-button]:hover.md-warn::after, [md-icon-button]:hover.md-warn::after {
+[md-button]:hover.md-warn::after, [mat-icon-button]:hover.md-warn::after {
   background-color: rgba(244, 67, 54, 0.12); }
 
 [md-raised-button], [md-fab], [md-mini-fab] {
@@ -295,17 +295,17 @@ md-divider {
 md-nav-list .md-list-item:hover, md-nav-list .md-list-item.md-list-item-focus {
   background: rgba(0, 0, 0, 0.04); }
 
-.md-menu-content {
+.mat-menu-content {
   background: white; }
 
-[md-menu-item] {
+[mat-menu-item] {
   background: transparent;
   color: rgba(0, 0, 0, 0.87); }
-[md-menu-item][disabled] {
+[mat-menu-item][disabled] {
   color: rgba(0, 0, 0, 0.38); }
-[md-menu-item] md-icon {
+[mat-menu-item] mat-icon {
   color: rgba(0, 0, 0, 0.54); }
-[md-menu-item]:hover:not([disabled]), [md-menu-item]:focus:not([disabled]) {
+[mat-menu-item]:hover:not([disabled]), [mat-menu-item]:focus:not([disabled]) {
   background: rgba(0, 0, 0, 0.04); }
 
 .md-progress-bar-background {
@@ -450,12 +450,12 @@ md-slide-toggle.md-warn.md-slide-toggle-focused .md-ink-ripple {
 .md-slider-thumb-label-text {
   color: white; }
 
-[md-tab-nav-bar],
-.md-tab-header {
+[mat-tab-nav-bar],
+.mat-tab-header {
   border-bottom: 1px solid  #3cb54b;
 }
 
-.md-tab-label:focus {
+.mat-tab-label:focus {
   background-color: rgba(0, 0, 0, 0.1); }
 
 

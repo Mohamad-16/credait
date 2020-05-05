@@ -27,7 +27,7 @@
         md-input{
             margin-bottom: 12px;
         }
-        md-hint{
+        mat-hint{
             color: red;
         }
 
@@ -38,15 +38,15 @@
             margin-top: 20px;
             app-date-picker{
                 width: 100% !important;
-                md-select{
+                mat-select{
                     width: 33% !important;
                 }
             }
-            md-select{
+            mat-select{
                 width: 33%;
                 margin-top: 18px;
                 margin-bottom: 12px;
-                md-option{
+                mat-option{
                     color: #989898 !important;
                 }
             }
@@ -165,11 +165,11 @@
             .countryCode{
                 display:  flex;
                 overflow: hidden;
-                md-select{
+                mat-select{
                     width: 100%;
                     margin-top: 16px;
-                    .md-select-trigger{
-                        .md-select-value{
+                    .mat-select-trigger{
+                        .mat-select-value{
                             max-width: 123px !important;
                         }
                     }
@@ -391,7 +391,7 @@
     md-input,button{
         width: 100%;
         margin-top: 14px;
-        md-hint{
+        mat-hint{
             color: red;
         }
     }
@@ -453,7 +453,7 @@
     md-input{
         margin-bottom: 12px;
     }
-    md-hint{
+    mat-hint{
         color: red;
     }
 
@@ -465,11 +465,11 @@
         app-date-picker{
             width: 500px !important;
         }
-        md-select{
+        mat-select{
             width: 33%;
             margin-top: 18px;
             margin-bottom: 12px;
-            md-option{
+            mat-option{
                 color: #989898 !important;
             }
         }
@@ -603,7 +603,7 @@
                 border-bottom: 2px solid #3db54a;
             }
         }
-        md-hint{
+        mat-hint{
             position: absolute;
             pointer-events: none;
             bottom:0 !important;
@@ -668,7 +668,7 @@
                 margin-top: 12px;
                 margin-bottom: 12px;
             }
-            md-radio-button, md-input, md-select , md-textarea {
+            md-radio-button, md-input, mat-select , md-textarea {
                 font-size: 14px !important;
             }
         }
@@ -708,7 +708,7 @@
             margin-bottom: 15px !important;
         }
     }
-    app-date-picker md-select:last-child {
+    app-date-picker mat-select:last-child {
         margin-bottom: 0px !important;
     }
     input{

@@ -1,17 +1,17 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
-import {MdDialog, MdDialogConfig, MdDialogRef} from '@angular/material';
-import { Transition, StateService } from "ui-router-ng2"
-import { CompanyServices } from '../../services/company.services'
-import { Recruiter } from '../../services/DTOs/recruiter'
-import {App} from '../../app.common'
-import {MapService} from "../../services/map.service";
-import {MESSAGES, snakBarTimeOut} from "../../app.constants";
-import {MdSnackBar} from '@angular/material';
-import { SharedNavigate} from '../../services/sharedNavigate.service';
-import { CreditSerivces } from '../../services/credit.services';
-import {UIRouter} from "ui-router-ng2";
-import {REGEX} from "../../services/regex.service";
-import {ErrorshowService} from "../../services/error_show.service";
+import {MatDialog, MatDialogConfig, MatDialogRef} from '@angular/material/dialog';
+//import { Transition, StateService } from "ui-router-ng2"
+import { CompanyServices } from 'src/app/data/service/company.services'
+import { Recruiter } from 'src/app/data/service/DTOs/recruiter'
+import {App} from 'src/app/app.common'
+import {MapService} from "src/app/data/service/map.service";
+import {MESSAGES, snakBarTimeOut} from "src/app/app.constants";
+import {MatSnackBar} from '@angular/material/snack-bar';
+import { SharedNavigate} from 'src/app/data/service/sharedNavigate.service';
+import { CreditSerivces } from 'src/app/data/service/credit.services';
+//import {UIRouter} from "ui-router-ng2";
+import {REGEX} from "src/app/data/service/regex.service";
+import {ErrorshowService} from "src/app/data/service/error_show.service";
 
 @Component({
   selector: 'app-tokendialog',
@@ -26,17 +26,18 @@ export class TokenDialogComponent implements OnInit {
   userOrCompanyId;
   catId;
 
-  state: StateService;
+  //state: StateService;
 
   constructor(private companyService:  CompanyServices,
               public ErrorshowService:ErrorshowService,
               public creditService:CreditSerivces,
-              stateService: StateService,
+              //stateService: StateService,
               private serv:SharedNavigate,
-              private dialogRef: MdDialogRef<TokenDialogComponent>,
-              private router: UIRouter,private snackBar:MdSnackBar)
+              private dialogRef: MatDialogRef<TokenDialogComponent>,
+              //private router: UIRouter,
+              private snackBar:MatSnackBar)
   {
-    this.state = stateService;
+    //this.state = stateService;
    
   }
 
@@ -51,13 +52,13 @@ export class TokenDialogComponent implements OnInit {
     //redirect the payment page when user dont have token
       if(type == "Individual"){
         this.catId = 'profile';
-        this.state.go('app.CredaitHome.Payment');
+        //this.state.go('app.CredaitHome.Payment');
         this.serv.raiseEvent("me")
         var day =new Date()
         console.log("day>>>",day)
       }else{
         this.catId = 'company';
-        this.state.go('app.CredaitHome.CompanyPayment');
+        //this.state.go('app.CredaitHome.CompanyPayment');
         this.serv.raiseEvent("company")
       }
       this.dialogRef.close();
@@ -72,7 +73,7 @@ export class TokenDialogComponent implements OnInit {
     //this service assingne to token perticular user and active the token
     this.creditService.assigneToken(data).subscribe(
     resp=>{
-    if(resp.statusMessage == "Success"){
+    if(resp){
       this.snackBar.open('Your token assinged successfully.', null, {duration: 5000});
       this.dialogRef.close(true);
     }

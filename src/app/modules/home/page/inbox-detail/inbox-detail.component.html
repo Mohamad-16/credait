@@ -72,20 +72,20 @@
         <h2>{{threadDetail.threadValue.values[0].subject}}</h2>
         <div class="detail mb-2">
           <p>{{threadDetail.threadValue.values[0].msg}}</p>
-          <button  md-icon-button [mdMenuTriggerFor]="menu" class="toggleIcon">
-            <md-icon>more_vert</md-icon>
+          <button  mat-icon-button [matMenuTriggerFor]="menu" class="toggleIcon">
+            <mat-icon>more_vert</mat-icon>
           </button>
-          <md-menu #menu="mdMenu">
-            <button md-menu-item (click)="changeMind()" [disabled]="threadDetail.threadValue.values[0].inviteStatus != 'NOT_INTERESTED'">
+          <mat-menu #menu="mdMenu">
+            <button mat-menu-item (click)="changeMind()" [disabled]="threadDetail.threadValue.values[0].inviteStatus != 'NOT_INTERESTED'">
               <span>Change Mind</span>
             </button>
-            <button [disabled]="threadDetail.threadValue.values[0].isSpam" md-menu-item (click)="reportSpamPopup()">
+            <button [disabled]="threadDetail.threadValue.values[0].isSpam" mat-menu-item (click)="reportSpamPopup()">
               <span>Report Spam / Abuse</span>
             </button>
-            <button [disabled]="threadDetail.threadValue.values[0].isBlocked" md-menu-item (click)="blockCompany()" >
+            <button [disabled]="threadDetail.threadValue.values[0].isBlocked" mat-menu-item (click)="blockCompany()" >
               <span>Block this company</span>
             </button>
-          </md-menu>
+          </mat-menu>
         </div>
       </div>
       <div class="moreOptions">

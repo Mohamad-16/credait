@@ -29,7 +29,7 @@
 
 .inputIcon {
   position: relative;
-  span, md-icon {
+  span, mat-icon {
     position: absolute;
     right: 4px;
     top: -3px;
@@ -52,10 +52,10 @@
   margin-right: 0;
 }
 @media (max-width:960px)  {
-  .md-tab-body-wrapper {
+  .mat-tab-body-wrapper {
     top: inherit !important;
   }
-  .md-tab-header {
+  .mat-tab-header {
     position: relative !important;
     top: inherit !important;
     left: inherit !important;
@@ -87,7 +87,7 @@
       font-size: 12px !important;
     }
   }
-  md-select{
+  mat-select{
     width: 100% !important;
   }
 }
@@ -114,7 +114,7 @@
       font-size: 11px !important;
     }
   }
-  md-select{
+  mat-select{
     width: 100% !important;
   }
 }

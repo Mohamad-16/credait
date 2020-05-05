@@ -1,34 +1,36 @@
 import {Component, OnInit, ViewContainerRef, Input} from '@angular/core';
-import { Transition, StateService } from "ui-router-ng2"
-import {ConfirmDialogService} from "../../services/confirm-dialog.service";
-import {CredaitInboxSerivces} from "../../services/credait-inbox-service"
-import {MESSAGES,snakBarTimeOut} from "../../app.constants";
-import {MdSnackBar, MdDialog} from '@angular/material';
-import {CredaitInboxParam,CredaitInboxList} from '../../services/DTOs/credait-inbox'
-import {Utils} from "../../utils/Utils";
+//import { Transition, StateService } from "ui-router-ng2"
+import {ConfirmDialogService} from "src/app/data/service/confirm-dialog.service";
+import {CredaitInboxSerivces} from "src/app/data/service/credait-inbox-service"
+import {MESSAGES,snakBarTimeOut} from "src/app/app.constants";
+import { MatDialog} from '@angular/material/dialog';
+import {MatSnackBar} from '@angular/material/snack-bar';
+import {CredaitInboxParam,CredaitInboxList} from 'src/app/data/service/DTOs/credait-inbox'
+import {Utils} from "src/app/utils/Utils";
 import * as moment from 'moment';
-import {App} from "../../app.common";
-import {AssociateServices} from "../../services/associate.services";
-import {Associate} from "../../services/DTOs/associate";
-import {Company} from "../../services/DTOs/company";
-import {CompanyServices} from "../../services/company.services";
-import {searchListParam,SearchListResult,SearchList} from "../../services/DTOs/search-list"
-import {SearchServices} from "../../services/search.services"
-import {Filter} from "../../services/DTOs/common";
-import {ValidationHelper} from "../../utils/validation-helper";
-import {ErrorshowService} from "../../services/error_show.service";
-import { SearchResultRequest} from '../../services/DTOs/search'
+import {App} from "src/app/app.common";
+import {AssociateServices} from "src/app/data/service/associate.services";
+import {Associate} from "src/app/data/service/DTOs/associate";
+import {Company} from "src/app/data/service/DTOs/company";
+import {CompanyServices} from "src/app/data/service/company.services";
+import {searchListParam,SearchListResult,SearchList} from "src/app/data/service/DTOs/search-list"
+import {SearchServices} from "src/app/data/service/search.services"
+import {Filter} from "src/app/data/service/DTOs/common";
+import {ValidationHelper} from "src/app/utils/validation-helper";
+import {ErrorshowService} from "src/app/data/service/error_show.service";
+import { SearchResultRequest} from 'src/app/data/service/DTOs/search'
 var humanizeDuration = require('humanize-duration');
 declare var $:any;
 
 @Component({
   selector: 'app-active-search',
   templateUrl: './active-search.component.html',
-  styleUrls: ['./active-search.component.scss', '../../../assets/base/wave3.scss']
+  //styleUrls: ['./active-search.component.scss', '../../../assets/base/wave3.scss']
+  styleUrls: ['./active-search.component.scss']
 })
 export class ActiveSearchComponent implements OnInit {
 
-  state: StateService;
+  //state: StateService;
   isShowFullDetailActive:boolean=false;
   isShowFullDetailCompleted:boolean=false;
   indexVal;
@@ -91,18 +93,18 @@ export class ActiveSearchComponent implements OnInit {
   @Input() isOnClose;
 
   constructor(
-      private trans: Transition,
-      private snackBar:MdSnackBar,
+      //private trans: Transition,
+      private snackBar:MatSnackBar,
       private associateService: AssociateServices,
       private companyService: CompanyServices,
       private SearchService : SearchServices,
       private dialogsService: ConfirmDialogService,
       public vcr: ViewContainerRef,
       public ErrorshowService:ErrorshowService,
-      public dialog: MdDialog) {
+      public dialog: MatDialog) {
          this.rawSeachList=[];
-        this.state = this.trans.router.stateService;
-        this.paramObj = trans.params();
+        //this.state = this.trans.router.stateService;
+        //this.paramObj = trans.params();
         this.paramId = this.paramObj.isCategory;
         if(this.paramId == 'associate'){
           this.isShowList=true;
@@ -211,20 +213,20 @@ export class ActiveSearchComponent implements OnInit {
     this.searchListParams.type=this.status;
     Utils.cleanObject(this.searchListParams);
     console.log("out",this.rawSeachList)
-    this.SearchService.searchList(this.searchListParams).subscribe(
-        result => {
-          this.rawSearchListResult = result;
-          var rawsearchList = this.rawSeachList.concat(this.rawSearchListResult.searchList);
-          this.rawSeachList=rawsearchList;
-          this.rawSearchListData = rawsearchList;
-          this.isUpdating=false;
-          this.isBusy=false;
-        },
-        error => {
-          this.isBusy = false;
-          this.ErrorshowService.Showerror(error.status);
-        }
-    )
+    // this.SearchService.searchList(this.searchListParams).subscribe(
+    //     result => {
+    //       this.rawSearchListResult = result;
+    //       var rawsearchList = this.rawSeachList.concat(this.rawSearchListResult.searchList);
+    //       this.rawSeachList=rawsearchList;
+    //       this.rawSearchListData = rawsearchList;
+    //       this.isUpdating=false;
+    //       this.isBusy=false;
+    //     },
+    //     error => {
+    //       this.isBusy = false;
+    //       this.ErrorshowService.Showerror(error.status);
+    //     }
+    // )
   }
 
   onLoadMoreDraft(){
@@ -266,7 +268,7 @@ export class ActiveSearchComponent implements OnInit {
   getAssociateList(){
     this.associateService.getAssociateList().subscribe(
         resp => {
-          this.associateList = resp.data;
+          //this.associateList = resp.data;
           this.associatesNames = this.getAssociatesNames();
           this.setAssociateProfileIfSelected();
           this.isBusy=false;
@@ -357,16 +359,16 @@ export class ActiveSearchComponent implements OnInit {
         .subscribe(res => {
           if(res){
             this.isBusy = true;
-            this.SearchService.searchActiveDelete(searchListId).subscribe(
-                resp =>{
-                  this.rawSeachList.splice(index,1);
-                  this.isBusy=false;
-                },
-                error =>{
-                  this.isBusy=false;
-                  this.ErrorshowService.Showerror(error.status);
-                }
-            )
+            // this.SearchService.searchActiveDelete(searchListId).subscribe(
+            //     resp =>{
+            //       this.rawSeachList.splice(index,1);
+            //       this.isBusy=false;
+            //     },
+            //     error =>{
+            //       this.isBusy=false;
+            //       this.ErrorshowService.Showerror(error.status);
+            //     }
+            // )
           }
           // console.log(res);
         });
@@ -383,27 +385,27 @@ export class ActiveSearchComponent implements OnInit {
     App.searchId = searchResult.id;
     App.isNewSearch = this.isNewSearchValue;
     App.isCredential=activeSearchItem.prioritizeBy;
-    this.state.go('app.SearchResultComponent');
+    //this.state.go('app.SearchResultComponent');
   }
   
   editDraft(draftList) {
     App.searchId=draftList.id;
     if(this.isCompanyActive){
-      this.SearchService.searchGetList(App.searchId).subscribe(
-          resp => {
-            App.isRecruiter = resp.isRecruiter;
-            App.isHiringManager = JSON.stringify(resp.isManager);
-            App.isAdmin = resp.isAdmin;
-            App.searchEditParam=JSON.stringify(draftList);
-            //whenever edit the drft clear the before search params in search candidate page
-            App.searchId = '';
-            App.searchResultData = '';
-            App.isNewSearch = '';
-            this.state.go('app.SearchCandidate');
-          },
-          error => {
-          }
-      );
+      // this.SearchService.searchGetList(App.searchId).subscribe(
+      //     resp => {
+      //       App.isRecruiter = resp.isRecruiter;
+      //       App.isHiringManager = JSON.stringify(resp.isManager);
+      //       App.isAdmin = resp.isAdmin;
+      //       App.searchEditParam=JSON.stringify(draftList);
+      //       //whenever edit the drft clear the before search params in search candidate page
+      //       App.searchId = '';
+      //       App.searchResultData = '';
+      //       App.isNewSearch = '';
+      //      // this.state.go('app.SearchCandidate');
+      //     },
+      //     error => {
+      //     }
+      // );
     }else {
       localStorage.removeItem('isAdmin');
       localStorage.removeItem('isRecruiter');
@@ -413,7 +415,7 @@ export class ActiveSearchComponent implements OnInit {
       App.searchResultData = '';
       App.isNewSearch = '';
       App.searchEditParam=JSON.stringify(draftList);
-      this.state.go('app.SearchCandidate');
+      //this.state.go('app.SearchCandidate');
     }
   }
   duplicateActive(activeList){
@@ -421,7 +423,7 @@ export class ActiveSearchComponent implements OnInit {
     dupParams.id = undefined;
     dupParams.userIdArr = undefined;
     App.searchEditParam=JSON.stringify(dupParams);
-    this.state.go('app.SearchCandidate');
+    //this.state.go('app.SearchCandidate');
   }
 
   completedShowResult(completedList){
@@ -434,11 +436,11 @@ export class ActiveSearchComponent implements OnInit {
     App.searchId=searchResult.id;
     App.isNewSearch=this.isNewSearchValue;
     App.isCredential=completedList.prioritizeBy;
-    this.state.go('app.SearchResultComponent');
+    //this.state.go('app.SearchResultComponent');
   }
 
   completedDuplicate(activeList){
     App.searchEditParam=JSON.stringify(activeList);
-    this.state.go('app.SearchCandidate');
+    //this.state.go('app.SearchCandidate');
   }
 }

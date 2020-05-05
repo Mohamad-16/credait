@@ -24,7 +24,7 @@ import { TokenDialogComponent } from './components/tokendialog/tokendialog.compo
 import { AssociateRegistrationComponent } from './components/associate-registration/associate-registration.component';
 import { RegistrationUpdateComponent } from './components/registration-update/registration-update.component';
 import {MatSnackBarModule} from '@angular/material/snack-bar';
-
+import {MatInputModule} from '@angular/material/input';
 
 @NgModule({
   declarations: [
@@ -64,7 +64,9 @@ import {MatSnackBarModule} from '@angular/material/snack-bar';
     MatDialogModule,
     ApplicationCommonModule,
     ProfileSetupRoutingModule,
-    AngularMaterialModule
+    AngularMaterialModule,
+    MatInputModule,
+    MatSnackBarModule
   ]
 })
 export class HomeModule { }

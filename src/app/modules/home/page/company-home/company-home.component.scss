@@ -1,4 +1,4 @@
-  .companyList .companyHeader md-select {
+  .companyList .companyHeader mat-select {
   margin-left: 0px;
 }
 .companyList .companyHeader i {
@@ -146,7 +146,7 @@
   .companyHeader div {
     margin-bottom: 10px !important;
   }
-  md-select{
+  mat-select{
     margin-top: 16px !important;
   }
 }
@@ -158,10 +158,10 @@
       margin-top: 10px !important;
       width: 88% !important;
     }
-    .companyHeader > .flex-item > md-select{
+    .companyHeader > .flex-item > mat-select{
       width: 88% !important;
     }
-      //.companyHeader > .flex-item > md-select
+      //.companyHeader > .flex-item > mat-select
       //{
       //  width: 88% !important;
       //  margin-top: 16px !important;
@@ -174,7 +174,7 @@
 }
 /*
 @media (max-width:960px)  {
-  .md-tab-header {
+  .mat-tab-header {
     position: fixed !important;
     top: 72px;
     left: 0;
@@ -183,7 +183,7 @@
     z-index: 2;
     background: #fff;
   }
-  .md-tab-body-wrapper {
+  .mat-tab-body-wrapper {
     top: 42px;
   }
 }*/

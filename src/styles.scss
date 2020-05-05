@@ -35,24 +35,24 @@ color: #c8c8c8 !important;
 //}
 
 
-md-select:focus:not(.md-select-disabled) .md-select-trigger{
+mat-select:focus:not(.mat-select-disabled) .mat-select-trigger{
   border-bottom:1px solid #3db54a !important;
   color: #3db54a !important;
 }
-.md-select-trigger {
+.mat-select-trigger {
   border-bottom: 1px solid rgb(232, 231, 228) !important;
 }
-md-select:focus:not(.md-select-disabled) .md-select-arrow{
+mat-select:focus:not(.mat-select-disabled) .mat-select-arrow{
   color: $brandClr-green;
 }
-md-option.md-selected {
+mat-option.mat-selected {
  color:  #3db54a !important;
 }
 
-.md-select-value{
+.mat-select-value{
   color: $brandClr-dark !important;
 }
-md-option {
+mat-option {
   color: $brandClr-dark !important;
 }
 
@@ -152,7 +152,7 @@ tag {
 .default.ng2-tag-input--focused {
   border-bottom: 2px solid $brandClr-green !important;
 }
-md-hint{
+mat-hint{
   color: red !important;
 }
 
@@ -161,7 +161,7 @@ app-date-picker{
   justify-content: space-between;
 }
 
-md-menu{
+mat-menu{
   button{
     span{
       color: $brandClr-dark !important;
@@ -201,9 +201,9 @@ md-ink-bar{
 .capitalize{
   text-transform: capitalize;
 }
-.md-menu
+.mat-menu
 {
-  .md-select-value
+  .mat-select-value
   {
     text-transform: capitalize;
   }
@@ -439,7 +439,7 @@ md-ink-bar{
   .panel-window{
     height: 320px;
     margin-top: 12px;
-    md-card{
+    mat-card{
       form {
         display: flex;
         width: 100%;
@@ -490,13 +490,13 @@ md-ink-bar{
  /* md-dialog-container {
     max-width: 96vh !important;
   }*/
-  .industry-main .panel-window md-card .card-panel{
+  .industry-main .panel-window mat-card .card-panel{
     min-width: initial !important;
   }
 }
 
 @media (max-width: 375px) {
-  .industry-main .panel-window md-card{
+  .industry-main .panel-window mat-card{
     form {
       display: flex;
       width: 100%;
@@ -551,7 +551,7 @@ md-ink-bar{
   .ngTagInput{
     height: initial !important;
   }
-  .industry-main .panel-window md-card .card-panel{
+  .industry-main .panel-window mat-card .card-panel{
 
     button {
       width: 97% !important;
@@ -560,7 +560,7 @@ md-ink-bar{
   app-date-picker {
     display: flex;
     flex-direction: column;
-    md-select {
+    mat-select {
       width: 100% !important;
       margin-bottom: 28px ;
     }
@@ -579,7 +579,7 @@ md-ink-bar{
         right: 12px !important;
       }
     }
-   /* md-select {
+   /* mat-select {
       width: 91% !important;
     }*/
   }
@@ -587,7 +587,7 @@ md-ink-bar{
 
 @media (max-width: 480px)  {
   app-date-picker {
-    md-select:last-child {
+    mat-select:last-child {
       margin-bottom: 0px !important; ;
     }
   }
@@ -673,7 +673,7 @@ md-ink-bar{
         }
       }
       .panel-window {
-        md-card  {
+        mat-card  {
           width: auto !important;
           padding: 10px !important;
           form {
@@ -708,7 +708,7 @@ md-ink-bar{
   }
 }
 .panel-window {
-  md-card  {
+  mat-card  {
     form {
       display: flex;
       width: 100%;
@@ -744,7 +744,7 @@ md-ink-bar{
     }
   }
 }*/
-/*.md-tab-header {
+/*.mat-tab-header {
   position: fixed !important;
   left: 0;
   right: 0;
@@ -753,7 +753,7 @@ md-ink-bar{
   z-index: 15;
   background: #fff;
 }
-.md-tab-body-wrapper {
+.mat-tab-body-wrapper {
   top: 49px;
 }*/
 @media (min-width: 641px){
@@ -798,7 +798,7 @@ md-ink-bar{
   //  width: inherit !important;
   //  /*display: inline-block;*/
   //
-  //  md-icon {
+  //  mat-icon {
   //    margin-left: inherit !important;
   //  }
   //}
@@ -845,7 +845,7 @@ md-ink-bar{
       display: block;
     }
   }*/
-  .md-tab-label, .md-tab-label:focus {
+  .mat-tab-label, .mat-tab-label:focus {
     line-height: 43px !important;
     height: 45px !important;
     font-size: 13px !important;
@@ -908,7 +908,7 @@ md-ink-bar{
         font-size: 15px !important;
       }
     }
-    .tm-sorting > md-card {
+    .tm-sorting > mat-card {
       margin-bottom: 10px !important;
       margin-right: 0px !important;
     }
@@ -967,7 +967,7 @@ md-ink-bar{
       cursor: pointer;
     }
   }
- /* .md-tab-header {
+ /* .mat-tab-header {
     position: fixed !important;
     top: 72px;
     left: 0;
@@ -976,7 +976,7 @@ md-ink-bar{
     z-index: 2;
     background: #fff;
   }
-  .md-tab-body-wrapper {
+  .mat-tab-body-wrapper {
     top: 42px;
   }*/
   .selectUser{
@@ -1015,7 +1015,7 @@ md-ink-bar{
     width: 50px;
     height: 40px;
     text-align: center;
-    md-icon {
+    mat-icon {
       position: relative;
       top: 6px;
     }
@@ -1042,7 +1042,7 @@ md-ink-bar{
       cursor: pointer;
     }
   }
- /* .md-tab-header {
+ /* .mat-tab-header {
     position: fixed !important;
     top: 72px;
     left: 0;
@@ -1051,7 +1051,7 @@ md-ink-bar{
     z-index: 2;
     background: #fff;
   }
-  .md-tab-body-wrapper {
+  .mat-tab-body-wrapper {
     top: 42px;
   }*/
   .selectUser{
@@ -1090,7 +1090,7 @@ md-ink-bar{
     width: 50px;
     height: 40px;
     text-align: center;
-    md-icon {
+    mat-icon {
       position: relative;
       top: 6px;
     }
@@ -1139,8 +1139,8 @@ app-go-back {
   }
 }
 @media (min-width: 691px)  {
-  .associate-header > .flex-item > md-select, .associate-header > .flex-item > md-input-container,
-  .companyHeader > .flex-item > md-select, .companyHeader > .flex-item > md-input-container
+  .associate-header > .flex-item > mat-select, .associate-header > .flex-item > md-input-container,
+  .companyHeader > .flex-item > mat-select, .companyHeader > .flex-item > md-input-container
   {
     width: 70% !important;
     .material-icons {
@@ -1160,8 +1160,8 @@ app-go-back {
   }
 }
 @media (max-width: 690px)  {
-  .associate-header > .flex-item > md-select, .associate-header > .flex-item > md-input-container,
-  .companyHeader > .flex-item > md-select, .companyHeader > .flex-item > md-input-container
+  .associate-header > .flex-item > mat-select, .associate-header > .flex-item > md-input-container,
+  .companyHeader > .flex-item > mat-select, .companyHeader > .flex-item > md-input-container
   {
     width: 100% !important;
   }
@@ -1485,19 +1485,19 @@ and (orientation: landscape) {
   width: 90%;
 }
 
-//md-hint font size
+//mat-hint font size
 
-md-hint{
+mat-hint{
   font-size: 11px !important;
 }
 
 //@media (max-width: 690px) {
-//  md-hint{
+//  mat-hint{
 //    font-size: 10px !important;
 //  }
 //}
 //@media (max-width: 375px) {
-//  md-hint{
+//  mat-hint{
 //    font-size: 9px !important;
 //  }
 //}

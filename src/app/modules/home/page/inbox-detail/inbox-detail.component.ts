@@ -1,30 +1,31 @@
 import { Component, OnInit, ViewContainerRef } from '@angular/core';
-import {MdDialog, MdDialogConfig, MdDialogRef } from '@angular/material';
-import {NotIntrestedPopupComponent} from "../not-intrested-popup/not-intrested-popup.component";
-import {ReportSpamPopupComponent} from "../report-spam-popup/report-spam-popup.component";
-import { Transition, StateService } from "ui-router-ng2"
-import {ConfirmDialogService} from "../../services/confirm-dialog.service";
-import {CredaitInboxSerivces} from "../../services/credait-inbox-service"
-import {MESSAGES,snakBarTimeOut} from "../../app.constants";
-import {MdSnackBar} from '@angular/material';
-import {inboxDetail, Notification} from '../../services/DTOs/credait-inbox'
-import {Chat,Message,sendChat,RootObjectChat} from "../../services/DTOs/inbox-chat";
-import {Utils} from "../../utils/Utils";
+import {MatDialog, MatDialogConfig, MatDialogRef } from '@angular/material/dialog';
+// import {NotIntrestedPopupComponent} from "../not-intrested-popup/not-intrested-popup.component";
+// import {ReportSpamPopupComponent} from "../report-spam-popup/report-spam-popup.component";
+// import { Transition, StateService } from "ui-router-ng2"
+import {ConfirmDialogService} from "src/app/data/service/confirm-dialog.service";
+import {CredaitInboxSerivces} from "src/app/data/service/credait-inbox-service"
+import {MESSAGES,snakBarTimeOut} from "src/app/app.constants";
+import {MatSnackBar} from '@angular/material/snack-bar';
+import {inboxDetail, Notification} from 'src/app/data/service/DTOs/credait-inbox'
+import {Chat,Message,sendChat,RootObjectChat} from "src/app/data/service/DTOs/inbox-chat";
+import {Utils} from "src/app/utils/Utils";
 import * as moment from 'moment';
-import {App} from "../../app.common";
-import{ UserProfile} from '../../services/DTOs/profile'
-import {ErrorshowService} from "../../services/error_show.service";
+import {App} from "src/app/app.common";
+import{ UserProfile} from 'src/app/data/service/DTOs/profile'
+import {ErrorshowService} from "src/app/data/service/error_show.service";
 var humanizeDuration = require('humanize-duration');
 
 @Component({
   selector: 'app-inbox-detail',
   templateUrl: './inbox-detail.component.html',
-  styleUrls: ['./inbox-detail.component.scss','../../../assets/bootstrap/bootstrap.css', '../../../assets/base/wave3.scss']
+  //styleUrls: ['./inbox-detail.component.scss','../../../assets/bootstrap/bootstrap.css', '../../../assets/base/wave3.scss']
+  styleUrls: ['./inbox-detail.component.scss']
 })
 export class InboxDetailComponent implements OnInit {
   isBusy : boolean = false;
   isProfileDetails : boolean = false;
-  state: StateService;
+  //state: StateService;
   threadDetail;
   userProfile : UserProfile;
   ownerId : string;
@@ -36,16 +37,16 @@ export class InboxDetailComponent implements OnInit {
   isDiffTime:boolean=false;
   isNotShared:boolean=false;
 
-    constructor(public dialog: MdDialog,
-              public dialogRef : MdDialogRef<any>,
-              private trans: Transition,
+    constructor(public dialog: MatDialog,
+              public dialogRef : MatDialogRef<any>,
+              //private trans: Transition,
               private dialogsService: ConfirmDialogService,
               public vcr: ViewContainerRef,
               private credaitInboxServices : CredaitInboxSerivces,
-              private snackBar:MdSnackBar,
+              private snackBar:MatSnackBar,
               public ErrorshowService:ErrorshowService
               ) {
-                this.state = this.trans.router.stateService;
+                //this.state = this.trans.router.stateService;
                 if(!App.inboxDetails){
                     window.history.back();
                 }
@@ -62,9 +63,9 @@ export class InboxDetailComponent implements OnInit {
   }
 
   notIntersted() {
-    const config = new MdDialogConfig();
+    const config = new MatDialogConfig();
     config.viewContainerRef = this.vcr;
-      this.dialogRef = this.dialog.open(NotIntrestedPopupComponent, config);
+     // this.dialogRef = this.dialog.open(NotIntrestedPopupComponent, config);
       this.dialogRef.componentInstance.mailId = this.mail.id;
     //   let userId = this.ownerId;
       this.dialogRef.componentInstance.userId = this.ownerId;
@@ -80,9 +81,9 @@ export class InboxDetailComponent implements OnInit {
 
 
   reportSpamPopup() {
-    const config = new MdDialogConfig();
+    const config = new MatDialogConfig();
     config.viewContainerRef = this.vcr;
-    this.dialogRef = this.dialog.open(ReportSpamPopupComponent, config);
+    //this.dialogRef = this.dialog.open(ReportSpamPopupComponent, config);
     this.dialogRef.componentInstance.mailId = this.mail.id;
     // let userId = detail.toUser[0];
     // this.dialogRef.componentInstance.userId = userId.id;
@@ -181,7 +182,7 @@ export class InboxDetailComponent implements OnInit {
         this.isProfileDetails=true;
         this.credaitInboxServices.getProfile(userId,this.ownerId, this.threadDetail.id).subscribe(
             resp => {
-                this.userProfile=resp.user;
+                //this.userProfile=resp.user;
                 this.isProfileDetails = false;
             },
             error => {
@@ -216,7 +217,7 @@ export class InboxDetailComponent implements OnInit {
                     // this.getChatMessage = this.getChatDetails.chat;
                     // this.chatMessage = this.getChatMessage.messages;
 
-                    this.chatList = resp.chatList;
+                    //this.chatList = resp.chatList;
                     this.isBusy = false;
                 },
                 error => {
@@ -277,7 +278,7 @@ export class InboxDetailComponent implements OnInit {
             this.isBusy=true;
             this.credaitInboxServices.sendChat(request).subscribe(
                 resp => {
-                    this.chatList.push(resp.chat);
+                   // this.chatList.push(resp.chat);
                     this.chatMessage = '';
                     this.isBusy = false;
                 },
