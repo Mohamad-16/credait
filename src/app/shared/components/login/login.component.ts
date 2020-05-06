@@ -115,7 +115,7 @@ export class LoginComponent implements OnInit {
             App.isOTPSignin = 'false';
             App.registerData = '';
             //TODO
-            this.router.navigate(['/profile-setup']);
+            this.router.navigate(['/home']);
             // this.router.navigate(['/'])
             // this.state.go('app.CredaitHome.profilePage', { canShowWelcomeMsg: false });
           } else {

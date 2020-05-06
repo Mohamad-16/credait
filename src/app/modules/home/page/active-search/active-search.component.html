@@ -1,4 +1,4 @@
-<div class="flex-container"
+<div class="flex-container padCls"
      fxLayout="row"
      fxLayoutAlign="start start">
 <div class="activeSearchMain">
@@ -6,10 +6,10 @@
     <mat-option *ngFor="let name of associatesNames" [value]="name">{{name}}</mat-option>
   </mat-select>
   <mat-tab-group id="search-box-mar" style="margin-top: 20px;" [style.width]="isCompanyActive ? '100%' : ''" [ngClass]="isAssociatedSelect || isShowProfile || companySelected ?  '' : 'displayN'" [selectedIndex]="selectedIndexVal" (selectedIndexChange)="selectedIndexValue($event)" >
-    <mat-tab><!--<a (click)="isDraft()">-->
-      <template mat-tab-label>
+    <mat-tab label="Search Draft"><!--<a (click)="isDraft()">-->
+      <!-- <template mat-tab-label>
         Search Draft
-      </template>
+      </template> -->
       <!--</a>-->
       <div class="fixedFilter">
         <div class="mr-16">
@@ -50,10 +50,10 @@
         </table>
       </div>
     </mat-tab>
-    <mat-tab>
-      <template mat-tab-label>
+    <mat-tab label="Active Search">
+      <!-- <template mat-tab-label>
         Active Search
-      </template>
+      </template> -->
       <div class="fixedFilter">
         <!--<div>
           <div class="msgIntimation">
@@ -137,10 +137,10 @@
         </table>
       </div>
     </mat-tab>
-    <mat-tab>
-      <template mat-tab-label>
+    <mat-tab label="Completed Search">
+      <!-- <template mat-tab-label>
         Completed Search
-      </template>
+      </template> -->
       <div class="fixedFilter">
         <!--<div>
           <div class="msgIntimation">

@@ -14,6 +14,7 @@ import {Company} from "src/app/data/service/DTOs/company";
 import {CompanyServices} from "src/app/data/service/company.services";
 import {ErrorshowService} from "src/app/data/service/error_show.service";
 import {observableServices} from "src/app/data/service/observables.services";
+import { ActivatedRoute } from '@angular/router';
 var humanizeDuration = require('humanize-duration');
 
 @Component({
@@ -26,7 +27,7 @@ export class CredaitInboxComponent implements OnInit {
   public CurrId:boolean = true;
   //state: StateService;
   paramObj:any;
-  paramId:string;
+  paramId:any;
   isShowList:boolean=false;
   isBusy : boolean = false;
   inboxParam = new CredaitInboxParam();
@@ -66,7 +67,8 @@ export class CredaitInboxComponent implements OnInit {
 
 
   constructor(
-    //private trans: Transition,
+    //private trans: Transition,private 
+              private acRoute:ActivatedRoute,
               private dialogsService: ConfirmDialogService,
               public vcr: ViewContainerRef,
               private credaitInboxServices : CredaitInboxSerivces,
@@ -77,7 +79,9 @@ export class CredaitInboxComponent implements OnInit {
               private companyService: CompanyServices) {
                 //this.state = this.trans.router.stateService;
                // this.paramObj = trans.params();
-                this.paramId = this.paramObj.categoryId;
+                //this.paramId = this.paramObj.categoryId;
+                this.paramId=this.acRoute.snapshot.params.categoryId;
+                //this.paramId='profile';
                 if(this.paramId == "associate"){
                   this.isShowList = true;
                   this.getAssociateList();

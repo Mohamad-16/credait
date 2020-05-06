@@ -77,7 +77,8 @@ color: #57b54b;
 }
 
 #toggle-btn{
-    margin: 4px 0px 0px 3px;
+    //margin: 4px 0px 0px 3px;
+    margin: -3px 5px 0px 5px;
 }
 
 .toggle-wrapper{
@@ -153,7 +154,7 @@ td label{
     flex-direction: row;
     height: 40px;
     margin-top: -6px;
-    md-slide-toggle{
+    mat-slide-toggle{
         margin-top: 10px;
     }
     label{
@@ -260,4 +261,8 @@ table td {
         width: unset;
     }
     
+}
+.posRel{
+    position: relative;
+    bottom: 4px;
 }

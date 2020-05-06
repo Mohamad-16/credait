@@ -14,6 +14,7 @@ import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { ToolbarComponent } from './layout/toolbar/toolbar.component';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { ProfilePageMainComponent } from './layout/profile-page-main/profile-page-main.component';
+import { observableServices } from './data/service/observables.services';
 
 @NgModule({
   declarations: [
@@ -39,7 +40,7 @@ import { ProfilePageMainComponent } from './layout/profile-page-main/profile-pag
     provide:HTTP_INTERCEPTORS,
     useClass:TokenInterceptor,
     multi:true
-  }],
+  },observableServices],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

@@ -3,9 +3,10 @@
     <mat-card-content>
       <div class="flags-container">
 
-        <div class="panel-header-container">
+        <div class="panel-header-container editIconHome">
           <label class="panel-header">Dream Credentials</label>
-          <i class="fa fa-pencil-square-o trait-edit cursorpointer" aria-hidden="true" (click)="DreamEdit()"></i>
+          <!-- <i class="fa fa-pencil-square-o trait-edit cursorpointer" aria-hidden="true" (click)="DreamEdit()"></i> -->
+          <mat-icon class="falg-edit pointer" (click)="DreamEdit()">edit</mat-icon>
         </div>
 
         <div class="panel-content tableResponsive" *ngIf="userProfile" >

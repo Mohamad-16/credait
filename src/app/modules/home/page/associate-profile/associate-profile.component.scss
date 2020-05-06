@@ -48,7 +48,7 @@
         /*position: absolute;
         margin-right: 52px;*/
         right: 0;
-        md-input-container {
+        mat-input-container {
             top: -8px;
             width: 100%;
         }
@@ -394,7 +394,7 @@
     .associate-header div {
         margin-bottom: 10px !important;
     }
-    .associate-header > .flex-item > md-input-container{
+    .associate-header > .flex-item > mat-input-container{
         margin-top: 10px !important;
         width: 88% !important;
     }
@@ -417,3 +417,33 @@
     //  margin-bottom: 10px !important;
     //}
 }
+.srcInput{
+    width: 70%;
+    position: relative;
+    bottom: 18px;
+}
+.searchIcon{
+    font-size: 22px !important;
+}
+::ng-deep  .mat-form-field-label {
+    /*change color of label*/
+    opacity: 0.7 !important;
+   }
+   ::ng-deep .mat-form-field-underline {
+    /*change color of underline*/
+opacity: 0.4 !important;  } 
+::ng-deep .mat-focused .mat-form-field-label {
+    /*change color of label*/
+    color: #3cb54b !important;
+   }
+  
+   ::ng-deep .mat-focused .mat-form-field-underline {
+    /*change color of underline*/
+    background-color: #3cb54b !important;
+    height: 1px;
+  } 
+  
+  ::ng-deep.mat-form-field-ripple {
+   /*change color of underline when focused*/
+   background-color: #3cb54b !important;
+  }

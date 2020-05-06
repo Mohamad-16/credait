@@ -1,7 +1,8 @@
 <div class="mainCard">
-  <div class="panelHead">
+  <div class="panelHead editIconHome">
     <label>Company Details</label>
-    <i class="fa fa-pencil-square-o" aria-hidden="true" *ngIf="company && company.owner"  (click)="CompanyEdit()"></i>
+    <!-- <i class="fa fa-pencil-square-o" aria-hidden="true" *ngIf="company && company.owner"  (click)="CompanyEdit()"></i> -->
+    <mat-icon class="falg-edit pointer" (click)="CompanyEdit()">edit</mat-icon>
   </div>
   <div class="panelContainer" >
     <table *ngIf="company" >

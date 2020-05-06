@@ -2461,3 +2461,13 @@ $percent:'%';
   min-width: 0;
 }
 
+mat-icon{
+  opacity: 0.4;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.editIconHome{
+  display: flex;
+  justify-content: space-between;
+}

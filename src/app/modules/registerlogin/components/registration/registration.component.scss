@@ -24,7 +24,7 @@
             font-weight: 400;
             margin-bottom: 10px;
         }
-        md-input{
+        mat-input{
             margin-bottom: 12px;
         }
         mat-hint{
@@ -388,7 +388,7 @@
         font-size: 20px;
         margin-bottom: 10px;
     }
-    md-input,button{
+    mat-input,button{
         width: 100%;
         margin-top: 14px;
         mat-hint{
@@ -654,7 +654,7 @@
              margin: 0;
          }
         .form-inline {
-            md-input {
+            mat-input {
                 margin-bottom: 10px;
             }
             .MblNo[_ngcontent-ofu-55] {
@@ -668,7 +668,7 @@
                 margin-top: 12px;
                 margin-bottom: 12px;
             }
-            md-radio-button, md-input, mat-select , md-textarea {
+            md-radio-button, mat-input, mat-select , md-textarea {
                 font-size: 14px !important;
             }
         }

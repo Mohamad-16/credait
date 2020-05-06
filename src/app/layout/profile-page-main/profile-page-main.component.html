@@ -41,9 +41,9 @@
       <li *ngIf="catId == 'associate'"  [routerLink]="['/home/active-search',{isCategory : catId }]" routerLinkActive="active">
         <a href="javascript:0;">People's Search</a>
       </li>
-      <!-- <li *ngIf="catId == 'profile'" uiSref="app.CredaitHome.Payment" [uiParams]="{}" routerLinkActive="active">
+      <li *ngIf="catId == 'profile'" [routerLink]="['/home/active-search',{isCategory : catId }]" routerLinkActive="active">
         <a href="javascript:0;">My Payments</a>
-    </li> -->
+    </li>
     </ul>
     <button mat-raised-button color="primary" class="seachCandidateBtn" (click)="searchCandidates()" >
       Search Candidates

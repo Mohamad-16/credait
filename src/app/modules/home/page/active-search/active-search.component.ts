@@ -19,6 +19,7 @@ import {Filter} from "src/app/data/service/DTOs/common";
 import {ValidationHelper} from "src/app/utils/validation-helper";
 import {ErrorshowService} from "src/app/data/service/error_show.service";
 import { SearchResultRequest} from 'src/app/data/service/DTOs/search'
+import { ActivatedRoute } from '@angular/router';
 var humanizeDuration = require('humanize-duration');
 declare var $:any;
 
@@ -94,6 +95,7 @@ export class ActiveSearchComponent implements OnInit {
 
   constructor(
       //private trans: Transition,
+      private acRoute:ActivatedRoute,
       private snackBar:MatSnackBar,
       private associateService: AssociateServices,
       private companyService: CompanyServices,
@@ -105,7 +107,8 @@ export class ActiveSearchComponent implements OnInit {
          this.rawSeachList=[];
         //this.state = this.trans.router.stateService;
         //this.paramObj = trans.params();
-        this.paramId = this.paramObj.isCategory;
+        //this.paramId = this.paramObj.isCategory;
+        this.paramId=this.acRoute.snapshot.params.isCategory;
         if(this.paramId == 'associate'){
           this.isShowList=true;
           this.getAssociateList();

@@ -17,11 +17,17 @@
         <mat-option value="Other">Others</mat-option>
       </mat-select>
     </div>
-    <div class="flex-item searchField"  [style.display]="isSelected ? 'none': 'inline-block'">
-      <mat-form-field style="position: relative;">
+    <div class=""  >
+      <mat-form-field class="srcInput">
+        <input matInput placeholder="Search People" name="stringFilter" [(ngModel)]="searchText" (ngModelChange)="filter()">
+        <button mat-button  matSuffix mat-icon-button aria-label="Clear" >
+          <mat-icon class="searchIcon">search</mat-icon>
+        </button>
+      </mat-form-field>
+      <!-- <mat-form-field style="position: relative;">
         <span style="color: rgb(192, 188, 188);" class="fa fa-search" mat-suffix aria-hidden="true"></span>
         <input matInput placeholder="Search People" name="stringFilter" [(ngModel)]="searchText" (ngModelChange)="filter()"/>
-      </mat-form-field>
+      </mat-form-field> -->
     </div>
     <div class="flex-item rightMenu" [style.display]="isSelected ? 'inline-block': 'none'" [ngClass]="isSelected ? 'text-right' : ''">
       <button mat-button (click)="detachAssociate()" *ngIf="selectedAssociateProfile && selectedAssociateProfile.cntNo">

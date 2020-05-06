@@ -21,6 +21,7 @@ import { SuccessPopupComponent } from 'src/app/shared/components/success-popup/s
 import { UserProfile } from 'src/app/data/service/DTOs/profile';
 import { UserServices } from 'src/app/data/service/user.services';
 import { ErrorshowService } from '../../../../data/service/error_show.service';
+import { Router } from '@angular/router';
 
 declare var $: any;
 
@@ -53,7 +54,7 @@ export class ProfileSetupComponent implements OnInit {
               public ErrorshowService:ErrorshowService,
               public vcr:ViewContainerRef,
               private userService: UserServices,
-              // private router: UIRouter,
+              private router: Router,
               private snackBar:MatSnackBar) {
     // this.state = this.router.stateService;
     App.ProfileSetupCategory = 'Avail';
@@ -176,7 +177,8 @@ export class ProfileSetupComponent implements OnInit {
         App.registerData='';
         App.currentState='';
         this.isBusy = false;
-        // this.router.stateService.go('app.CredaitHome.profilePage',{canShowWelcomeMsg: true});
+        //this.router.stateService.go('app.CredaitHome.profilePage',{canShowWelcomeMsg: true});
+        this.router.navigate(['/home']);
         this.successPopUp();
       },
       error => {

@@ -212,13 +212,13 @@ md-ink-bar{
 
 .age-input{
   width: 50px;
-  md-input.age-input > div > div.md-input-table > div.md-input-infix > input {
+  mat-input.age-input > div > div.mat-input-table > div.mat-input-infix > input {
       // background-color: teal;
       text-align: center !important;  
 
   }
-  md-input{
-    .md-input-infix{
+  mat-input{
+    .mat-input-infix{
       background-color: teal;
     }
   }
@@ -298,17 +298,17 @@ md-ink-bar{
   width: 15px !important;
 }
 
-.md-slide-toggle-thumb {
+.mat-slide-toggle-thumb {
   top: 3px !important;
   height: 15px !important;
   width: 15px !important;
 }
-.md-slide-toggle-bar {
+.mat-slide-toggle-bar {
   top: 8px !important;
   width: 30px !important;
   height: 10px !important;
 }
-.md-slide-toggle-container {
+.mat-slide-toggle-container {
   margin-right: 0 !important;
 }
 .md-radio-container {
@@ -444,7 +444,7 @@ md-ink-bar{
         display: flex;
         width: 100%;
         justify-content: flex-start;
-        md-input{
+        mat-input{
           width: 20% !important;
         }
         button{
@@ -453,7 +453,7 @@ md-ink-bar{
       }
       width:auto;
       padding: 10px;
-      md-input{
+      mat-input{
         width: 78%;
       }
       button{
@@ -504,7 +504,7 @@ md-ink-bar{
       button{
         width: 50% !important;
       }
-      md-input{
+      mat-input{
         width: 50% !important;
       }
     }

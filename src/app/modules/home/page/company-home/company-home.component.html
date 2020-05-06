@@ -26,10 +26,12 @@
           <mat-option value="OTHERS">Others</mat-option>
         </mat-select>
       </div>
-      <div *ngIf="!selectedCompany"  class="btn-icon flex-item mtz" style="margin-top: -12px !important;">
-        <mat-form-field style="position: relative;" class="">
-          <span style="color: rgb(192, 188, 188);" class="fa fa-search" mat-suffix aria-hidden="true"></span>
-          <input mat-input placeholder="Search Company" name="searchCompany" [(ngModel)]="searchText" (input)="filterBy()"/>
+      <div *ngIf="!selectedCompany"  >
+        <mat-form-field  class="srcInput">
+          <input matInput placeholder="Search Company" name="searchCompany" [(ngModel)]="searchText" (input)="filterBy()"/>
+          <button mat-button  matSuffix mat-icon-button aria-label="Clear" >
+            <mat-icon class="searchIcon">search</mat-icon>
+          </button>
         </mat-form-field>
       </div>
   </div>

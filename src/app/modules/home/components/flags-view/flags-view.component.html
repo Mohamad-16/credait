@@ -4,7 +4,8 @@
       <div class="flags-container">
         <div class="panel-header-container">
           <label class="panel-header"> Flags </label>
-          <i class="fa fa-pencil-square-o falg-edit pointer" aria-hidden="true" (click)="FlagEdit()"></i>
+          <!-- <i class="fa fa-pencil-square-o falg-edit pointer" aria-hidden="true" (click)="FlagEdit()"></i> -->
+          <mat-icon class="falg-edit pointer" (click)="FlagEdit()">edit</mat-icon>
         </div>
           <table *ngIf="userProfile" >
             <tr class="tflex flexbg">

@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { SharedModule } from '../../shared/shared.module';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { ApplicationCommonModule } from '../application-common/application-common.module';
-import { ProfileSetupRoutingModule } from '../profile-setup/profile-setup-routing.module';
 import { AngularMaterialModule } from 'src/app/material.module';
 import { AssociateProfileComponent } from './page/associate-profile/associate-profile.component';
 import { CompanyHomeComponent } from './page/company-home/company-home.component';
@@ -23,6 +22,9 @@ import { TokenDialogComponent } from './components/tokendialog/tokendialog.compo
 import { AssociateRegistrationComponent, AssociateMobileOtpComponent } from './components/associate-registration/associate-registration.component';
 import { RegistrationUpdateComponent } from './components/registration-update/registration-update.component';
 import { FormsModule } from '@angular/forms';
+import { ProfileMainRoutingModule } from './home-routing.module';
+import { observableServices } from 'src/app/data/service/observables.services';
+import { SearchServices } from 'src/app/data/service/search.services';
 
 @NgModule({
   declarations: [
@@ -61,9 +63,10 @@ import { FormsModule } from '@angular/forms';
     SharedModule,
     FlexLayoutModule,
     ApplicationCommonModule,
-    ProfileSetupRoutingModule,
+    ProfileMainRoutingModule,
     AngularMaterialModule,
     FormsModule
-  ]
+  ],
+  providers:[observableServices,SearchServices]
 })
 export class HomeModule { }
