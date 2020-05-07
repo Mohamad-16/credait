@@ -12,6 +12,7 @@ import { NgForm } from '@angular/forms';
 import { CreditSerivces } from 'src/app/data/service/credit.services';
 import { NorefundCheckboxComponent } from 'src/app/shared/components/norefund-checkbox/norefund-checkbox.component';
 import { CheckoutAddressComponent } from 'src/app/shared/components/checkout-address/checkout-address.component';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-payment',
@@ -38,13 +39,13 @@ export class PaymentComponent implements OnInit, OnDestroy {
   paymentBtnShow:boolean = false;
   readonly:boolean = false;
   isFreeToken:boolean = false;
-
+  typeId:any;
   constructor(
     //private trans: Transition,
     private creditServices: CreditSerivces,
     //stateService: StateService,
     private serv:SharedNavigate,
-    private snackBar: MatSnackBar,
+    private snackBar: MatSnackBar,private acRoute:ActivatedRoute,
     public vcr: ViewContainerRef,public dialog: MatDialog) {
       //this.state = stateService;
   }
@@ -52,6 +53,7 @@ export class PaymentComponent implements OnInit, OnDestroy {
   // @ViewChild('frm') public userFrm: NgForm;
 
   ngOnInit() {
+    this.typeId=this.acRoute.snapshot.params.isCategory;
     document.getElementById("tabGrpSec").style.display = "none";
 
   }

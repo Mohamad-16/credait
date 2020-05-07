@@ -24,7 +24,8 @@
 </div>
  <div class="box-sec inline-block">
    <ul>
-      <li class="bullet">1 Individual token = INR 198</li>
+      <li *ngIf="typeId=='profile'" class="bullet">1 Individual token = INR 198</li> 
+      <li *ngIf="typeId=='company'" class="bullet">1 Company token = INR 396</li>
       <li class="bullet">Click <a target="_blank" href="https://www.credait.com/pricing/" class="underline-txt">Pricing</a> for token validity and other details</li>
   </ul>
   </div>

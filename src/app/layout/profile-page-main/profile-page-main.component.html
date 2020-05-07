@@ -35,6 +35,10 @@
       <!-- <li *ngIf="catId == 'company'" uiSref="app.CredaitHome.CompanyPayment" [uiParams]="{}" routerLinkActive="active">
           <a href="javascript:0;">Company Payments</a>
       </li> -->
+      <li *ngIf="catId == 'company'" [routerLink]="['/home/myPay',{isCategory : catId }]" routerLinkActive="active">
+        <a href="javascript:0;">Company Payments</a>
+    </li>
+
         <li *ngIf="catId == 'profile'" [routerLink]="['/home/active-search',{isCategory : catId }]"  routerLinkActive="active">
             <a href="javascript:0;">My Search</a>
         </li>
