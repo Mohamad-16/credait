@@ -10,7 +10,7 @@
             <mat-option *ngFor="let company of companyList" [value]="company.companyName">{{company.companyName}}</mat-option>
         </mat-select>
         <div class="table-responsive bor" *ngIf="!isAssociateSelected || !isCompanySelected || isShowProfile">
-            <table class="table table-condensed" style="margin-bottom: 0px !important;">
+            <table class="table table-condensed" style="margin-bottom: 0px !important; width: 100% !important;">
                 <thead>
                 <th width="30%"><label>From</label></th>
                 <th width="30%"><label>Subject</label></th>

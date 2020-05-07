@@ -8,6 +8,7 @@ import { CredaitInboxComponent } from './page/credait-inbox/credait-inbox.compon
 import { InboxDetailComponent } from './page/inbox-detail/inbox-detail.component';
 import { ActiveSearchComponent } from './page/active-search/active-search.component';
 import { PaymentComponent } from './page/payment/payment.component';
+import { PaymentHistoryComponent } from './page/payment-history/payment-history.component';
 
 
 const routes: Routes = [
@@ -38,6 +39,10 @@ const routes: Routes = [
   {
     path: 'myPay',
     component: PaymentComponent
+  },
+  {
+    path: 'payHistroy',
+    component: PaymentHistoryComponent
   }
 ];
 

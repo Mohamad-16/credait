@@ -35,7 +35,7 @@ const eachSeries = require('async/eachSeries')
               <span class="msgInti"  *ngIf="msgInitiLength > 0 && msgInitiLength <=2">You can add {{3 - msgInitiLength}} more {{InitName}}</span>         </div>
               <span class="msgInti"  *ngIf="msgInitiLength == 3">You added 3 {{titleName}}</span>
               <!--<div>-->
-            <!--<button name="done" md-raised-button color="primary" (click)="done()">Done</button>-->
+            <!--<button name="done" mat-raised-button color="primary" (click)="done()">Done</button>-->
          <!--</div>-->
           </div>
           

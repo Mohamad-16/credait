@@ -33,7 +33,7 @@ import { ErrorshowService } from '../../../../data/service/error_show.service';
            <span class="msgInti"  *ngIf="msgInitiLength == 3">You added 3 {{titleName}}</span>
        </div>
        <!--<div>-->
-       <!--<button name="done" md-raised-button color="primary" (click)="done()">Done</button>-->
+       <!--<button name="done" mat-raised-button color="primary" (click)="done()">Done</button>-->
 <!--</div>-->
     
     <!--[disabled]="isBtnDone"-->
@@ -46,7 +46,7 @@ import { ErrorshowService } from '../../../../data/service/error_show.service';
     <input matInput name="search" placeholder="Search {{titleName}}" [(ngModel)]="searchText" (input)="search()">
         </mat-form-field>
 
-    <button style="width: 130px;" name="add" md-raised-button color="primary" *ngIf="canShowAdd" (click)="add()">Suggest</button>
+    <button style="width: 130px;" name="add" mat-raised-button color="primary" *ngIf="canShowAdd" (click)="add()">Suggest</button>
     <!-- <span class="msgInitHelp" *ngIf="catagory == 'PSUBJECT'" md-tooltip="Yet you didn't find the match. Try in Passionate activities/sports.">
                       <i style="color:#683091;cursor: pointer;font-size: 12px;">Need help?</i>
                     </span>
@@ -203,10 +203,10 @@ export class DreamSubject implements OnInit{
 <span name="MsgInti">{{msgIntimation}}</span>
 <div class="footer-btn">
     <div class="btn1-msg">  
-    <button md-raised-button color="primary" (click)="onClose(true)">Yes</button>
+    <button mat-raised-button color="primary" (click)="onClose(true)">Yes</button>
     </div>
     <div class="btn2-msg">
-    <button md-raised-button class="btn-2" (click)="onClose(false)">I Won't</button>
+    <button mat-raised-button class="btn-2" (click)="onClose(false)">I Won't</button>
     </div>
 </div>
 </div>

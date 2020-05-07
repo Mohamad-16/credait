@@ -15,7 +15,7 @@
         <div class="mr-16">
           <div class="inputIcon">
             <mat-form-field class="example-full-width">
-              <input matInput class="w-100" [(ngModel)]="searchFilter" (input)="filterSearch()" type="search" placeholder="Search" value="">
+              <input matInput class="w-100" [(ngModel)]="searchFilter" (keyup)="filterSearch()" type="search" placeholder="Search" value="">
             </mat-form-field>
 
             <!-- <md-input-container style="width: 100%">
@@ -63,7 +63,7 @@
         <div class="mr-16">
           <div class="inputIcon">
             <mat-form-field class="example-full-width">
-              <input matInput class="w-100" [(ngModel)]="searchFilter" (input)="filterSearch()" type="search" placeholder="Search" value="">
+              <input matInput class="w-100" [(ngModel)]="searchFilter" (keyup)="filterSearch()" type="search" placeholder="Search" value="">
             </mat-form-field>
             <!-- <md-input-container style="width: 100%">
               <input md-input class="w-100" [(ngModel)]="searchFilter" (input)="filterSearch()" type="search" placeholder="Search" value="">
@@ -150,7 +150,7 @@
         <div class="mr-16">
           <div class="inputIcon">
             <mat-form-field class="example-full-width">
-              <input matInput class="w-100" [(ngModel)]="searchFilter" (input)="filterSearch()" type="search" placeholder="Search" value="">
+              <input matInput class="w-100" [(ngModel)]="searchFilter" (keyup)="filterSearch()" type="search" placeholder="Search" value="">
             </mat-form-field>
             <!-- <md-input-container style="width: 100%">
               <input md-input class="w-100" [(ngModel)]="searchFilter" (input)="filterSearch()" type="search" placeholder="Search" value="">
@@ -233,5 +233,5 @@
 </div>
 </div>
 
-<app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>
+<!-- <app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner> -->
 

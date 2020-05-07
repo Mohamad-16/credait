@@ -20,6 +20,8 @@ export class SearchServices{
         // headers.append('authorization', App.authToken);
         // let options = new RequestOptions({headers : headers});
         // return this.http.post(Constants.baseUrl()+ '/search/save', searchRequest, options).map((res: Response) => res.json());
+        return this.http.post(Constants.baseUrl()+'/search/save', searchRequest)
+        
 
     }
     saveSearchEdit(searchRequestEdit : SearchRequest,searchId){
@@ -27,6 +29,7 @@ export class SearchServices{
         // headers.append('authorization', App.authToken);
         // let options = new RequestOptions({headers : headers});
         // return this.http.put(Constants.baseUrl()+ '/search/edit/'+searchId, searchRequestEdit, options).map((res: Response) => res.json());
+        return this.http.put(Constants.baseUrl()+'/search/edit/'+searchId, searchRequestEdit)
     }
     showResults(searchRequest: any){
         // let headers = new Headers();
@@ -34,6 +37,8 @@ export class SearchServices{
         // searchRequest.osType = environment.osType;
         // let options = new RequestOptions({headers : headers});
         // return this.http.post(Constants.baseUrl()+ '/search/result', searchRequest, options).map((res: Response) => res.json());
+        return this.http.post(Constants.baseUrl()+'/search/result', searchRequest)
+
     }
 
     deleteResultList(searchId:string, userId:string) {
@@ -44,6 +49,11 @@ export class SearchServices{
         //     searchId: searchId,
         //     userId: userId
         // }, options).map((res: Response) => res.json());
+        return this.http.post(Constants.baseUrl()+'/search/result/delete', {
+                searchId: searchId,
+                userId: userId
+            })
+
     }
 
     RequestContactDetail(requestContact : any,selectedUserId : string){
@@ -52,6 +62,8 @@ export class SearchServices{
         // let options = new RequestOptions({headers : headers});
         // requestContact.osType = environment.osType;
         // return this.http.put(Constants.baseUrl()+'/credaits/request/send/'+selectedUserId,requestContact,options).map((res : Response) => res.json());
+        return this.http.put(Constants.baseUrl()+'/credaits/request/send/'+selectedUserId, requestContact)
+
     }
 
     searchList(searchListParams){
@@ -60,6 +72,8 @@ export class SearchServices{
         // let options = new RequestOptions({headers : headers});
         // searchListParams.osType = environment.osType;
         // return this.http.post(Constants.baseUrl()+'/search/list',searchListParams,options).map((res : Response) => res.json());
+        return this.http.post(Constants.baseUrl()+'/search/list', searchListParams)
+        
     }
 
     searchActiveList(activeSearchParam){
@@ -68,6 +82,8 @@ export class SearchServices{
         // let options = new RequestOptions({headers : headers});
         // activeSearchParam.osType = environment.osType;
         // return this.http.post(Constants.baseUrl()+'/search/active/get',activeSearchParam,options).map((res : Response) => res.json());
+        return this.http.post(Constants.baseUrl()+'/search/active/get', activeSearchParam)
+
     }
 
     searchActiveDelete(searchListId){
@@ -75,6 +91,8 @@ export class SearchServices{
         // headers.append('authorization', App.authToken);
         // let options = new RequestOptions({headers : headers});
         // return this.http.post(Constants.baseUrl()+ '/search/delete',{searchId : searchListId},options).map((res : Response) => res.json());
+        return this.http.post(Constants.baseUrl()+'/search/delete', {searchId : searchListId})
+
     }
 
     searchGetList(searchListId){
@@ -82,6 +100,8 @@ export class SearchServices{
         // headers.append('authorization', App.authToken);
         // let options = new RequestOptions({headers : headers});
         // return this.http.get(Constants.baseUrl()+ '/search/get/'+searchListId,options).map((res : Response) => res.json());
+        return this.http.get(Constants.baseUrl()+'/search/get/'+searchListId)
+
     }
 
 }

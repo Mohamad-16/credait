@@ -36,7 +36,7 @@
       <span align="start">You can add only 5 associates without mobile numbers under your responsibility.</span>
       </section>
       <!--<section class="w-20per mobileNo" >-->
-        <button md-raised-button class="disableBtn" color="primary" *ngIf="isEdit" [disabled]="!isChangeMobileNo" (click)="changeMobileNum()">Change</button>
+        <button mat-raised-button class="disableBtn" color="primary" *ngIf="isEdit" [disabled]="!isChangeMobileNo" (click)="changeMobileNum()">Change</button>
       <!--</section>-->
     </section>
     <!-- Otp-->
@@ -45,7 +45,7 @@
         <input matInput name="vCode"   class="w-30per" placeholder="Verification Code" (keyup)="onKeyOtp()" [(ngModel)]="otpNumber">
       </mat-form-field>
       <!-- <md-input name="vCode"   class="w-30per" placeholder="Verification Code" (keyup)="onKeyOtp()" [(ngModel)]="otpNumber" ></md-input> -->
-      <button md-raised-button name="vcodeBtn" style="height: 32px;margin-top: 8px;" color="primary"  [disabled]="canEnableVerifyBtn" (click)="verifyAssociateOtp()">Verify</button>
+      <button mat-raised-button name="vcodeBtn" style="height: 32px;margin-top: 8px;" color="primary"  [disabled]="canEnableVerifyBtn" (click)="verifyAssociateOtp()">Verify</button>
     </section>
 
     <mat-form-field class="example-full-width">
@@ -73,10 +73,10 @@
       <!-- <span align="start" class="genderErrMsg" *ngIf="errorMap.get('gender')!=null">{{errorMap.get('gender')|translate}}</span> -->
     </md-radio-group>
     <div class="button-container">
-      <button name="register" *ngIf="!isEdit" md-raised-button color="primary" type="submit" class="button-register button-text"
+      <button name="register" *ngIf="!isEdit" mat-raised-button color="primary" type="submit" class="button-register button-text"
         (click)="registerAssociate()">Add Associate</button>
       <!--uiSref="app.CredaitHome.associateprofilesetup"-->
-      <button name="update" *ngIf="isEdit" md-raised-button color="primary" type="submit" class="button-register button-text" [disabled]="isChangeMobileNo"
+      <button name="update" *ngIf="isEdit" mat-raised-button color="primary" type="submit" class="button-register button-text" [disabled]="isChangeMobileNo"
         (click)="updateAssociate()">Update Associate</button>
     </div>
   </div>
@@ -85,7 +85,7 @@
 
 <section class="VCode" *ngIf="isShowVCode">
   <!--<md-input style="width: 30% !important;;" name="vCode" placeholder="verification Code" [(ngModel)]="otp" (keyup)="isTypeotp()"></md-input>-->
-  <!--<button md-raised-button  color="primary"  style="height: 32px;margin-top: 8px;" (click)="checkAsOtp()" [disabled]="isShowVCodeBtn">Verify Code</button>-->
+  <!--<button mat-raised-button  color="primary"  style="height: 32px;margin-top: 8px;" (click)="checkAsOtp()" [disabled]="isShowVCodeBtn">Verify Code</button>-->
 </section>
 
 <app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>

@@ -99,10 +99,10 @@
         </div>
         <div class="col-xs-8">
           <h3>Response time left: <span [style.color]="isDiffTime ? '#3cb54b' : '#FF0000'">{{getEndDate(threadDetail.threadValue.values[0].expiryDate | date : 'yyyy MM dd')}}</span></h3>
-          <button md-raised-button class="btn light-green" (click)="shareContactDetail()" [disabled]="threadDetail.threadValue.values[0].inviteStatus == 'SHARED' || threadDetail.threadValue.values[0].inviteStatus == 'NOT_INTERESTED' || threadDetail.threadValue.values[0].inviteStatus == 'SPAM' || threadDetail.threadValue.values[0].inviteStatus == 'BLOCKED'">
+          <button mat-raised-button class="btn light-green" (click)="shareContactDetail()" [disabled]="threadDetail.threadValue.values[0].inviteStatus == 'SHARED' || threadDetail.threadValue.values[0].inviteStatus == 'NOT_INTERESTED' || threadDetail.threadValue.values[0].inviteStatus == 'SPAM' || threadDetail.threadValue.values[0].inviteStatus == 'BLOCKED'">
             {{ threadDetail.threadValue.values[0].inviteStatus == 'SHARED' ? 'Shared' : 'Share Contact Details' }}
           </button>
-          <button md-raised-button class="btn btn-red" (click)="notIntersted()" [disabled]="threadDetail.threadValue.values[0].inviteStatus == 'SHARED' || threadDetail.threadValue.values[0].inviteStatus == 'NOT_INTERESTED' || threadDetail.threadValue.values[0].inviteStatus == 'SPAM' || threadDetail.threadValue.values[0].inviteStatus == 'BLOCKED'">Not Interested</button>
+          <button mat-raised-button class="btn btn-red" (click)="notIntersted()" [disabled]="threadDetail.threadValue.values[0].inviteStatus == 'SHARED' || threadDetail.threadValue.values[0].inviteStatus == 'NOT_INTERESTED' || threadDetail.threadValue.values[0].inviteStatus == 'SPAM' || threadDetail.threadValue.values[0].inviteStatus == 'BLOCKED'">Not Interested</button>
           <br>
           <span class="list-no" *ngIf="threadDetail.threadValue.values[0].inviteStatus =='NOT_INTERESTED'">To change your mind, click on options link above</span>
         </div>
@@ -175,7 +175,7 @@
           </div>
         </div>
       </div>
-      <!--<button type="submit" md-raised-button class="btn pull-right my-2 d-none" (click)="sendNewChat()">Submit</button>-->
+      <!--<button type="submit" mat-raised-button class="btn pull-right my-2 d-none" (click)="sendNewChat()">Submit</button>-->
     </div>
   </div>
 </div>

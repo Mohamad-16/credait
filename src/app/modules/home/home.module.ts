@@ -28,10 +28,12 @@ import { SearchServices } from 'src/app/data/service/search.services';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatInputModule} from '@angular/material/input';
 import { PaymentComponent } from './page/payment/payment.component';
+import { PagerService } from 'src/app/data/service/pagination.service';
+import { PaymentHistoryComponent } from './page/payment-history/payment-history.component';
 
 @NgModule({
   declarations: [
-    AssociateProfileComponent,PaymentComponent,
+    AssociateProfileComponent,PaymentComponent,PaymentHistoryComponent,
     CompanyHomeComponent,
     ProfilePageComponent,
     CredaitInboxComponent,
@@ -70,6 +72,6 @@ import { PaymentComponent } from './page/payment/payment.component';
     AngularMaterialModule,
     FormsModule,ReactiveFormsModule,MatCheckboxModule,MatInputModule
   ],
-  providers:[observableServices,SearchServices]
+  providers:[observableServices,SearchServices,PagerService]
 })
 export class HomeModule { }

@@ -12,7 +12,7 @@ import { NgForm } from '@angular/forms';
 import { CreditSerivces } from 'src/app/data/service/credit.services';
 import { NorefundCheckboxComponent } from 'src/app/shared/components/norefund-checkbox/norefund-checkbox.component';
 import { CheckoutAddressComponent } from 'src/app/shared/components/checkout-address/checkout-address.component';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-payment',
@@ -44,7 +44,7 @@ export class PaymentComponent implements OnInit, OnDestroy {
     //private trans: Transition,
     private creditServices: CreditSerivces,
     //stateService: StateService,
-    private serv:SharedNavigate,
+    private serv:SharedNavigate,private router:Router,
     private snackBar: MatSnackBar,private acRoute:ActivatedRoute,
     public vcr: ViewContainerRef,public dialog: MatDialog) {
       //this.state = stateService;
@@ -283,6 +283,7 @@ export class PaymentComponent implements OnInit, OnDestroy {
   paymentHistory(){
     this.catId = 'profile';
     //this.state.go('app.CredaitHome.PaymentHistory');
+    this.router.navigate(['/home/payHistroy',{isCategory:this.typeId}])
     this.serv.raiseEvent("me")
   }
 

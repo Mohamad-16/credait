@@ -170,7 +170,7 @@ export class ActiveSearchComponent implements OnInit {
       this.limit =25;
       this.status='COMPLETED';
       this.rawSeachList=[];
-      this.searchList(true);
+      this.searchList(false);
     }
   }
 
@@ -216,20 +216,20 @@ export class ActiveSearchComponent implements OnInit {
     this.searchListParams.type=this.status;
     Utils.cleanObject(this.searchListParams);
     console.log("out",this.rawSeachList)
-    // this.SearchService.searchList(this.searchListParams).subscribe(
-    //     result => {
-    //       this.rawSearchListResult = result;
-    //       var rawsearchList = this.rawSeachList.concat(this.rawSearchListResult.searchList);
-    //       this.rawSeachList=rawsearchList;
-    //       this.rawSearchListData = rawsearchList;
-    //       this.isUpdating=false;
-    //       this.isBusy=false;
-    //     },
-    //     error => {
-    //       this.isBusy = false;
-    //       this.ErrorshowService.Showerror(error.status);
-    //     }
-    // )
+    this.SearchService.searchList(this.searchListParams).subscribe(
+        (result:any) => {
+          this.rawSearchListResult = result;
+          var rawsearchList = this.rawSeachList.concat(this.rawSearchListResult.searchList);
+          this.rawSeachList=rawsearchList;
+          this.rawSearchListData = rawsearchList;
+          this.isUpdating=false;
+          this.isBusy=false;
+        },
+        error => {
+          this.isBusy = false;
+          this.ErrorshowService.Showerror(error.status);
+        }
+    )
   }
 
   onLoadMoreDraft(){
@@ -270,8 +270,9 @@ export class ActiveSearchComponent implements OnInit {
 
   getAssociateList(){
     this.associateService.getAssociateList().subscribe(
-        resp => {
-          //this.associateList = resp.data;
+        (resp:any) => {
+          this.isBusy=false;
+          this.associateList = resp.data;
           this.associatesNames = this.getAssociatesNames();
           this.setAssociateProfileIfSelected();
           this.isBusy=false;
@@ -362,16 +363,16 @@ export class ActiveSearchComponent implements OnInit {
         .subscribe(res => {
           if(res){
             this.isBusy = true;
-            // this.SearchService.searchActiveDelete(searchListId).subscribe(
-            //     resp =>{
-            //       this.rawSeachList.splice(index,1);
-            //       this.isBusy=false;
-            //     },
-            //     error =>{
-            //       this.isBusy=false;
-            //       this.ErrorshowService.Showerror(error.status);
-            //     }
-            // )
+            this.SearchService.searchActiveDelete(searchListId).subscribe(
+                resp =>{
+                  this.rawSeachList.splice(index,1);
+                  this.isBusy=false;
+                },
+                error =>{
+                  this.isBusy=false;
+                  this.ErrorshowService.Showerror(error.status);
+                }
+            )
           }
           // console.log(res);
         });
@@ -394,21 +395,21 @@ export class ActiveSearchComponent implements OnInit {
   editDraft(draftList) {
     App.searchId=draftList.id;
     if(this.isCompanyActive){
-      // this.SearchService.searchGetList(App.searchId).subscribe(
-      //     resp => {
-      //       App.isRecruiter = resp.isRecruiter;
-      //       App.isHiringManager = JSON.stringify(resp.isManager);
-      //       App.isAdmin = resp.isAdmin;
-      //       App.searchEditParam=JSON.stringify(draftList);
-      //       //whenever edit the drft clear the before search params in search candidate page
-      //       App.searchId = '';
-      //       App.searchResultData = '';
-      //       App.isNewSearch = '';
-      //      // this.state.go('app.SearchCandidate');
-      //     },
-      //     error => {
-      //     }
-      // );
+      this.SearchService.searchGetList(App.searchId).subscribe(
+          (resp:any) => {
+            App.isRecruiter = resp.isRecruiter;
+            App.isHiringManager = JSON.stringify(resp.isManager);
+            App.isAdmin = resp.isAdmin;
+            App.searchEditParam=JSON.stringify(draftList);
+            //whenever edit the drft clear the before search params in search candidate page
+            App.searchId = '';
+            App.searchResultData = '';
+            App.isNewSearch = '';
+           // this.state.go('app.SearchCandidate');
+          },
+          error => {
+          }
+      );
     }else {
       localStorage.removeItem('isAdmin');
       localStorage.removeItem('isRecruiter');

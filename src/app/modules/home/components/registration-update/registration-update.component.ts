@@ -114,11 +114,11 @@ export class RegistrationUpdateComponent implements OnInit {
       this.isBusy = true;
       let profile: UserProfile = Utils.cleanObject (JSON.parse(JSON.stringify(this.cloneProfile)));
       this.userService.putUserProfile(profile).subscribe(
-          (res) => {
-            // this.userProfile = res.user;
-            // this.onRegistered.emit(res.user);
-            // this.isBusy= false;
-            // this.snackBar.open( res.message, null,  { duration: snakBarTimeOut });
+          (res:any) => {
+            this.userProfile = res.user;
+            this.onRegistered.emit(res.user);
+            this.isBusy= false;
+            this.snackBar.open( res.message, null,  { duration: snakBarTimeOut });
           },
           (error) => {
             this.isBusy = false;
