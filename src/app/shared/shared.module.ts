@@ -14,11 +14,12 @@ import { AngularMaterialModule } from '../material.module';
 import { LoginComponent } from './components/login/login.component';
 import { MoreComponent, FillingInstructions } from './components/more/more.component';
 import { AlertPopupComponent } from './components/alert-popup/alert-popup.component';
-
-
+import { NorefundCheckboxComponent } from './components/norefund-checkbox/norefund-checkbox.component';
+import { CheckoutAddressComponent } from './components/checkout-address/checkout-address.component';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 @NgModule({
   declarations: [
-    LoginComponent,
+    LoginComponent,NorefundCheckboxComponent,CheckoutAddressComponent,
     MoreComponent,
     FillingInstructions,
     ProgressSpinnerComponent,
@@ -40,13 +41,14 @@ import { AlertPopupComponent } from './components/alert-popup/alert-popup.compon
     TermsAndConditionsComponent,
     DatePickerComponent,
     ConfirmDialogComponent,
-    SuccessPopupComponent,AlertPopupComponent,
+    SuccessPopupComponent,AlertPopupComponent,FormsModule,
     GoBackComponent],
   imports: [
     CommonModule,
     AngularMaterialModule,
     FontAwesomeModule,
-    FlexLayoutModule
+    FlexLayoutModule,
+    FormsModule,ReactiveFormsModule
   ]
 })
 export class SharedModule { }

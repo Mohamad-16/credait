@@ -21,14 +21,17 @@ import { AddHRDialogComponent } from './components/add-hrdialog/add-hrdialog.com
 import { TokenDialogComponent } from './components/tokendialog/tokendialog.component';
 import { AssociateRegistrationComponent, AssociateMobileOtpComponent } from './components/associate-registration/associate-registration.component';
 import { RegistrationUpdateComponent } from './components/registration-update/registration-update.component';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ProfileMainRoutingModule } from './home-routing.module';
 import { observableServices } from 'src/app/data/service/observables.services';
 import { SearchServices } from 'src/app/data/service/search.services';
+import {MatCheckboxModule} from '@angular/material/checkbox';
+import {MatInputModule} from '@angular/material/input';
+import { PaymentComponent } from './page/payment/payment.component';
 
 @NgModule({
   declarations: [
-    AssociateProfileComponent,
+    AssociateProfileComponent,PaymentComponent,
     CompanyHomeComponent,
     ProfilePageComponent,
     CredaitInboxComponent,
@@ -65,7 +68,7 @@ import { SearchServices } from 'src/app/data/service/search.services';
     ApplicationCommonModule,
     ProfileMainRoutingModule,
     AngularMaterialModule,
-    FormsModule
+    FormsModule,ReactiveFormsModule,MatCheckboxModule,MatInputModule
   ],
   providers:[observableServices,SearchServices]
 })

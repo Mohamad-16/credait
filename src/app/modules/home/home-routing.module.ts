@@ -7,6 +7,7 @@ import { CompanyHomeComponent } from './page/company-home/company-home.component
 import { CredaitInboxComponent } from './page/credait-inbox/credait-inbox.component';
 import { InboxDetailComponent } from './page/inbox-detail/inbox-detail.component';
 import { ActiveSearchComponent } from './page/active-search/active-search.component';
+import { PaymentComponent } from './page/payment/payment.component';
 
 
 const routes: Routes = [
@@ -34,6 +35,10 @@ const routes: Routes = [
     path: 'active-search',
     component: ActiveSearchComponent
   },
+  {
+    path: 'myPay',
+    component: PaymentComponent
+  }
 ];
 
 @NgModule({

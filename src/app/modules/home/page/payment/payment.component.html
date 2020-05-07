@@ -6,9 +6,14 @@
 <div class="inline-block">
   <div>
       <span class="promo-code-txt">Enter Promo Code: </span> 
-      <md-input-container>
+      <!-- <md-input-container>
         <input md-input ng-model="user.title" [(ngModel)]="promocode">
-      </md-input-container>
+      </md-input-container> -->
+
+      <mat-form-field class="example-full-width">
+        <input matInput [(ngModel)]="promocode">
+      </mat-form-field>
+
      <button class="aply-btn" (click)="promocodeCreateOrder()">Apply</button>
   </div>
  
@@ -33,7 +38,7 @@
 </div>
 
 <div class="checkbox-sec">
-    <md-checkbox [checked]="isChecked" [(ngModel)]="checkboxVal" name="checkboxVal"></md-checkbox>
+    <mat-checkbox [checked]="isChecked" [(ngModel)]="checkboxVal" name="checkboxVal"></mat-checkbox>
     <span class="checkbox-txt">I agree to the no-refund clause on token renewal / purchase 
         accourding to our <span><a target="_blank" href="https://www.credait.com/credait-terms-conditions/">Terms & Conditions</a></span></span>
 </div>
@@ -41,7 +46,8 @@
 
 <div class="paybtn-sec">
   <div class="amnt-sec">
-      <span class="normal-font display-flex">You Pay:&nbsp;<span class="num-clr"> INR&nbsp;{{totalAmt | number:0 }}</span></span>
+      <!-- <span class="normal-font display-flex">You Pay:&nbsp;<span class="num-clr"> INR&nbsp;{{totalAmt | number:0 }}</span></span> -->
+      <span class="normal-font display-flex">You Pay:&nbsp;<span class="num-clr"> INR&nbsp;{{totalAmt}}</span></span>
       <span class="inclusive-tax-txt">(inclusive of all taxes)</span>
   </div>
   <div [hidden]="isFreeToken">
