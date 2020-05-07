@@ -1,0 +1,36 @@
+<!--<app-go-back></app-go-back>-->
+<bread-crumb></bread-crumb>
+<div class="flex-container alignCenter"
+     fxLayout="column"
+     fxLayoutAlign="start start"
+>
+    <div  class="flex-container"
+         fxLayout="row"
+         fxLayout.xs="column"
+         fxLayout.sm="column"
+         fxLayoutWrap="nowrap"
+         fxLayoutAlign="space-between"
+         >
+        <div fxFlex="35%" fxFlex.sm="100%" fxFlex.xs="100%">
+            <div class="searchSecA">
+                <app-standard-search [isRecruiter]="isRecruiter" [isHiringManager]="isHiringManager" [isValidCredentials]="isValidCredentials" [validSearchId]="isValidSearchId" [validSearchName]="isValidSearchName" [searchParams]="searchParams" (searchForSelected)="onSearchForSelected($event)" (onValidChange)="canUpdateChange($event)" (isShowGlbalBtn1)="isShowAllBtn($event)" (isShowGlbalBtn2)="isShowAllBtn1($event)"></app-standard-search>
+            </div>
+        </div>
+        <div  fxFlex="65%"  fxFlex.sm="100%" fxFlex.xs="100%" >
+            <div class="searchSecB">
+                <app-company-dream-credential  [isRecruiter]="isRecruiter"  [isHiringManager]="isHiringManager" [searchParams]="searchParams"></app-company-dream-credential>
+                <app-precise-filter [searchParams]="searchParams"></app-precise-filter>
+            </div>
+        </div>
+    </div>
+    <div class="buttongrp">
+        <div class="btnflex">
+            <button md-raised-button color="primary" (click)="saveAsDraft()" class="btn btn-2">Save as Draft</button>
+            <button md-raised-button color="primary" (click)="assignHRList()" class="btn btn-2" *ngIf="canShowAssignRecruiter && !masterAdmin">Assign Recruiter / Hiring Manager</button>
+            <span *ngIf="canShowAssignRecruiter">OR</span>
+            <button md-raised-button color="primary" (click)="showResults()" class="btn">Show Results</button>
+        </div>
+    </div>
+</div>
+
+<app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>

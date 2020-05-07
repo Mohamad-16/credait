@@ -1,0 +1,33 @@
+/**
+ * Created by saravanan on 15/12/16.
+ */
+import {Component, OnInit} from '@angular/core';
+import {UIRouter,Transition} from "ui-router-ng2";
+
+declare var $:any;
+@Component({
+    selector: 'bread-crumb',
+    template: `
+<div class="breadCrumb">
+<div>
+        <div *ngFor="let bread of breadcrumb">
+        <a [uiSref]="bread.route">{{bread.name|translate}}</a>
+        <span>/</span>
+        </div>
+</div>
+</div>
+`
+
+})
+export class BreadCrumbComponent{
+    breadcrumb:Array<any>;
+    // uiSrefArr:any;
+    constructor(private uiRouter: UIRouter,private transition: Transition){
+        this.breadcrumb = uiRouter.stateService.params['breadCrumb'];
+        // this.uiSrefArr = uiRouter.stateService.params['route'];
+        uiRouter.transitionService.onSuccess({ to: 'layout.*' }, (transition: Transition) => {
+            var uiroute = transition.router.stateService;
+            this.breadcrumb = uiroute['router']['globals']['params']['breadCrumb'];
+        });
+    }
+}

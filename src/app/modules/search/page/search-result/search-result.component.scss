@@ -1,0 +1,278 @@
+.w-180px {
+  width: 197px !important;
+  min-width: 197px !important;
+}
+.w-70px{
+  width: 6px !important;
+  min-width: 60px !important;
+}
+.w250{
+  width: 250px !important;
+  min-width: 250px !important;
+}
+.table-bordered {
+  border: 1px solid rgba(218, 218, 218, 0.57) !important;
+}
+md-progress-bar[color='accent'] .md-progress-bar-fill::after {
+  background-color: #730093 !important;
+}
+.material-icons {
+  font-size: 26px !important;
+}
+.hfull {
+  height: 58vh !important;
+}
+.hnor {
+  height: 38vh !important;
+}
+.alignCenter {
+  width: 93%;
+  margin: auto;
+  position: relative;
+  top: 32px;
+}
+.pr-30 {
+  padding-left: 30px !important;
+  padding-right: 0 !important;
+}
+.clear {
+  clear: both;
+}
+.btn-md {
+  margin: auto ;
+}
+@media (max-width: 1199px) {
+ #main {
+    width: 1100px !important;
+  }
+  .btn-md {
+    margin: 10px auto;
+  }
+}
+@media (max-width: 1024px) {
+  .flex-container {
+    margin-bottom: 10px !important;
+  }
+  .btn-md {
+    padding: 4px 15px 4px !important;
+    font-size: 13px !important;
+    margin: 0 !important;
+  }
+  .alignCenter {
+    width: 100%;
+  }
+}
+.check {
+  position: relative;
+  i {
+    display: inline-block;
+    color: #3cb54b;
+    font-size: 17px;
+    font-weight: 100;
+    position: absolute;
+    top: 16px;
+    left: 20px;
+  }
+}
+/*#main, #main2, #main3 {
+  width: 1180px !important;
+  margin: auto;
+}*/
+.w-25 {
+  width: 262px !important;
+  min-width: 262px !important;
+}
+.flex-container {
+  position: relative;
+  top:36px;
+  >div {
+    width: 100%;
+    margin-bottom: 15px;
+  }
+}
+
+/*new layout*/
+tr.header {
+  width: 100%;
+  display: flex;
+  th {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+.h1 {
+  width: 10%;
+}
+.h2 {
+  width: 20%;
+}
+.h3 {
+  width: 6%;
+}
+.h4 {
+  width: 9%;
+}
+.h5 {
+  width: 18%;
+}
+.h6 {
+  width: 18%;
+}
+.h7{
+  width: 19%;
+}
+
+tr.tbody {
+  display: flex;
+  width: 100%;
+  flex-wrap: nowrap;
+}
+td.t1 {
+  width: 10%;
+}
+td.t2 {
+  width: 20%;
+  div{
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 10px;
+  }
+}
+td.t3 {
+  width: 6%;
+}
+td.t4 {
+  width: 9%;
+}
+td.t5 {
+  width: 36%;
+}
+td.t6 {
+  width: 19%;
+  .txt-btn{
+    span{
+      line-height: 36px!important;
+      vertical-align: middle;
+      height: 36px;
+      background: #ffa500 !important;
+    }
+  }
+}
+.ml {
+  padding-right: 10px;
+  background: #f8f8f8 !important;
+}
+.ma {
+  margin-right: inherit;
+}
+
+.btn-buy{
+  background-color: #57b54b;
+  border: 1px solid #57b54b;
+  font-size: 0.7em;
+  padding: 5px;
+  cursor: pointer;
+  color: #fff;
+  border-radius: 2px;
+}
+
+.grn-txt{
+  color: #57b54b;
+}
+
+.txt-sec{
+  padding: 10px;
+}
+
+.token-txt{
+  font-size: 0.85em;
+  margin-right: 10px;
+  color: #696767;
+}
+
+@media (min-width: 961px)  {
+  .flex-container {
+    width: 93%;
+    margin: 0 auto;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+.showFilter {
+  display: none;
+}
+/*
+.pro {
+  width: 100%;
+  !*display: flex;
+  align-items: center;
+  justify-content: space-around;*!
+}*/
+
+.flexTable {
+  th, td {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    &:first-child {
+      justify-content: inherit !important;
+    }
+
+  }
+}
+@media (max-width: 1210px)  {
+  .table-sm {
+    th.w-150px {
+      width: 170px;
+      min-width: 170px !important;
+    }
+    th.w-88px {
+      min-width: 150px;
+    }
+    th.w-120px {
+      min-width: 151px;
+    }
+    th.w-150px {
+      min-width: 230px;
+    }
+  }
+}
+
+@media (max-width: 1024px) {
+ #my_div1{
+   tr td{
+     button{
+       width: 120px !important;
+       font-size: 8px !important;
+     }
+   }
+ }
+}
+
+
+.left-btn {
+  margin-right: 15px;
+  button {
+    height: 40px;
+  }
+}
+
+
+//.delIcon {
+//  position: relative !important;
+//  a {
+//    position: absolute !important;
+//    //left: -58px !important;
+//    top: 6px !important;
+//    i {
+//      //position: relative !important;
+//      //top: 3px !important;
+//      //left: 5px !important;
+//      //outline: none !important;
+//      &:focus{
+//        outline: none !important;
+//      }
+//    }
+//  }
+//}

@@ -1,0 +1,135 @@
+.flex-j {
+  align-items: center !important;
+}
+.preciseFilterContainer table tr td md-radio-group {
+  display: flex;
+  align-items: center;
+}
+.genderCont md-radio-group md-radio-button {
+  min-width: 72px !important;
+  margin-right: 9px !important;
+  text-align: left !important;
+  line-height: 1.2 !important;
+  width: auto !important;
+}
+
+.md-radio-label-content {
+  position: relative !important;
+  top: -3px !important;
+}
+.sortBy {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+@media (max-width: 1024px) {
+  .sortBy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    label {
+      display: block;
+      margin-bottom: 10px;
+    }
+    md-radio-group {
+      flex-direction: column;
+    }
+  }
+  .preciseFilterContainer table tr td md-radio-group {
+    align-items: flex-start !important;
+  }
+  .preciseFilterContainer table .flagTblGrp .flagInlineTbl .flagCheckBox {
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+  }
+}
+.md-input-element{
+  text-align: center !important;
+}
+.ageCont{
+
+  .age-input{
+    width: 50px;
+    .md-input-wrapper{
+      background-color: red;
+    }
+    md-input.age-input > div > div.md-input-table > div.md-input-infix {
+        // background-color: teal;
+        text-align: center !important;  
+
+    }
+    md-input{
+      .md-input-infix{
+        background-color: teal;
+      }
+    }
+  }
+}
+
+@media (min-width: 1025px)  {
+  .preciseFilterContainer table tr td:first-child {
+    padding-left: 15px;
+  }
+  .preciseFilterContainer table .flagTblGrp .flagInlineTbl {
+    border: 1px solid #dddddd;
+    padding: 6px 4px;
+    margin: 8px;
+    text-align: center;
+    width: 100%;
+    border-radius: 3px;
+    &:first-child {
+      margin-left: 0;
+    }
+  }
+  .preciseFilterContainer table .flagTblGrp .flagInlineTbl .flagCheckBox md-checkbox {
+    margin-top: 5px;
+  }
+  .w-30per {
+    width: 138px;
+  }
+  .w-60per {
+    width: 57%;
+  }
+  .spaceBtn {
+    md-radio-group md-radio-button {
+      min-width: 160px !important;
+      margin-right: 9px !important;
+      text-align: left !important;
+      line-height: 1.2 !important;
+      width: 140px !important;
+    }
+  }
+}
+@media (max-width: 767px) {
+  .preciseFilterContainer table .flagTblGrp .flagInlineTbl .flagCheckBox md-checkbox {
+    padding: 0 4px;
+    margin-top: 0px;
+  }
+}
+
+.flagInti{
+  display: flex;
+  justify-content: flex-start;
+  div{
+    &:first-child{
+      margin-right: 30px;
+    }
+  }
+  img{
+    height: 20px;
+    width: 20px;
+  }
+  span{
+    font-size: 12px;
+    margin-left: 12px;
+    vertical-align: super;
+  }
+}
+
+:host /deep/ .age-input input{
+text-align: center !important;
+}
+
+.exp-legend{
+  font-size: 9px;
+}
