@@ -4,21 +4,24 @@ import { AssociateServices } from 'src/app/data/service/associate.services';
 import { MatDialogRef, MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ErrorshowService } from '../../../../data/service/error_show.service';
-
+import { MESSAGES, snakBarTimeOut } from 'src/app/app.constants';
 @Component({
   selector: 'credential-edit-dialog',
   template:`
 <div class="EditTrait">
   <span class="commonCloseBtn" (click)="dialogRef.close()">
-      <i class="fa fa-times-circle" aria-hidden="true"></i>
+
+  <i class="fa fa-times-circle" aria-hidden="true" style="position:fixed">
+            <img class='closeIcon' src="../../../../../assets/images/download.png" alt="">
+          </i>
 </span>
 <app-trait-matrix [userProfile]="cloneProfile"></app-trait-matrix>
-  <div class="footer-btn">
-    <div class="btn2-msg btn-2">
-    <button Mat-raised-button (click)="dialogRef.close()">Cancel</button>
+  <div class="footer-btn padCls">
+    <div class="btn2-msg btn-2 rButton">
+    <button mat-raised-button (click)="dialogRef.close()">Cancel</button>
     </div>
         <div class="btn1-msg">
-    <button Mat-raised-button color="primary" (click)="update()">Update</button>
+    <button mat-raised-button color="primary" (click)="update()">Update</button>
     </div>
 </div>
     </div>
@@ -39,6 +42,7 @@ export class TraitMatrixEditDialog {
         (resp:any) => {
           this.dialogRef.close(resp.user);
           this.isBusy = false;
+          this.snackBar.open(resp.message, null, {duration: snakBarTimeOut});
         },
         error => {
           this.isBusy = false;
@@ -50,6 +54,7 @@ export class TraitMatrixEditDialog {
         (resp:any) => {
           this.dialogRef.close(resp.associate);
           this.isBusy = false;
+          this.snackBar.open(resp.message);
         },
         error =>{
           this.isBusy = false;

@@ -19,6 +19,7 @@ import { Constants, MESSAGES, snakBarTimeOut } from 'src/app/app.constants'
 import { Utils } from "src/app/utils/Utils";
 import { ErrorshowService } from "src/app/data/service/error_show.service";
 import { environment } from 'src/environments/environment';
+import { Router } from '@angular/router';
 
 declare var $: any;
 // declare var Digits:any;
@@ -266,7 +267,7 @@ export class AssociateRegistrationComponent implements OnInit {
     //state: StateService,
     private snackBar: MatSnackBar,
     public vcr: ViewContainerRef,
-    private countryCode: CountryCodeService,
+    private countryCode: CountryCodeService,private route:Router,
     private associateService: AssociateServices,
     //private translate: TranslateService
   ) {
@@ -274,7 +275,7 @@ export class AssociateRegistrationComponent implements OnInit {
     this.errorMap = new MapService();
     //this.state = state;
     this.associate = new Associate();
-    $("#phone").intlTelInput("setCountry", this.associate.cCode);
+   // $("#phone").intlTelInput("setCountry", this.associate.cCode);
     // this.options = new DatePickerOptions();
   }
 
@@ -295,23 +296,23 @@ export class AssociateRegistrationComponent implements OnInit {
 
     // });
 
-    var input = $("#phone");
+    // var input = $("#phone");
 
-    input.intlTelInput({
-      initialCountry: "auto",
-      autoHideDialCode: false,
-      separateDialCode: true,
-      formatOnDisplay: true,
-      nationalMode: false,
-      allowDropdown: true,
-      placeholderNumberType: "MOBILE",
-      geoIpLookup: function (callback) {
-        $.get("https://ipinfo.io", function () { }, "jsonp").always(function (resp) {
-          var countryCode = (resp && resp.country) ? resp.country : "";
-          callback(countryCode);
-        });
-      },
-    });
+    // input.intlTelInput({
+    //   initialCountry: "auto",
+    //   autoHideDialCode: false,
+    //   separateDialCode: true,
+    //   formatOnDisplay: true,
+    //   nationalMode: false,
+    //   allowDropdown: true,
+    //   placeholderNumberType: "MOBILE",
+    //   geoIpLookup: function (callback) {
+    //     $.get("https://ipinfo.io", function () { }, "jsonp").always(function (resp) {
+    //       var countryCode = (resp && resp.country) ? resp.country : "";
+    //       callback(countryCode);
+    //     });
+    //   },
+    // });
 
   }
 
@@ -323,11 +324,11 @@ export class AssociateRegistrationComponent implements OnInit {
     if (this.isEdit) {
       var input = $("#phone");
 
-      var iniCode = input.intlTelInput("getSelectedCountryData");
+     // var iniCode = input.intlTelInput("getSelectedCountryData");
 
-      let localCCode = JSON.parse(JSON.stringify(iniCode));
+     // let localCCode = JSON.parse(JSON.stringify(iniCode));
 
-      this.associate.cCode = localCCode.iso2;
+    //  this.associate.cCode = localCCode.iso2;
 
       if (this.backupMobileNumber == this.associate.cCode + this.associate.cntNo) {
         this.isChangeMobileNo = false;
@@ -338,16 +339,16 @@ export class AssociateRegistrationComponent implements OnInit {
   }
 
   changeMobileNum() {
-    var input = $("#phone");
+    // var input = $("#phone");
 
-    var iniCode = input.intlTelInput("getSelectedCountryData");
+    // var iniCode = input.intlTelInput("getSelectedCountryData");
 
-    let localCCode = JSON.parse(JSON.stringify(iniCode));
+    // let localCCode = JSON.parse(JSON.stringify(iniCode));
 
-    this.associate.cCode = localCCode.iso2;
-    if (localCCode) {
-      this.associate.mbNo = '+' + localCCode.dialCode + this.associate.cntNo;
-    }
+    // this.associate.cCode = localCCode.iso2;
+    // if (localCCode) {
+    //   this.associate.mbNo = '+' + localCCode.dialCode + this.associate.cntNo;
+    // }
     this.associateService.changeMobileNo(this.associate.id, this.associate.mbNo).subscribe(
       resp => {
         this.canShowVerificationCode = true;
@@ -378,22 +379,22 @@ export class AssociateRegistrationComponent implements OnInit {
     if (this.validateassociateRegister(0)) {
       this.isBusy = true;
 
-      var input = $("#phone");
+      // var input = $("#phone");
 
-      var iniCode = input.intlTelInput("getSelectedCountryData");
+      // var iniCode = input.intlTelInput("getSelectedCountryData");
 
-      let localCCode = JSON.parse(JSON.stringify(iniCode));
+      // let localCCode = JSON.parse(JSON.stringify(iniCode));
 
-      this.associate.cCode = localCCode.iso2;
-      if (localCCode) {
-        let mobileNo = '+' + localCCode.dialCode + this.associate.cntNo;
-        if (this.associate.cntNo == 'undefined' || this.associate.cntNo == '' || this.associate.cntNo == null) {
-          this.associate.mbNo = '';
-          this.associate.cCode = '';
-        } else {
-          this.associate.mbNo = mobileNo;
-        }
-      }
+      // this.associate.cCode = localCCode.iso2;
+      // if (localCCode) {
+      //   let mobileNo = '+' + localCCode.dialCode + this.associate.cntNo;
+      //   if (this.associate.cntNo == 'undefined' || this.associate.cntNo == '' || this.associate.cntNo == null) {
+      //     this.associate.mbNo = '';
+      //     this.associate.cCode = '';
+      //   } else {
+      //     this.associate.mbNo = mobileNo;
+      //   }
+      // }
 
       if (this.associate.relation == "Friends") {
         this.associate.group = "FRIENDS";
@@ -422,6 +423,7 @@ export class AssociateRegistrationComponent implements OnInit {
               //Due to Elastic search delay we need to wait some time before go to associate profile setup.
               // setTimeout(()=>{
               context.isBusy = false;
+              this.route.navigate(['/home/accProfileSet']);
               //context.state.go('app.CredaitHome.associateprofilesetup');                  
               // }, 4000);
             }
@@ -455,6 +457,7 @@ export class AssociateRegistrationComponent implements OnInit {
           this.onUpdate.emit();
           this.isBusy = false;
         } else {
+          this.route.navigate(['/home/accProfileSet']);
           //this.state.go('app.CredaitHome.associateprofilesetup');   
           this.isBusy = false;
         }
@@ -481,17 +484,17 @@ export class AssociateRegistrationComponent implements OnInit {
 
   updateAssociate() {
     if (this.validateassociateRegister(0)) {
-      var input = $("#phone");
+      // var input = $("#phone");
 
-      var iniCode = input.intlTelInput("getSelectedCountryData");
+      // var iniCode = input.intlTelInput("getSelectedCountryData");
 
-      let localCCode = JSON.parse(JSON.stringify(iniCode));
+      // let localCCode = JSON.parse(JSON.stringify(iniCode));
 
-      this.associate.cCode = localCCode.iso2;
+      // this.associate.cCode = localCCode.iso2;
 
-      if (localCCode) {
-        this.associate.mbNo = '+' + localCCode.dialCode + this.associate.cntNo;
-      }
+      // if (localCCode) {
+      //   this.associate.mbNo = '+' + localCCode.dialCode + this.associate.cntNo;
+      // }
 
       if (this.associate.relation == "Friends") {
         this.associate.group = "FRIENDS";
@@ -720,6 +723,9 @@ export class AssociateRegistrationComponent implements OnInit {
       $(window).off('popstate', self.backKeyHandler);
       this.lastResult = result;
       this.dialogRef = null;
+      if(result){
+        this.route.navigate(['/home/accProfileSet']);
+      }
       //this.state.go('app.CredaitHome.associateProfile')
 
       // if (this.lastResult) {

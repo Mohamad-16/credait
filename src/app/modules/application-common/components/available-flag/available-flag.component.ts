@@ -30,7 +30,9 @@ export class AvailableFlagComponent implements OnInit {
         event.preventDefault();
       }
     });
+    
     //popup related code show in this function
+    if(!this.userProfile)
     this.popupActivate();
 
   }

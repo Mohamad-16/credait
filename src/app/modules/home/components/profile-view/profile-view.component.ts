@@ -15,7 +15,9 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   template:`
 <div class="profileEditDialog">
  <span class="commonCloseBtn" (click)="onRegister(false)">
-          <i class="fa fa-times-circle" aria-hidden="true"></i>
+          <i class="fa fa-times-circle" aria-hidden="true">
+          <img src="../../../../../assets/images/download.png" alt="">
+          </i>
   </span>
   <app-registration-update [userProfile]="userProfile" [cloneProfile]="editableProfile" *ngIf="isOwnProfile" (onRegistered)="onRegister()" ></app-registration-update>
   <app-associate-registration [isShowAssociateDetach]="isDetachAssociate" [associate]="editableProfile" [isEdit]="true" *ngIf="!isOwnProfile" (onUpdate)="onRegister()"> </app-associate-registration> 

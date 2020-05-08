@@ -11,15 +11,17 @@ import { ErrorshowService } from '../../../../data/service/error_show.service';
   template:`
 <div class="EditDream">
       <span class="commonCloseBtn" (click)="dialogRef.close()">
-      <i class="fa fa-times-circle" aria-hidden="true"></i>
+      <i class="fa fa-times-circle" aria-hidden="true">
+      <img class='closeIcon' src="../../../../../assets/images/download.png" alt="">
+      </i>
 </span>
 <app-dream-credential [userProfile]="cloneProfile"></app-dream-credential>
  <div class="footer-btn">
-    <div class="btn2-msg btn-2">
-    <button Mat-raised-button (click)="dialogRef.close()">Cancel</button>
+    <div class="btn2-msg btn-2 posRel">
+    <button mat-raised-button (click)="dialogRef.close()">Cancel</button>
     </div>
     <div class="btn1-msg">
-    <button Mat-raised-button color="primary" (click)="update()">Update</button>
+    <button mat-raised-button color="primary" (click)="update()">Update</button>
     </div>
 </div>
     </div>

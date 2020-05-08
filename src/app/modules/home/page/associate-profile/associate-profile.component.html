@@ -45,7 +45,7 @@
     <!--<button mat-raised-button color="primary"> [options]="associatesNames" -->
     <!--Add Associate-->
     <!--</button>-->
-    <button class="btnAdd" [disabled]="isAddEnabled" mat-fab color="primary" uiSref="app.CredaitHome.associateRegistration">
+    <button class="btnAdd" [disabled]="isAddEnabled" mat-fab color="primary" (click)="gotoAssociate()">
       <mat-icon>add</mat-icon>
     </button>
   </div>

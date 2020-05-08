@@ -1,0 +1,66 @@
+<form id="msform" [hidden]="registrationSpinner">
+  <!-- progressbar -->
+  <ul id="progressbar">
+    <li class="active"></li>
+    <li></li>
+    <li></li>
+    <li></li>
+  </ul>
+  <!-- sections -->
+  <section class="associateFlag">
+    <app-available-flag (validatorEmit)="checkLocationValidation($event)" [userProfile]="associateProfile" (keydown.enter)="preventPopup($event)"></app-available-flag>
+    <button style="margin-bottom: 30px;margin-top: 10px" md-raised-button color="primary" [ngClass]="availableArrow ? 'isDisableArrow' : ''" [disabled]="availableArrow" class="next" name="next">
+      Next
+    </button>
+  </section>
+
+  <section style="width: 90% !important;margin: 0 auto;">
+    <div class="parentCredential">
+      <div class="flex-container"
+           fxLayout="row"
+           fxLayout.xs="column"
+           fxLayout.sm="column"
+           fxLayoutAlign="start">
+        <div fxFlex="50%" fxFlex.xs="100%" fxFlex.sm="100%">
+          <app-past-credential style="width: 80%" [userProfile]="associateProfile" (isPastAvail)="isPastAvailable($event)"  (onValidChange)="canGoNext($event)"></app-past-credential>
+        </div>
+        <div  fxFlex="50%" fxFlex.xs="100%" fxFlex.sm="100%">
+          <app-future-credential [userProfile]="associateProfile" [isPast]="isPastAvail"></app-future-credential>
+        </div>
+      </div>
+    </div>
+    <button style="margin-bottom: 60px;" md-raised-button color="primary" class="previous" name="previous">
+      Prev
+    </button>
+    <button style="margin-bottom: 60px;" md-raised-button color="primary" [disabled]="!canEnableNext"  [ngClass]="!canEnableNext ? 'isDisableArrow' : ''" class="next"  name="next">
+      Next
+    </button>
+  </section>
+
+
+  <section>
+    <div style="margin-bottom: 20px;" class="dream-credential">
+      <app-dream-credential [userProfile]="associateProfile"></app-dream-credential>
+    </div>
+    <button style="margin-bottom: 60px;" md-raised-button color="primary"  class="previous"  name="previous">
+      Prev
+    </button>
+    <button style="margin-bottom: 60px;" md-raised-button color="primary"  class="next"  name="next">
+      Next
+    </button>
+  </section>
+
+
+  <section>
+    <app-trait-matrix [userProfile]="associateProfile"></app-trait-matrix>
+    <button style="margin-bottom: 60px;" md-raised-button color="primary"  class="previous"  name="previous">
+      Prev
+    </button>
+    <button style="margin-bottom: 60px;" md-raised-button color="primary" class="next" name="next" (click)="updateAssociateProfile()">
+      Submit
+      <!--<i class=" material-icons">keyboard_arrow_right</i>-->
+    </button>
+  </section>
+</form>
+
+<app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>

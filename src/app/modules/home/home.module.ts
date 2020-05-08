@@ -30,10 +30,11 @@ import {MatInputModule} from '@angular/material/input';
 import { PaymentComponent } from './page/payment/payment.component';
 import { PagerService } from 'src/app/data/service/pagination.service';
 import { PaymentHistoryComponent } from './page/payment-history/payment-history.component';
+import { AssociateProfileSetupComponent } from './components/associate-profile-setup/associate-profile-setup.component';
 
 @NgModule({
   declarations: [
-    AssociateProfileComponent,PaymentComponent,PaymentHistoryComponent,
+    AssociateProfileComponent,PaymentComponent,PaymentHistoryComponent,AssociateProfileSetupComponent,
     CompanyHomeComponent,
     ProfilePageComponent,
     CredaitInboxComponent,

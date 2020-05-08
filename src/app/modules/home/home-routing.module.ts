@@ -9,6 +9,8 @@ import { InboxDetailComponent } from './page/inbox-detail/inbox-detail.component
 import { ActiveSearchComponent } from './page/active-search/active-search.component';
 import { PaymentComponent } from './page/payment/payment.component';
 import { PaymentHistoryComponent } from './page/payment-history/payment-history.component';
+import { AssociateRegistrationComponent } from './components/associate-registration/associate-registration.component';
+import { AssociateProfileSetupComponent } from './components/associate-profile-setup/associate-profile-setup.component';
 
 
 const routes: Routes = [
@@ -43,6 +45,14 @@ const routes: Routes = [
   {
     path: 'payHistroy',
     component: PaymentHistoryComponent
+  },
+  {
+    path: 'associateReg',
+    component: AssociateRegistrationComponent
+  },
+  {
+    path: 'accProfileSet',
+    component: AssociateProfileSetupComponent
   }
 ];
 

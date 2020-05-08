@@ -1572,14 +1572,23 @@ md-dialog-container{
 
 
 .commonCloseBtn{
-  position: absolute;
-  right: 4px;
-  top: 2px;
-  z-index: 9999999 !important;
+  // position: absolute;
+  // right: 4px;
+  // top: 2px;
+  // z-index: 9999999 !important;
+  // cursor: pointer;
+  // >i{
+  //   font-size: 40px;
+  //   color: #000000;
+  // }
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  bottom: 15px;
+  left: 15px;
   cursor: pointer;
-  >i{
-    font-size: 40px;
-    color: #000000;
+  img{
+    width: 25px;
   }
 }
   

@@ -21,7 +21,10 @@
     height: 32px;
   }
 }
-
+.posRel{
+  position: relative;
+  right: 10px;
+}
 .panel-header-container * , .panel-header-container label{
   height: 50px;
   line-height: 34px;
@@ -147,4 +150,12 @@ th{
   .dc-main mat-card .ngTagInput {
     align-items: flex-end;
   }
+}
+::ng-deep .btn2-msg .mat-button-wrapper{
+  position: relative;
+  right: 7px;
+}
+::ng-deep .btn1-msg .mat-button-wrapper{
+  position: relative;
+  right: 7px;
 }

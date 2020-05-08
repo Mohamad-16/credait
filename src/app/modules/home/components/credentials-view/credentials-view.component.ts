@@ -11,7 +11,9 @@ import { ErrorshowService } from '../../../../data/service/error_show.service';
   template:`
 <div class="EditCredentialDialog">
            <span class="commonCloseBtn" (click)="dialogRef.close()">
-      <i class="fa fa-times-circle" aria-hidden="true"></i>
+           <i class="fa fa-times-circle" aria-hidden="true">
+           <img class='closeIcon' src="../../../../../assets/images/download.png" alt="">
+           </i>
         </span>
         <div class="pop">
           <div>
@@ -21,11 +23,11 @@ import { ErrorshowService } from '../../../../data/service/error_show.service';
           </div>
         </div>
         <div class="footer-btn">
-            <div class="btn2-msg btn-2">
-               <button Mat-raised-button (click)="dialogRef.close()" class="btn2">Cancel</button>
+            <div class="btn2-msg btn-2 posRel">
+               <button mat-raised-button (click)="dialogRef.close()" class="btn2">Cancel</button>
             </div>
                 <div class="btn1-msg">
-               <button Mat-raised-button color="primary" (click)="update()" [disabled]="!isValid">Update</button>
+               <button mat-raised-button color="primary" (click)="update()" [disabled]="!isValid">Update</button>
             </div>
         </div>
 </div>

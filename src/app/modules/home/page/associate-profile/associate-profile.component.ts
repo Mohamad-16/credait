@@ -14,6 +14,7 @@ import { MESSAGES, snakBarTimeOut } from 'src/app/app.constants';
 import { ErrorshowService } from '../../../../data/service/error_show.service';
 import { ConfirmDialogService } from 'src/app/data/service/confirm-dialog.service';
 import { AssociateServices } from '../../../../data/service/associate.services';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-associate-profile',
@@ -50,6 +51,7 @@ export class AssociateProfileComponent implements OnInit {
   constructor( private associateService: AssociateServices,
                public ErrorshowService:ErrorshowService,
               //  private router: UIRouter,
+              private route:Router,
                private snackBar:MatSnackBar,
                public vcr: ViewContainerRef,
                private userService : UserServices ,
@@ -354,6 +356,10 @@ export class AssociateProfileComponent implements OnInit {
     // }, 3000);
     
     // this.getAssociateData();
+  }
+
+  gotoAssociate(){
+    this.route.navigate(['/home/associateReg'])
   }
 
 }
