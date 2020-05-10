@@ -11,6 +11,7 @@ import { Flag, DreamJob, Past, Future } from 'src/app/data/service/DTOs/common'
 import { App } from 'src/app/app.common'
 import { MESSAGES, snakBarTimeOut } from 'src/app/app.constants'
 import {ErrorshowService} from "src/app/data/service/error_show.service";
+import { Router } from '@angular/router';
 
 declare var $: any;
 
@@ -54,6 +55,7 @@ export class AssociateProfileSetupComponent implements OnInit {
               private userService:UserServices,
               private associateServices: AssociateServices,
               //private trans: Transition,
+              private route:Router,
               private snackBar: MatSnackBar)
   {
     this.isBusy = true;
@@ -126,6 +128,7 @@ export class AssociateProfileSetupComponent implements OnInit {
       resp => {
         this.isBusy = false;
        // this.state.go('app.CredaitHome.associateProfile');
+       this.route.navigate(['/home/associate']);
       },
       error => {
         this.ErrorshowService.Showerror(error.status);

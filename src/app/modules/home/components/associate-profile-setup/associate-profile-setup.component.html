@@ -9,7 +9,7 @@
   <!-- sections -->
   <section class="associateFlag">
     <app-available-flag (validatorEmit)="checkLocationValidation($event)" [userProfile]="associateProfile" (keydown.enter)="preventPopup($event)"></app-available-flag>
-    <button style="margin-bottom: 30px;margin-top: 10px" md-raised-button color="primary" [ngClass]="availableArrow ? 'isDisableArrow' : ''" [disabled]="availableArrow" class="next" name="next">
+    <button style="margin-bottom: 30px;margin-top: 10px" mat-raised-button color="primary" [ngClass]="availableArrow ? 'isDisableArrow' : ''" [disabled]="availableArrow" class="next" name="next">
       Next
     </button>
   </section>
@@ -29,10 +29,10 @@
         </div>
       </div>
     </div>
-    <button style="margin-bottom: 60px;" md-raised-button color="primary" class="previous" name="previous">
+    <button style="margin-bottom: 60px;" mat-raised-button color="primary" class="previous" name="previous">
       Prev
     </button>
-    <button style="margin-bottom: 60px;" md-raised-button color="primary" [disabled]="!canEnableNext"  [ngClass]="!canEnableNext ? 'isDisableArrow' : ''" class="next"  name="next">
+    <button style="margin-bottom: 60px;" mat-raised-button color="primary" [disabled]="!canEnableNext"  [ngClass]="!canEnableNext ? 'isDisableArrow' : ''" class="next"  name="next">
       Next
     </button>
   </section>
@@ -42,10 +42,10 @@
     <div style="margin-bottom: 20px;" class="dream-credential">
       <app-dream-credential [userProfile]="associateProfile"></app-dream-credential>
     </div>
-    <button style="margin-bottom: 60px;" md-raised-button color="primary"  class="previous"  name="previous">
+    <button style="margin-bottom: 60px;" mat-raised-button color="primary"  class="previous"  name="previous">
       Prev
     </button>
-    <button style="margin-bottom: 60px;" md-raised-button color="primary"  class="next"  name="next">
+    <button style="margin-bottom: 60px;" mat-raised-button color="primary"  class="next"  name="next">
       Next
     </button>
   </section>
@@ -53,10 +53,10 @@
 
   <section>
     <app-trait-matrix [userProfile]="associateProfile"></app-trait-matrix>
-    <button style="margin-bottom: 60px;" md-raised-button color="primary"  class="previous"  name="previous">
+    <button style="margin-bottom: 60px;" mat-raised-button color="primary"  class="previous"  name="previous">
       Prev
     </button>
-    <button style="margin-bottom: 60px;" md-raised-button color="primary" class="next" name="next" (click)="updateAssociateProfile()">
+    <button style="margin-bottom: 60px;" mat-raised-button color="primary" class="next" name="next" (click)="updateAssociateProfile()">
       Submit
       <!--<i class=" material-icons">keyboard_arrow_right</i>-->
     </button>
