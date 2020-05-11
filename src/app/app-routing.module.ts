@@ -25,6 +25,12 @@ const routes: Routes = [
     loadChildren: () =>
       import('./modules/home/home.module').then(m => m.HomeModule)
   },
+  {
+    path: 'search',
+    component: ContentLayoutComponent,
+    loadChildren: () =>
+      import('./modules/search/search.module').then(m => m.SearchModule)
+  }
   // Fallback when no prior routes is matched
   { path: '**', redirectTo: '/registerlogin', pathMatch: 'full' }
 ];

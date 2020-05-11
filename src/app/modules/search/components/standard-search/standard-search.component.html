@@ -1,0 +1,242 @@
+<div class="standFilterMain">
+  <div class="standFilterBrand">
+    <span>Standard Search</span>
+    <br>
+    <span class="filterInti" [style.color]="isValidCredentials ? 'red' : '#683091'">
+      Super skills and any 1 other field mandatory
+    </span>
+  </div>
+  <div class="standfilterForm" *ngIf="searchParams">
+    <section class="selectCategory" style="position: relative;height: 40px;">
+      <md-select class="md-menu" [disabled]="isRecruiter" name="selectCategory" placeholder="Perform search as ..." [(ngModel)]="searchForName" (onClose)="OnClosed()">
+          <md-option class="capitalize" [value]="'Me'">Me</md-option>
+        <md-option class="capitalize" *ngFor="let item of searchForList" [value]="item.name">{{item.name}} {{ (item.category == "COMPANY")? "(Company)":"(Associate)"}}</md-option>
+      </md-select>
+      <md-hint style="position: absolute;top: 30px;" align="start" *ngIf="validSearchId">This field is required</md-hint>
+    </section>
+    <div class="full-wid"><div *ngIf="popupTokenType" class="inline-block"><span class="remaining-token-txt">{{popupTokenType}} tokens remaining: </span><span class="gren-txt">{{token}}</span></div> <div class="buymore-btn-sec"><button (click)="buyMoreBtn(btnPurchaseType)" class="buymore-btn" >Buy More</button></div></div>
+    <md-input style="margin-top:10px;margin-bottom:0px;" [disabled]="isRecruiter || isHiringManager" name="fileName" placeholder="Search Name (for later reference from Draft / Active / Completed Search)" [(ngModel)]="searchParams.searchName"  (keyup)="isValidField()">
+      <md-hint align="start" *ngIf="validSearchName">Search name is mandatory</md-hint>
+    </md-input>
+    <!-- <md-input [disabled]="isRecruiter || isHiringManager" name="candidateLocation" placeholder="Search Candidate from (City, State, or Country)" [(ngModel)]="searchParams.searchLocation"></md-input> -->
+
+    <div class="credentialTagInput city_loc">
+        <div class="cred-label loc_label"> 
+          <span>City</span>
+        </div>
+        <tag-input flex="100" [(ngModel)]="searchParams.searchLocation"
+        [disabled]="true"
+                 [placeholder]="''"
+                 [secondaryPlaceholder]="''"
+                 [onlyFromAutocomplete]="true"
+                 [editable]="false"
+                 [maxItems]="10"
+                 [removable]="true"
+                 [modelAsStrings]="true"
+                 [displayBy]="'value'">
+      </tag-input>
+        <input flex="100" class="location" id="location" style="font-size: 15px;" 
+        [(ngModel)]="city" placeholder="Ex : Mumbai" (keyup.enter)="isEnter($event)"
+        (setAddress) = "getAddress($event)" ng2-google-place-autocomplete/>
+      <!-- <div class="cred-label" *ngIf="searchParams.searchLocation && searchParams.searchLocation.length != 0" > City </div>
+      <tag-input [(ngModel)]="searchParams.searchLocation"
+                 [placeholder]="''"
+                 [secondaryPlaceholder]="'City'"
+                 [onlyFromAutocomplete]="true"
+                 [maxItems]="3"
+                 (onFocus)="onInputFocused('CITY')"
+                 (onBlur)="onInputBlurred('CITY')"
+                 (onAdd)="onItemAdded('CITY',$event)"
+                 [modelAsStrings]="true"
+                 (keypress)="onType($event)"
+                 [displayBy]="'value'">
+      </tag-input>
+      <button md-raised-button color="primary" class="btn btn-2" (click)="showCredential('CITY')">
+        Pick
+      </button>
+      <small [hidden]="canShowCityHint" *ngIf="searchParams.searchLocation && searchParams.searchLocation.length == 0">
+        You can add up to {{3 - strLength}} City
+      </small>
+
+      <small [hidden]="canShowCityHint" *ngIf="searchParams.searchLocation && searchParams.searchLocation.length > 0 && searchParams.searchLocation.length <= 2">
+        You can add {{3 - strLength}} more City
+      </small> -->
+    </div>
+    
+    <div class="credentialTagInput">
+      <div class="cred-label" *ngIf="searchParams.credentials.industry && searchParams.credentials.industry.length != 0" > Industry </div>
+      <tag-input [(ngModel)]="searchParams.credentials.industry"
+                 [placeholder]="''"
+                 [secondaryPlaceholder]="'Industry'"
+                 [onlyFromAutocomplete]="true"
+                 [maxItems]="3"
+                 (onFocus)="onInputFocused('INDUSTRY')"
+                 (onBlur)="onInputBlurred('INDUSTRY')"
+                 (onAdd)="onItemAdded('INDUSTRY',$event)"
+                 [modelAsStrings]="true"
+                 (keypress)="onType($event)"
+                 [displayBy]="'value'">
+        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForIndustory"></tag-input-dropdown>-->
+      </tag-input>
+      <button md-raised-button color="primary"   class="btn btn-2" (click)="showCredential('INDUSTRY')">
+        <!--<i class="material-icons">more_vert</i>--> Pick
+      </button>
+      <small [hidden]="canShowIndustryHint" *ngIf="searchParams.credentials.industry && searchParams.credentials.industry.length == 0">
+        You can add up to {{3 - strLength}} Industry
+      </small>
+
+      <small [hidden]="canShowIndustryHint" *ngIf="searchParams.credentials.industry && searchParams.credentials.industry.length > 0 && searchParams.credentials.industry.length <= 2">
+        You can add {{3 - strLength}} more Industry
+      </small>
+    </div>
+
+    <div class="credentialTagInput">
+      <div class="cred-label" *ngIf="searchParams.credentials.subIndustry && searchParams.credentials.subIndustry.length != 0" > Sub Industry </div>
+      <tag-input [(ngModel)]="searchParams.credentials.subIndustry"
+                 [placeholder]="''"
+                 [secondaryPlaceholder]="'Sub Industry'"
+                 [onlyFromAutocomplete]="true"
+                 [maxItems]="3"
+                 (onFocus)="onInputFocused('SUBINDUSTRY')"
+                 (onBlur)="onInputBlurred('SUBINDUSTRY')"
+                 (onAdd)="onItemAdded('SUBINDUSTRY',$event)"
+                 [modelAsStrings]="true"
+                 (keypress)="onType($event)"
+                 [displayBy]="'value'">
+        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForSubIndustory"></tag-input-dropdown>-->
+                 
+      </tag-input>
+      <button md-raised-button color="primary"  class="btn btn-2" (click)="showCredential('SUBINDUSTRY')">
+        <!--<i class="material-icons">more_vert</i>--> Pick
+      </button>
+      <small [hidden]="canShowsubIndustryHint" *ngIf="searchParams.credentials.subIndustry && searchParams.credentials.subIndustry.length == 0">
+        You can add up to {{3 - strLength}} Sub Industry
+      </small>
+
+      <small [hidden]="canShowsubIndustryHint" *ngIf="searchParams.credentials.subIndustry && searchParams.credentials.subIndustry.length > 0 && searchParams.credentials.subIndustry.length <= 2">
+        You can add {{3 - strLength}} more Sub Industry
+      </small>
+    </div>
+
+
+
+    <div class="credentialTagInput">
+      <div class="cred-label" *ngIf="searchParams.credentials.subjectExpertise && searchParams.credentials.subjectExpertise.length != 0" > Subject Expertise </div>
+      <tag-input [(ngModel)]="searchParams.credentials.subjectExpertise"
+                 [placeholder]="''"
+                 [secondaryPlaceholder]="'Subject Expertise'"
+                 [onlyFromAutocomplete]="true"
+                 [maxItems]="3"
+                 (onFocus)="onInputFocused('SUBJECTEXPERTISE')"
+                 (onBlur)="onInputBlurred('SUBJECTEXPERTISE')"
+                 (onAdd)="onItemAdded('SUBJECTEXPERTISE',$event)"
+                 [modelAsStrings]="true"
+                 (keypress)="onType($event)"
+                 [displayBy]="'value'">
+        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForSubjectExperties"></tag-input-dropdown>-->
+      </tag-input>
+      <button md-raised-button color="primary"  class="btn btn-2" (click)="showCredential('SUBJECTEXPERTISE')">
+        <!--<i class="material-icons">more_vert</i>--> Pick
+      </button>
+      <small [hidden]="canShowSubjectHint" *ngIf="searchParams.credentials.subjectExpertise && searchParams.credentials.subjectExpertise.length == 0">
+        You can add up to {{3 - strLength}} Subject Expertise
+      </small>
+
+      <small [hidden]="canShowSubjectHint" *ngIf="searchParams.credentials.subjectExpertise && searchParams.credentials.subjectExpertise.length > 0 && searchParams.credentials.subjectExpertise.length <= 2">
+        You can add {{3 - strLength}} more Subject Expertise
+      </small>
+    </div>
+    <div class="credentialTagInput">
+      <div class="cred-label" *ngIf="searchParams.credentials.talents && searchParams.credentials.talents.length != 0" > Super Skills </div>
+      <tag-input [(ngModel)]="searchParams.credentials.talents"
+                 [placeholder]="''"
+                 [secondaryPlaceholder]="'Super Skills'"
+                 [onlyFromAutocomplete]="true"
+                 [maxItems]="3"
+                 (onFocus)="onInputFocused('SKILL')"
+                 (onBlur)="onInputBlurred('SKILL')"
+                 (onAdd)="onItemAdded('SKILL',$event)"
+                 [modelAsStrings]="true"
+                 (keypress)="onType($event)"
+                 [displayBy]="'value'">
+        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForSkills"></tag-input-dropdown>-->
+                 
+      </tag-input>
+      <button md-raised-button color="primary"  class="btn btn-2" (click)="showCredential('SKILL')">
+        <!--<i class="material-icons">more_vert</i>--> Pick
+      </button>
+      <small [hidden]="canShowSkillHint" *ngIf="searchParams.credentials.talents && searchParams.credentials.talents.length == 0">
+        You can add up to {{3 - strLength}} Super Skills
+      </small>
+
+      <small [hidden]="canShowSkillHint" *ngIf="searchParams.credentials.talents && searchParams.credentials.talents.length > 0 && searchParams.credentials.talents.length <= 2">
+        You can add {{3 - strLength}} more Super Skills
+      </small>
+    </div>
+    <div class="credentialTagInput">
+      <div class="cred-label" *ngIf="searchParams.credentials.tools && searchParams.credentials.tools.length != 0" > Tools / Software </div>      
+      <tag-input [(ngModel)]="searchParams.credentials.tools"
+                 [placeholder]="''"
+                 [secondaryPlaceholder]="'Tools / Software'"
+                 [onlyFromAutocomplete]="true"
+                 [maxItems]="3"
+                 (onFocus)="onInputFocused('TOOLS')"
+                 (onBlur)="onInputBlurred('TOOLS')"
+                 (onAdd)="onItemAdded('TOOLS',$event)"
+                 [modelAsStrings]="true"
+                 (keypress)="onType($event)"
+                 [displayBy]="'value'">
+        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForTools"></tag-input-dropdown>-->
+      </tag-input>
+      <button md-raised-button color="primary"   class="btn btn-2" (click)="showCredential('TOOLS')">
+        <!--<i class="material-icons">more_vert</i>--> Pick
+      </button>
+      <small [hidden]="canShowToolHint" *ngIf="searchParams.credentials.tools && searchParams.credentials.tools.length == 0">
+        You can add up to {{3 - strLength}} Tools / Software
+      </small>
+
+      <small [hidden]="canShowToolHint" *ngIf="searchParams.credentials.tools && searchParams.credentials.tools.length > 0 && searchParams.credentials.industry.tools <= 2">
+        You can add {{3 - strLength}} more Tools / Software
+      </small>
+    </div>
+    <div class="credentialTagInput">
+      <div class="cred-label" *ngIf="searchParams.credentials.spokenLanguages && searchParams.credentials.spokenLanguages.length != 0" > Spoken Languages </div>            
+      <tag-input [(ngModel)]="searchParams.credentials.spokenLanguages"
+                 [placeholder]="''"
+                 [secondaryPlaceholder]="'Spoken Languages'"
+                 [onlyFromAutocomplete]="true"
+                 [maxItems]="3"
+                 (onFocus)="onInputFocused('LANGUAGES')"
+                 (onBlur)="onInputBlurred('LANGUAGES')"
+                 (onAdd)="onItemAdded('LANGUAGES',$event)"
+                 [modelAsStrings]="true"
+                 (keypress)="onType($event)"
+                 [displayBy]="'value'">
+        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForLanguages"></tag-input-dropdown>-->
+
+      </tag-input>
+      <button md-raised-button color="primary"  class="btn btn-2" (click)="showCredential('LANGUAGES')">
+        <!--<i class="material-icons">more_vert</i>--> Pick
+      </button>
+      <small [hidden]="canShowLanguageHint" *ngIf="searchParams.credentials.spokenLanguages && searchParams.credentials.spokenLanguages.length == 0">
+        You can add up to {{3 - strLength}} Spoken Languages
+      </small>
+
+      <small [hidden]="canShowLanguageHint" *ngIf="searchParams.credentials.spokenLanguages && searchParams.credentials.spokenLanguages.length > 0 && searchParams.credentials.spokenLanguages.length <= 2">
+        You can add {{3 - strLength}} more Spoken Language
+      </small>
+    </div>
+    <div class="chooseTraits">
+      <div class="labelSection">
+        <label name="chooseTraits">Choose Top 4 Traits</label>
+      </div>
+      <button  md-raised-button (click)="showTraits()" class="btn-2">
+        {{( searchParams.traitMatrix && (searchParams.traitMatrix.length > 0)) ? 'Edit Traits': 'Select Traits'}}
+      </button>
+      <span class="selectedTraitLabel" *ngIf="  searchParams.traitMatrix && (searchParams.traitMatrix.length > 0)">
+        <span *ngFor="let trait of searchParams.traitMatrix; let i = index" >{{i+1}}.{{trait}} </span>
+      </span>
+    </div>
+  </div>
+</div>
+<app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>

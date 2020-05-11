@@ -12,6 +12,7 @@ import { FlexLayoutModule } from '@angular/flex-layout';
 import { CompanyRegistrationComponent, CompanyRegistrationDialog } from './components/company-registration/company-registration.component';
 import { CredentialsPickerDialogComponent } from './components/credentials-picker-dialog/credentials-picker-dialog.component';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
+import { BreadCrumbComponent } from './components/breadCrumb/breadCrumb.component';
 
 
 
@@ -30,7 +31,8 @@ import { InfiniteScrollModule } from 'ngx-infinite-scroll';
     NewFieldAddDialogDream,
     CompanyRegistrationComponent,
     CompanyRegistrationDialog,
-    CredentialsPickerDialogComponent
+    CredentialsPickerDialogComponent,
+    BreadCrumbComponent
   ],
   exports:[
     AvailableFlagComponent,
@@ -47,7 +49,8 @@ import { InfiniteScrollModule } from 'ngx-infinite-scroll';
     CompanyRegistrationComponent,
     CompanyRegistrationDialog,
     CredentialsPickerDialogComponent,
-    InfiniteScrollModule
+    InfiniteScrollModule,
+    BreadCrumbComponent
   ],
   imports: [
     CommonModule,
