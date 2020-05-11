@@ -14,6 +14,7 @@ import { TermsAndConditionsComponent } from 'src/app/shared/components/terms-and
 import { ErrorshowService } from '../../../../data/service/error_show.service';
 import { CredentialsPickerDialogComponent } from '../credentials-picker-dialog/credentials-picker-dialog.component';
 import { CompanyServices } from '../../../../data/service/company.services';
+import { Router } from '@angular/router';
 
 declare var $:any;
 // declare var Digits: any;
@@ -47,7 +48,7 @@ export class CompanyRegistrationComponent implements OnInit {
   private countryCode: string;
   private contactNumber: string;
   isReload:boolean=false;
-
+ 
 
   private _company : Company;
   public get company() : Company {
@@ -95,7 +96,7 @@ export class CompanyRegistrationComponent implements OnInit {
 
   @Output() validatorEmit = new EventEmitter();
   flag=false;
-
+  @Input() companyHome:any;
   constructor(  public dialog: MatDialog,
                 private companyService: CompanyServices,
                 private accountService: AccountServices,
@@ -108,6 +109,7 @@ export class CompanyRegistrationComponent implements OnInit {
                 private countryCodeService:CountryCodeService,
                 private snackBar:MatSnackBar,
                 // public uiRouter: UIRouter,
+                private route:Router,
                 public ErrorshowService:ErrorshowService,
                 public element :ElementRef
   ) {
@@ -170,6 +172,7 @@ export class CompanyRegistrationComponent implements OnInit {
   }
 
   ngOnInit() {
+    
     this.getCountryCode();
 
     //on back press in browser
@@ -404,7 +407,8 @@ export class CompanyRegistrationComponent implements OnInit {
       this.isBusy = true;
       this.companyService.registerCompany(this.company).subscribe(
         resp => {
-
+          if(this.companyHome)
+          this.route.navigate(['/home/company']);
           App.currentCompanyId=resp.id;
 
           //This line user for after register the company landing page go to home page and profile setup value changed to true
@@ -421,6 +425,7 @@ export class CompanyRegistrationComponent implements OnInit {
             var context = this;
             // setTimeout(()=>{
               App.currentState="app.CredaitHome.CompanyHomeComponent";
+              this.route.navigate(['/home/company']);
               // context.state.go('app.CredaitHome.CompanyHomeComponent');
               context.isBusy = false;
             // },4000);

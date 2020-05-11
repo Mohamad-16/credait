@@ -13,6 +13,7 @@ import { MESSAGES, snakBarTimeOut } from 'src/app/app.constants';
 import { ErrorshowService } from '../../../../data/service/error_show.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CreditSerivces } from '../../../../data/service/credit.services';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -24,7 +25,7 @@ export class CompanyHomeComponent implements OnInit,OnDestroy {
 
   rawCompanyList: Array<Company>;
   companyList: Array<Company>;
-
+  isReg=false;
   filterText: string;
   searchText: string;
   selectedCompany: Company;
@@ -46,7 +47,7 @@ export class CompanyHomeComponent implements OnInit,OnDestroy {
               public creditService:CreditSerivces,
               private credaitInboxServices : CredaitInboxSerivces,
               private observableService : observableServices,
-              private dialogsService: ConfirmDialogService,
+              private dialogsService: ConfirmDialogService,private route:Router,
               private snackBar:MatSnackBar)
   {
     // this.state = this.trans.router.stateService;
@@ -228,6 +229,8 @@ export class CompanyHomeComponent implements OnInit,OnDestroy {
   addCompany(){
     App.registerData = '';
     // this.state.go('app.CredaitHome.CompanyRegistrationComponent');
+    //this.route.navigate(['/profile-setup/company-register']);
+    this.isReg=!this.isReg;
   }
   onCompanyUpdate(result){
     console.log("on receive..!",result);

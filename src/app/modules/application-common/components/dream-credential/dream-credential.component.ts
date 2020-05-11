@@ -315,9 +315,11 @@ export class DreamCredentialComponent implements OnInit {
         this.ErrorshowService.Showerror(error.status);
       }
     );
-    this.checkLabel(this.userProfile.dreamJob.passionateSubject,0);
-    this.checkLabel(this.userProfile.dreamJob.passionateWork,1);
-    this.checkLabel(this.userProfile.dreamJob.socialIssues,2);
+    if(this.userProfile){
+      this.checkLabel(this.userProfile.dreamJob.passionateSubject,0);
+      this.checkLabel(this.userProfile.dreamJob.passionateWork,1);
+      this.checkLabel(this.userProfile.dreamJob.socialIssues,2);
+    }
 
   }
 

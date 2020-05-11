@@ -1,4 +1,4 @@
-<div class="companyList">
+<div *ngIf="!isReg" class="companyList">
   <div class="companyHeader">
       <div  class="flex-item" style="display: flex;margin-top: 0px !important;">
         <div class="backApp"  style="width: initial !important; margin:0px !important;padding-right: 12px;cursor: pointer;" *ngIf="selectedCompany? true: false" (click)="onBackPressed()">
@@ -58,9 +58,10 @@
   <div class="comapnyListContainer" *ngIf="!isCompanySelected" >
     <div class="matcard" *ngFor="let company of companyList" (click)="onCompanySelected(company.id)" >
       <table>
-        <tr>
+        <tr class="trClss">
           <div class="brand-icon">
-            <i class="fa fa-building fa-fa-5x" aria-hidden="true"></i>
+            <!-- <i class="fa fa-building fa-fa-5x" aria-hidden="true"></i> -->
+            <mat-icon class="matBusCls"> business</mat-icon>
           </div>
           <td>
             <div class="associate-data">
@@ -116,4 +117,6 @@
 
 
 </div>
+
+<app-company-registration [companyHome]='true' *ngIf="isReg"></app-company-registration>
 <app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>

@@ -20,16 +20,22 @@
       <!-- <md-input placeholder="Department/s or Outsourcing Company" name="outsourcing" [(ngModel)]="recruiter.department"></md-input> -->
       <div class="checkBox">
         <label name="designation">Choose Designation</label>
-        <md-radio-group (change)="isChangeGender($event)" name="designationGroup" [(ngModel)]="recruiter.recruiterRole"  (blur)="validateInputs(2)" style="display: flex;justify-content: space-between;width: 60%;">
+        <!-- <md-radio-group (change)="isChangeGender($event)" name="designationGroup" [(ngModel)]="recruiter.recruiterRole"  (blur)="validateInputs(2)" style="display: flex;justify-content: space-between;width: 60%;">
           <md-radio-button  name="designationGroup" value="MANAGER" ngDefaultControl>Hiring Manager</md-radio-button>
           <md-radio-button   name="designationGroup" value="RECRUITER" ngDefaultControl>HR Recruiter</md-radio-button>
-        </md-radio-group>
+        </md-radio-group> -->
+
+        <mat-radio-group (change)="isChangeGender($event)" name="designationGroup" [(ngModel)]="recruiter.recruiterRole"  (blur)="validateInputs(2)" style="display: flex;justify-content: space-between;width: 60%;">
+          <mat-radio-button name="designationGroup" value="MANAGER" >Hiring Manager</mat-radio-button>
+          <mat-radio-button name="designationGroup" value="RECRUITER" >HR Recruiter</mat-radio-button>
+        </mat-radio-group>
+
         <!-- <span align="start" class="genderErrMsg" *ngIf="errorMap.get('recruiterRole')!=null">{{errorMap.get('recruiterRole')|translate}}</span> -->
       </div>
       <div class="assignCheck">
-        <md-checkbox name="makeAdmin" *ngIf="isOwner" [(ngModel)]="recruiter.isAdmin">
+        <mat-checkbox name="makeAdmin" *ngIf="isOwner" [(ngModel)]="recruiter.isAdmin">
           Make Admin
-        </md-checkbox>
+        </mat-checkbox>
       </div>
       <button mat-raised-button color="primary" *ngIf="isNewHR" (click)="add()">Add Recruiter / Hiring Manager</button>
       <button mat-raised-button color="primary" *ngIf="!isNewHR" (click)="update()">Update Recruiter / Hiring Manager</button>

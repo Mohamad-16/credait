@@ -31,6 +31,7 @@ import { PaymentComponent } from './page/payment/payment.component';
 import { PagerService } from 'src/app/data/service/pagination.service';
 import { PaymentHistoryComponent } from './page/payment-history/payment-history.component';
 import { AssociateProfileSetupComponent } from './components/associate-profile-setup/associate-profile-setup.component';
+import {MatDialogModule,MatDialogRef} from '@angular/material/dialog';
 
 @NgModule({
   declarations: [
@@ -71,8 +72,11 @@ import { AssociateProfileSetupComponent } from './components/associate-profile-s
     ApplicationCommonModule,
     ProfileMainRoutingModule,
     AngularMaterialModule,
-    FormsModule,ReactiveFormsModule,MatCheckboxModule,MatInputModule
+    FormsModule,ReactiveFormsModule,MatCheckboxModule,MatInputModule,MatDialogModule
   ],
-  providers:[observableServices,SearchServices,PagerService]
+  providers:[observableServices,SearchServices,PagerService, {
+    provide: MatDialogRef,
+    useValue: {}
+  },]
 })
 export class HomeModule { }
