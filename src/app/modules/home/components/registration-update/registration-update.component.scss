@@ -106,7 +106,7 @@
       text-align: left;
       display: block;
       margin-bottom: 16px;
-      md-radio-button{
+      mat-radio-button{
         color: #989898 !important;
       }
     }
@@ -264,7 +264,7 @@
 
 
 
-.md-radio-button{
+.mat-radio-button{
   font-family: 'Roboto', sans-serif;
   font-size: 16px;
   font-weight: 400;
@@ -412,7 +412,7 @@
       margin-bottom: 5px !important;
       display: flex !important;
       flex-direction: column !important;
-      md-radio-button{
+      mat-radio-button{
         margin-bottom: 5px !important;
       }
     }

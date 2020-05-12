@@ -1,21 +1,24 @@
 import {Component, OnInit, ViewContainerRef, ViewChild, OnDestroy} from '@angular/core';
-import {MdDialog, MdDialogConfig, MdDialogRef } from '@angular/material';
-import {AssignHRComponent} from "../../shared/assign-hr/assign-hr.component";
+import {MatDialog, MatDialogConfig, MatDialogRef } from '@angular/material/dialog';
+//import {AssignHRComponent} from "src/app/data/shared/assign-hr/assign-hr.component";
 
-import {SearchRequest, SearchResultRequest} from '../../services/DTOs/search'
-import { AssignedTo} from '../../services/DTOs/common'
-import { SearchServices } from '../../services/search.services'
-import { MESSAGES, snakBarTimeOut} from '../../app.constants';
-import {MdSnackBar} from '@angular/material';
-import {UIRouter} from "ui-router-ng2";
-import { Transition, StateService } from "ui-router-ng2";
-import {Utils} from "../../utils/Utils";
-import {App} from '../../app.common'
-import {PreciseFilterComponent} from "../../shared/precise-filter/precise-filter.component";
-import {StandardSearchComponent} from "../../shared/standard-search/standard-search.component";
-import {searchListParam} from "../../services/DTOs/search-list";
-import {ErrorshowService} from "../../services/error_show.service";
+import {SearchRequest, SearchResultRequest} from 'src/app/data/service/DTOs/search'
+import { AssignedTo} from 'src/app/data/service/DTOs/common'
+import { SearchServices } from 'src/app/data/service/search.services'
+import { MESSAGES, snakBarTimeOut} from 'src/app/app.constants';
+import {MatSnackBar} from '@angular/material/snack-bar';
+//import {UIRouter} from "ui-router-ng2";
+//import { Transition, StateService } from "ui-router-ng2";
+import {Utils} from "src/app/utils/Utils";
+import {App} from 'src/app/app.common'
+//import {PreciseFilterComponent} from "src/app/data/shared/precise-filter/precise-filter.component";
+//import {StandardSearchComponent} from "src/app/shared/standard-search/standard-search.component";
+import {searchListParam} from "src/app/data/service/DTOs/search-list";
+import {ErrorshowService} from "src/app/data/service/error_show.service";
 import {ifTrue} from "codelyzer/util/function";
+import { PreciseFilterComponent } from '../../components/precise-filter/precise-filter.component';
+import { StandardSearchComponent } from '../../components/standard-search/standard-search.component';
+import { AssignHRComponent } from '../assign-hr/assign-hr.component';
 // import {validate} from "codelyzer/walkerFactory/walkerFn";
 declare var $:any;
 @Component({
@@ -25,7 +28,7 @@ declare var $:any;
 })
 export class SearchCandidateComponent implements OnInit,OnDestroy {
 
-  state: StateService;
+  //state: StateService;
   searchParams: SearchRequest;
   canShowAssignRecruiter : boolean = false;
   isBusy : boolean = false;
@@ -51,21 +54,22 @@ export class SearchCandidateComponent implements OnInit,OnDestroy {
   isHRAdmin:boolean=true;
   masterAdmin:boolean=false;
 
-  dialogRef: MdDialogRef<AssignHRComponent>;
+  dialogRef: MatDialogRef<AssignHRComponent>;
 
-  constructor(private trans: Transition,
+  constructor(
+    //private trans: Transition,
     public ErrorshowService:ErrorshowService,
-    public dialog: MdDialog,
+    public dialog: MatDialog,
     public vcr: ViewContainerRef,
     private searchService: SearchServices,
-    private router: UIRouter,
-    private stateService:StateService,
-    private snackBar:MdSnackBar
+    //private router: UIRouter,
+    //private stateService:StateService,
+    private snackBar:MatSnackBar
   ) {
 
     this.searchParams = new SearchRequest();
-    this.state = stateService;
-    this.paramObj = trans.params();
+    //this.state = stateService;
+   // this.paramObj = trans.params();
     if(App.isRecruiter || App.isHiringManager && App.isAdmin != '' && App.isAdmin != 'true'){
       this.masterAdmin = true;
     }else {
@@ -212,7 +216,7 @@ export class SearchCandidateComponent implements OnInit,OnDestroy {
         this.searchService.saveSearchEdit(params,App.searchId).subscribe(
             resp => {
               this.isBusy = false;
-              this.state.go("app.CredaitHome.profilePage");
+             // this.state.go("app.CredaitHome.profilePage");
             },
             error => {
               this.isBusy = false;
@@ -231,7 +235,7 @@ export class SearchCandidateComponent implements OnInit,OnDestroy {
         Utils.cleanObject(params);
         this.searchService.saveSearch(params).subscribe(
             resp => {
-              this.state.go("app.CredaitHome.profilePage");
+             // this.state.go("app.CredaitHome.profilePage");
               this.snackBar.open(MESSAGES.msg["ALERT33"],null,{duration : snakBarTimeOut})
               this.isBusy = false;
             },
@@ -284,7 +288,7 @@ export class SearchCandidateComponent implements OnInit,OnDestroy {
       App.searchResultData = JSON.stringify(rootSearchRequest);
       App.isCredential=rootSearchRequest.searchData.prioritizeBy;
       App.isNewSearch=this.isNewSearchValue;
-      this.router.stateService.go('app.SearchResultComponent');
+      //this.router.stateService.go('app.SearchResultComponent');
     }else {
       if(!this.searchParams.searchForId || this.searchParams.searchForId == ''){
         this.isValidSearchId=true;
@@ -335,7 +339,7 @@ export class SearchCandidateComponent implements OnInit,OnDestroy {
           resp => {
             this.isBusy = false;
             this.snackBar.open(MESSAGES.msg.ERR55, null, {duration: snakBarTimeOut});
-            this.state.go("app.CredaitHome.profilePage");
+           // this.state.go("app.CredaitHome.profilePage");
           },
           error => {
             this.isBusy = false;
@@ -355,7 +359,7 @@ export class SearchCandidateComponent implements OnInit,OnDestroy {
     }else {
       if(this.searchParams.searchForId && this.searchParams.searchName && !this.isValid){
         this.isValidSearchName=false;
-        const config = new MdDialogConfig();
+        const config = new MatDialogConfig();
         config.viewContainerRef = this.vcr;
         this.dialogRef = this.dialog.open(AssignHRComponent, config);
         this.dialogRef.componentInstance.companyId = this.searchParams.searchForId;

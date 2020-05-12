@@ -1,0 +1,41 @@
+<div class="assignHRMain">
+    <i class="material-icons cls rec_cls" (click)="dialogRef.close()">close</i>
+  <div class="assignHRBrand">
+    <p>
+      Recruiter List
+    </p>
+  </div>
+  <div class="assignHRHeader">
+    <div class="w-48per">
+    <input type="text" placeholder="Search Departments" [(ngModel)]="searchText" (input)="filterBy()">
+    <i class="material-icons">search</i>
+    </div>
+    <!--<button mat-raised-button class="w-48per" (click)="isShowHr()">-->
+      <!--<img src="assets/images/shape-20.png" alt="">-->
+      <!--Add Recruiter / HM-->
+    <!--</button>-->
+  </div>
+  <div class="assigHrSection" *ngIf="isShowAddHR">
+    <!-- <app-add-hrdialog [isOwner]="masterAdmin" [isNewHR]="isValidAdd" [companyId]="companyId" (onSave)="onNewRecruiterAdd()"></app-add-hrdialog> -->
+  </div>
+  <div class="assigHRListBlock">
+    <div class="assignHRList" *ngFor="let recruiter of recruiterList">
+      <div class="nameSec">
+        <span *ngIf="!recruiter.userDoc || !recruiter.userDoc.name" > N/A </span>
+        <span *ngIf=" recruiter.userDoc && recruiter.userDoc.name" >{{recruiter.userDoc.name.firstName}} {{recruiter.userDoc.name.lastName}}</span>
+        <br>
+        <span>{{recruiter.department}}</span>
+      </div>
+      <div class="assignSec">
+        <button mat-raised-button color="primary" (click)="assign(recruiter)">
+          Assign
+        </button>
+      </div>
+    </div>
+  </div>
+  <div  *ngIf="recruiterList?.length < 0 || !recruiterList?.length " style="display: flex;flex-direction: row;justify-content: center;padding: 20px;color: #8f8a8a">
+    <p>You have not yet added any Recruiters / Hiring Manager</p>
+  </div>
+</div>
+
+<app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>

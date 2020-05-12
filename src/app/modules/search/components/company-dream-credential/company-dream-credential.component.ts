@@ -1,13 +1,14 @@
 import { Component, OnInit, Input, ViewContainerRef,OnChanges } from '@angular/core';
-import {MdDialog, MdDialogConfig, MdDialogRef} from '@angular/material';
-import { StateService } from "ui-router-ng2";
+import {MatDialog, MatDialogConfig, MatDialogRef} from '@angular/material/dialog';
+//import { StateService } from "ui-router-ng2";
 
-import { CredentialsPickerDialogComponent } from '../../shared/credentials-picker-dialog/credentials-picker-dialog.component'
-import { SearchRequest } from '../../services/DTOs/search'
-import { AccountServices } from '../../services/account.services'
-import { MESSAGES, snakBarTimeOut} from '../../app.constants'
-import {ErrorshowService} from "../../services/error_show.service";
-import {App} from "../../app.common";
+//import { CredentialsPickerDialogComponent } from 'src/app/shared/credentials-picker-dialog/credentials-picker-dialog.component'
+import { SearchRequest } from 'src/app/data/service/DTOs/search'
+import { AccountServices } from 'src/app/data/service/account.services'
+import { MESSAGES, snakBarTimeOut} from 'src/app/app.constants'
+import {ErrorshowService} from "src/app/data/service/error_show.service";
+import {App} from "src/app/app.common";
+import { CredentialsPickerDialogComponent } from 'src/app/modules/application-common/components/credentials-picker-dialog/credentials-picker-dialog.component';
 
 @Component({
   selector: 'app-company-dream-credential',
@@ -21,7 +22,7 @@ export class CompanyDreamCredentialComponent implements OnInit {
   isBusy: boolean = false;
 
   public errMsg;
-  dialogRef: MdDialogRef<any>;
+  dialogRef: MatDialogRef<any>;
   public strLength:number = 0;
   public onlyForAutoComplete:boolean=false;
 
@@ -49,11 +50,12 @@ export class CompanyDreamCredentialComponent implements OnInit {
   rawPassionateWork: Array<any>;
   rawSocialIssues: Array<any>;
 
-  constructor(public dialog: MdDialog,
+  constructor(public dialog: MatDialog,
               public ErrorshowService:ErrorshowService,
               public viewContainerRef: ViewContainerRef,
               private accountService: AccountServices,
-              private state : StateService) {
+              //private state : StateService
+              ) {
     this.isBusy = true;
     this.accountService.listCredentials('PSUBJECT').subscribe(
       resp => {
@@ -254,7 +256,7 @@ export class CompanyDreamCredentialComponent implements OnInit {
   }
 
   showCredential(key) {
-    let config = new MdDialogConfig();
+    let config = new MatDialogConfig();
     config.viewContainerRef = this.viewContainerRef;
 
     this.dialogRef = this.dialog.open(CredentialsPickerDialogComponent, config);

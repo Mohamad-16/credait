@@ -230,7 +230,7 @@ export class ProfilePageMainComponent implements OnInit,OnDestroy {
     App.searchResultData = '';
     App.isNewSearch = '';
     // this.state.go('app.SearchCandidate');
-    // this.router.navigate(['/'])
+     this.router.navigate(['/search'])
 
   }
 

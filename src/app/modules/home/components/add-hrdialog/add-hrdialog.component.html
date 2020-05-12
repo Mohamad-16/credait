@@ -12,7 +12,7 @@
         <input matInput placeholder="Their Email Id" name="emailHR" [(ngModel)]="recruiter.userEmailId" (blur)="validateInputs(1)" [disabled]="!isNewHR">
       </mat-form-field>
       <!-- <md-input placeholder="Their Email Id" name="emailHR" [(ngModel)]="recruiter.userEmailId" (blur)="validateInputs(1)" [disabled]="!isNewHR">
-        <!-- <mat-hint align="start" *ngIf="errorMap.get('emailId')!=null">{{errorMap.get('emailId')|translate}}</mat-hint> 
+        <!-- <mat-hint align="start" *ngIf="errorMap.get('emailId')!=null">{{errorMap.get('emailId') }}</mat-hint> 
       </md-input> -->
       <mat-form-field class="example-full-width">
         <input matInput placeholder="Department/s or Outsourcing Company" name="outsourcing" [(ngModel)]="recruiter.department">
@@ -20,17 +20,17 @@
       <!-- <md-input placeholder="Department/s or Outsourcing Company" name="outsourcing" [(ngModel)]="recruiter.department"></md-input> -->
       <div class="checkBox">
         <label name="designation">Choose Designation</label>
-        <!-- <md-radio-group (change)="isChangeGender($event)" name="designationGroup" [(ngModel)]="recruiter.recruiterRole"  (blur)="validateInputs(2)" style="display: flex;justify-content: space-between;width: 60%;">
-          <md-radio-button  name="designationGroup" value="MANAGER" ngDefaultControl>Hiring Manager</md-radio-button>
-          <md-radio-button   name="designationGroup" value="RECRUITER" ngDefaultControl>HR Recruiter</md-radio-button>
-        </md-radio-group> -->
+        <!-- <mat-radio-group (change)="isChangeGender($event)" name="designationGroup" [(ngModel)]="recruiter.recruiterRole"  (blur)="validateInputs(2)" style="display: flex;justify-content: space-between;width: 60%;">
+          <mat-radio-button  name="designationGroup" value="MANAGER" ngDefaultControl>Hiring Manager</mat-radio-button>
+          <mat-radio-button   name="designationGroup" value="RECRUITER" ngDefaultControl>HR Recruiter</mat-radio-button>
+        </mat-radio-group> -->
 
         <mat-radio-group (change)="isChangeGender($event)" name="designationGroup" [(ngModel)]="recruiter.recruiterRole"  (blur)="validateInputs(2)" style="display: flex;justify-content: space-between;width: 60%;">
           <mat-radio-button name="designationGroup" value="MANAGER" >Hiring Manager</mat-radio-button>
           <mat-radio-button name="designationGroup" value="RECRUITER" >HR Recruiter</mat-radio-button>
         </mat-radio-group>
 
-        <!-- <span align="start" class="genderErrMsg" *ngIf="errorMap.get('recruiterRole')!=null">{{errorMap.get('recruiterRole')|translate}}</span> -->
+        <!-- <span align="start" class="genderErrMsg" *ngIf="errorMap.get('recruiterRole')!=null">{{errorMap.get('recruiterRole') }}</span> -->
       </div>
       <div class="assignCheck">
         <mat-checkbox name="makeAdmin" *ngIf="isOwner" [(ngModel)]="recruiter.isAdmin">

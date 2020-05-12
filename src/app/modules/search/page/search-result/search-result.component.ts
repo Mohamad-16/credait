@@ -1,28 +1,30 @@
 import { Component, OnInit, ViewContainerRef, Input, OnDestroy } from '@angular/core';
-import { ConfirmDialogService } from '../../services/confirm-dialog.service';
-import { CredentialShowPopupComponent } from '../../shared/credential-show-popup/credential-show-popup.component';
+import { ConfirmDialogService } from 'src/app/data/service/confirm-dialog.service';
 declare var $: any;
 declare var jQuery: any;
-import { SearchRequest, SearchResultRequest, SearchResults, ActiveSearchParam } from '../../services/DTOs/search'
-import { SearchServices } from '../../services/search.services'
-import { MESSAGES, snakBarTimeOut } from '../../app.constants';
-import { UIRouter } from 'ui-router-ng2';
-import { Transition, StateService } from 'ui-router-ng2';
-import { Utils } from '../../utils/Utils';
-import { App } from '../../app.common'
-import { SharedNavigate} from '../../services/sharedNavigate.service';
-import { MdDialog, MdDialogConfig, MdDialogRef } from '@angular/material';
-import { RequestContactDetailPopupComponent } from '../request-contact-detail-popup/request-contact-detail-popup.component';
-import { AvailabilityType } from '../../services/DTOs/common';
+import { SearchRequest, SearchResultRequest, SearchResults, ActiveSearchParam } from 'src/app/data/service/DTOs/search'
+import { SearchServices } from 'src/app/data/service/search.services'
+import { MESSAGES, snakBarTimeOut } from 'src/app/app.constants';
+//import { UIRouter } from 'ui-router-ng2';
+//import { Transition, StateService } from 'ui-router-ng2';
+import { Utils } from 'src/app/utils/Utils';
+import { App } from 'src/app/app.common'
+import { SharedNavigate} from 'src/app/data/service/sharedNavigate.service';
+import { MatDialog, MatDialogConfig, MatDialogRef } from '@angular/material/dialog';
+import { AvailabilityType } from 'src/app/data/service/DTOs/common';
 import { DatePipe } from '@angular/common';
 import * as moment from 'moment';
-import { ErrorshowService } from '../../services/error_show.service';
-import { environment } from '../../../environments/environment';
+import { ErrorshowService } from 'src/app/data/service/error_show.service';
+import { environment } from 'src/environments/environment';
+import { CredentialShowPopupComponent } from '../credential-show-popup/credential-show-popup.component';
+import { RequestContactDetailPopupComponent } from '../request-contact-detail-popup/request-contact-detail-popup.component';
 
 @Component({
     selector: 'app-search-result',
     templateUrl: './search-result.component.html',
-    styleUrls: ['./search-result.component.scss', '../../../assets/bootstrap/bootstrap.css', '../../../assets/base/wave3.scss']
+    //styleUrls: ['./search-result.component.scss', '../../../assets/bootstrap/bootstrap.css', '../../../assets/base/wave3.scss']
+    styleUrls: ['./search-result.component.scss']
+
 })
 export class SearchResultComponent implements OnInit,OnDestroy {
 
@@ -48,7 +50,7 @@ export class SearchResultComponent implements OnInit,OnDestroy {
 
     candidateCount: number = 1;
     newCandidateCount: number = 0;
-    state: StateService;
+    //state: StateService;
     jobReqSuccessParam: any;
     candidateNumber: number = 0;
     isAll: boolean;
@@ -133,18 +135,18 @@ export class SearchResultComponent implements OnInit,OnDestroy {
 
 
     constructor(
-        private trans: Transition,
+        //private trans: Transition,
         private dialogsService: ConfirmDialogService,
         public vcr: ViewContainerRef,
-        public dialog: MdDialog,
-        public dialogRef: MdDialogRef<any>,
+        public dialog: MatDialog,
+        public dialogRef: MatDialogRef<any>,
         private searchService: SearchServices,
         private serv:SharedNavigate,
-        private router: UIRouter,
-        stateService: StateService,
+        //private router: UIRouter,
+        //stateService: StateService,
         public ErrorshowService: ErrorshowService
     ) {
-        this.state = stateService;
+        //this.state = stateService;
 
         App.searchEditParam = '';
         if (App.searchResultData) {
@@ -240,7 +242,7 @@ export class SearchResultComponent implements OnInit,OnDestroy {
         }
 
         this.searchService.showResults(FinalCloneObj).subscribe(
-            resp => {
+            (resp:any) => {
                 this.isBusy = false;
                 // for (let i = 0; i < resp.userDetails.length; i++) {
                 // //     if (resp.userDetails[i].shared == false) {
@@ -282,7 +284,7 @@ export class SearchResultComponent implements OnInit,OnDestroy {
         this.activeSearchParam.limit = this.limit;
         this.activeSearchParam.searchId = App.searchId;
         this.searchService.searchActiveList(this.activeSearchParam).subscribe(
-            resp => {
+            (resp:any) => {
                 this.rawSearchResultData = resp;
                 // for (let i = 0; i < resp.userDetails.length; i++) {
                 //     if (resp.userDetails[i].shared == false) {
@@ -591,7 +593,7 @@ export class SearchResultComponent implements OnInit,OnDestroy {
         if ((this.requestSentArray && this.requestSentArray.length > 0) || this.rawSearchResultData.messageSent > 0) {
             this.sendRequest(userId);
         } else {
-            const config = new MdDialogConfig();
+            const config = new MatDialogConfig();
             config.viewContainerRef = this.vcr;
             this.dialogRef = this.dialog.open(RequestContactDetailPopupComponent, config);
             this.dialogRef.componentInstance.selectedUserId = userId;
@@ -652,7 +654,7 @@ export class SearchResultComponent implements OnInit,OnDestroy {
     }
 
     isShowCredential() {
-        const config = new MdDialogConfig();
+        const config = new MatDialogConfig();
         config.viewContainerRef = this.vcr;
         this.dialogRef = this.dialog.open(CredentialShowPopupComponent, config);
         this.dialogRef.componentInstance.credentials = this.searchRequestResult.searchData.credentials;
@@ -669,11 +671,11 @@ export class SearchResultComponent implements OnInit,OnDestroy {
         //redirect the payment page when user dont have token
           if(type == "Individual"){
             this.catId = 'profile';
-            this.state.go('app.CredaitHome.Payment');
+           // this.state.go('app.CredaitHome.Payment');
             this.serv.raiseEvent("me")
           }else{
             this.catId = 'company';
-            this.state.go('app.CredaitHome.CompanyPayment');
+            //this.state.go('app.CredaitHome.CompanyPayment');
             this.serv.raiseEvent("company")
           }
       }

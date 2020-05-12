@@ -7,7 +7,7 @@
       <mat-select name="relation" placeholder="Choose Your Relationship ?" [(ngModel)]="associate.relation" [disabled]="isChangeMobileNo">
         <mat-option *ngFor="let item of relations" [value]="item">{{item}}</mat-option>
       </mat-select>
-      <!-- <mat-hint align="start" class="relationErrMsg" *ngIf="errorMap.get('relation')!=null">{{errorMap.get('relation')|translate}}</mat-hint> -->
+      <!-- <mat-hint align="start" class="relationErrMsg" *ngIf="errorMap.get('relation')!=null">{{errorMap.get('relation') }}</mat-hint> -->
     </div>
     
     <mat-form-field class="example-full-width fill-50">
@@ -17,7 +17,7 @@
 
     <!-- <md-input name="first" class="fill-49" placeholder="First Name" [(ngModel)]="associate.name.firstName" (blur)="validateassociateRegister(2)"
       [disabled]="isChangeMobileNo">
-      <!-- <mat-hint align="start" *ngIf="errorMap.get('fName')!=null">{{errorMap.get('fName')|translate}}</mat-hint> 
+      <!-- <mat-hint align="start" *ngIf="errorMap.get('fName')!=null">{{errorMap.get('fName') }}</mat-hint> 
     </md-input> -->
 
     <mat-form-field class="example-full-width fill-50">
@@ -27,7 +27,7 @@
 
     <!-- <md-input name="last" class="fill-49" placeholder="Last Name" [(ngModel)]="associate.name.lastName" (blur)="validateassociateRegister(3)"
       [disabled]="isChangeMobileNo">
-      <!-- <mat-hint align="start" *ngIf="errorMap.get('lName')!=null">{{errorMap.get('lName')|translate}}</mat-hint> 
+      <!-- <mat-hint align="start" *ngIf="errorMap.get('lName')!=null">{{errorMap.get('lName') }}</mat-hint> 
     </md-input> -->
     <!--<md-input name="nickName" placeholder="Nick Name" class="fill-100" [disabled]="isChangeMobileNo"></md-input>-->
     <!-- <section class="MblNoAssociate">
@@ -62,7 +62,7 @@
 
     <!-- <md-input name="email" class="fill-100 margin-bottom-20" placeholder="Associate's Email ID" max-length="100"  [(ngModel)]="associate.emailId"
       [disabled]="isChangeMobileNo">
-      <!--<mat-hint align="start" *ngIf="errorMap.get('email')!=null">{{errorMap.get('email')|translate}}</mat-hint>
+      <!--<mat-hint align="start" *ngIf="errorMap.get('email')!=null">{{errorMap.get('email') }}</mat-hint>
     </md-input> -->
     <label class="label-input">Associate's Date of Birth<span>
     <i title="Strictly for verification by your associate's prospective employer only and prevent fake profile creation.">(Why?)</i>
@@ -70,15 +70,15 @@
 </label>
     <section class="dob">
       <app-date-picker [setDate]="associate.dob" (select)="onDateSelect($event)"></app-date-picker>
-      <!-- <span class="dobErrMsg" *ngIf="errorMap.get('dob')!=null">{{errorMap.get('dob')|translate}}</span> -->
+      <!-- <span class="dobErrMsg" *ngIf="errorMap.get('dob')!=null">{{errorMap.get('dob') }}</span> -->
     </section>
-    <!-- <md-radio-group name="genderGroup" class="radio-group" (change)="isChangeGender($event)" [(ngModel)]="associate.gender" (blur)="validateassociateRegister(8)"
+    <!-- <mat-radio-group name="genderGroup" class="radio-group" (change)="isChangeGender($event)" [(ngModel)]="associate.gender" (blur)="validateassociateRegister(8)"
       [disabled]="isChangeMobileNo">
-      <md-radio-button name="genderGroup" value="MALE" ngDefaultControl>Male</md-radio-button>
-      <md-radio-button name="genderGroup" value="FEMALE" ngDefaultControl>Female</md-radio-button>
-      <md-radio-button name="genderGroup" value="TRANSGENDER" ngDefaultControl>Transgender</md-radio-button>
-      <!-- <span align="start" class="genderErrMsg" *ngIf="errorMap.get('gender')!=null">{{errorMap.get('gender')|translate}}</span> 
-    </md-radio-group> -->
+      <mat-radio-button name="genderGroup" value="MALE" ngDefaultControl>Male</mat-radio-button>
+      <mat-radio-button name="genderGroup" value="FEMALE" ngDefaultControl>Female</mat-radio-button>
+      <mat-radio-button name="genderGroup" value="TRANSGENDER" ngDefaultControl>Transgender</mat-radio-button>
+      <!-- <span align="start" class="genderErrMsg" *ngIf="errorMap.get('gender')!=null">{{errorMap.get('gender') }}</span> 
+    </mat-radio-group> -->
 
     <mat-radio-group name="genderGroup" class="radio-group" (change)="isChangeGender($event)" [(ngModel)]="associate.gender" (blur)="validateassociateRegister(8)"
     [disabled]="isChangeMobileNo">

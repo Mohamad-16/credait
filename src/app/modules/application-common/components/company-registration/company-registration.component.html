@@ -21,12 +21,12 @@
           placeholder="Your Google Business Link" mat-tooltip="URL of your Companie's Google Map Coordinates"
           [disabled]="isDisable">
       </mat-form-field>
-      <!--<mat-hint align="start" *ngIf="errorMap.get('gBusinessLink')!=null">{{errorMap.get('gBusinessLink')|translate}}</mat-hint>-->
+      <!--<mat-hint align="start" *ngIf="errorMap.get('gBusinessLink')!=null">{{errorMap.get('gBusinessLink') }}</mat-hint>-->
       <mat-form-field>
         <mat-label>Name of Company</mat-label>
         <input matInput name="companyName" [(ngModel)]="company.companyName" placeholder="Name of Company"
           (blur)="validateCompany(2)" [disabled]="isDisable">
-        <!-- <mat-hint align="start" *ngIf="errorMap.get('cName')!=null">{{errorMap.get('cName')|translate}}</mat-hint> -->
+        <!-- <mat-hint align="start" *ngIf="errorMap.get('cName')!=null">{{errorMap.get('cName') }}</mat-hint> -->
       </mat-form-field>
       <div class="ngTag">
         <!-- <tag-input [placeholder]="''" [secondaryPlaceholder]="'Industry'" [(ngModel)]="company.industry"
@@ -49,7 +49,7 @@
           <!--<i class="material-icons">more_vert</i>--> Pick
         </button>
         <!-- <mat-hint class="errMsgIndustry" align="start" *ngIf="errorMap.get('compIndustry')!=null">
-          {{errorMap.get('compIndustry')|translate}}</mat-hint> -->
+          {{errorMap.get('compIndustry') }}</mat-hint> -->
       </div>
 
       <div class="ngTag">
@@ -70,7 +70,7 @@
           </mat-chip-list>
         </mat-form-field>
         <!-- <mat-hint align="start" class="errMsgSubIndustry" *ngIf="errorMap.get('compSubIndustry')!=null">
-          {{errorMap.get('compSubIndustry')|translate}}</mat-hint> -->
+          {{errorMap.get('compSubIndustry') }}</mat-hint> -->
         <button mat-raised-button color="primary" class="btn btn-2" (click)="companyCredential('SUBINDUSTRY')">
           <!--<i class="material-icons">more_vert</i>--> Pick
         </button>
@@ -92,7 +92,7 @@
           <span matPrefix>+91 &nbsp;</span>
           <input type="tel" (keyup)="isAlphabet($event)" OnlyNumber="true" (input)="onMobileChanged()"
             placeholder="Company Mobile Number" [(ngModel)]="company.cntNo" id="phone" name="mobile">
-          <!-- <mat-hint align="start" *ngIf="errorMap.get('cMobile')!= null">{{errorMap.get('cMobile')|translate}}</mat-hint> -->
+          <!-- <mat-hint align="start" *ngIf="errorMap.get('cMobile')!= null">{{errorMap.get('cMobile') }}</mat-hint> -->
           <!-- <mat-hint align="start" *ngIf="errorMap.get('cMobile')== null" style="color:#683091 !important;">You can add -->
           <!-- only 3 companies without dedicated company mobiles</mat-hint> -->
      <!-- </mat-form-field> -->
@@ -112,7 +112,7 @@
 
       <!-- <div>
           <mat-input name="locations" [(ngModel)]="locations" placeholder="Company Location (separated by comma)" (blur)="validateCompany(5)" [disabled]="isDisable">
-            <mat-hint align="start" *ngIf="errorMap.get('cLocation')!=null">{{errorMap.get('cLocation')|translate}}</mat-hint>
+            <mat-hint align="start" *ngIf="errorMap.get('cLocation')!=null">{{errorMap.get('cLocation') }}</mat-hint>
           </mat-input>
         </div> -->
       <!-- <div>
@@ -165,7 +165,7 @@
           <input matInput name="companysite" type="text" [(ngModel)]="company.website"
             placeholder="Company Website (URL)" [disabled]="isDisable">
         </mat-form-field>
-        <!--<mat-hint align="start" *ngIf="errorMap.get('cSite')!=null">{{errorMap.get('cSite')|translate}}</mat-hint>-->
+        <!--<mat-hint align="start" *ngIf="errorMap.get('cSite')!=null">{{errorMap.get('cSite') }}</mat-hint>-->
       </div>
       <section style="display: flex;flex-direction: row;">
         <div class="wper-50 d-IB">
@@ -173,7 +173,7 @@
             <mat-label>Company Email ID </mat-label>
             <input matInput name="companymail" [(ngModel)]="company.emailId" placeholder="Company Email ID"
               (blur)="validateCompany(7)" [disabled]="isDisable">
-            <!-- <mat-hint align="start" *ngIf="errorMap.get('cMail')!=null">{{errorMap.get('cMail')|translate}}</mat-hint> -->
+            <!-- <mat-hint align="start" *ngIf="errorMap.get('cMail')!=null">{{errorMap.get('cMail') }}</mat-hint> -->
           </mat-form-field>
         </div>
         <div class="wper-50 d-IB">
@@ -181,7 +181,7 @@
             <mat-label>Company Landline Number </mat-label>
             <input matInput name="companylandline" (keyup)="isAlphabetLandline($event)" OnlyNumber="true"
               [(ngModel)]="company.landLine" placeholder="Company Landline Number" [disabled]="isDisable">
-            <!-- <mat-hint align="start" *ngIf="errorMap.get('cMail')!=null">{{errorMap.get('cMail')|translate}}</mat-hint> -->
+            <!-- <mat-hint align="start" *ngIf="errorMap.get('cMail')!=null">{{errorMap.get('cMail') }}</mat-hint> -->
           </mat-form-field>
         </div>
       </section>
@@ -198,7 +198,7 @@
           <mat-option class="selectLabel" value="500+">500+</mat-option>
         </mat-select>
         </mat-form-field>
-        <!-- <mat-hint align="start" class="errMsgEmp" *ngIf="errorMap.get('empNo')!=null">{{errorMap.get('empNo')|translate}}
+        <!-- <mat-hint align="start" class="errMsgEmp" *ngIf="errorMap.get('empNo')!=null">{{errorMap.get('empNo') }}
         </mat-hint> -->
       </section>
       <div class="agreementCheckBox" *ngIf="!isUpdateCompany">
@@ -211,7 +211,7 @@
         </div>
       </mat-checkbox>
         <!-- <mat-hint align="start" class="errMsgCheckBox" *ngIf="errorMap.get('agreement')!=null">
-          {{errorMap.get('agreement')|translate}}</mat-hint> -->
+          {{errorMap.get('agreement') }}</mat-hint> -->
       </div>
       <button mat-raised-button color="primary" (click)="companyRegistration()" *ngIf="!isUpdateCompany">Register Your
         Company</button>

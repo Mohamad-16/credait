@@ -27,7 +27,7 @@
             </div>
             <div class="col-xs-12 text-center" style="margin-top: 32px; margin-bottom: 15px;">
                 <div class="d-inline-flex align-items-center justify-content-center w-80per mb-2">
-                    <md-progress-bar mode="determinate"
+                    <mat-progress-bar mode="determinate"
                                      color="primary"
                                      value="{{userDetails.credentialsInPercentage}}"
                                      style=" height:21px;
@@ -36,8 +36,8 @@
                               transform: rotate(180deg);
                               position: relative;
                               right: -1px;">
-                    </md-progress-bar>
-                    <md-progress-bar mode="determinate"
+                    </mat-progress-bar>
+                    <mat-progress-bar mode="determinate"
                                      color="accent"
                                      value="{{userDetails.traitsInPercentage}}"
                                      style=" height: 21px;
@@ -45,7 +45,7 @@
                               border-top-right-radius: 15px;
                               position: relative;
                               left: -1px;">
-                    </md-progress-bar>
+                    </mat-progress-bar>
                 </div>
             </div>
         </div>
@@ -118,13 +118,13 @@
         <div class="row">
             <div class="col-xs-12 d-flex justify-content-between">
                 <button *ngIf="userDetails.shared == true && userDetails.visibility == 'CONFIDENTIAL'" class="btn btn-green"
-                        md-raised-button style="width: 49%">
+                        mat-raised-button style="width: 49%">
                     Contact Shared
                 </button>
                 <button
                         *ngIf="userDetails.shared == false"
                         (click)="sendRequest(userDetails)"
-                        md-raised-button
+                        mat-raised-button
                         [ngClass]="userDetails.isRequested ? 'w-49' : 'w-100 btn btn-gray btn-gray-border-only'"
                         [disabled] = "userDetails.isRequested || isShowPublic">
                         {{userDetails.isRequested || isShowPublic ? 'Request Sent' : 'Request Contact Details'}}
@@ -132,7 +132,7 @@
                 <!--<button class="btn btn-gray-border-only"-->
                         <!--(click)="viewConversation()"-->
                         <!--*ngIf="userDetails.shared == false && userDetails.isRequested"-->
-                        <!--md-raised-button [ngClass]="userDetails.shared == true || userDetails.isRequested || isShowPublic ? 'w-49' : 'w-100'" style=" background: lightgray">View Conversation-->
+                        <!--mat-raised-button [ngClass]="userDetails.shared == true || userDetails.isRequested || isShowPublic ? 'w-49' : 'w-100'" style=" background: lightgray">View Conversation-->
                 <!--</button>-->
             </div>
         </div>

@@ -6,9 +6,20 @@
     <tr>
       <td class="ageCont">
         Age :
-        <md-input class="age-input"  OnlyNumber="true" [maxlength]="3"  placeholder="From" name="ageFrom" [(ngModel)]="searchParams.ageRange.from"></md-input>
-         -
-        <md-input class="age-input"  OnlyNumber="true" [maxlength]="3" placeholder="To" name="ageTo" [(ngModel)]="searchParams.ageRange.to"></md-input>
+
+        <mat-form-field class="ageWidth">
+          <input matInput class="age-input"  OnlyNumber="true" [maxlength]="3"  placeholder="From" name="ageFrom" [(ngModel)]="searchParams.ageRange.from">
+        </mat-form-field>
+
+        -
+
+        <mat-form-field class="ageWidth toInput">
+          <input matInput class="age-input"  OnlyNumber="true" [maxlength]="3" placeholder="To" name="ageTo" [(ngModel)]="searchParams.ageRange.to">
+        </mat-form-field>
+
+        <!-- <md-input class="age-input"  OnlyNumber="true" [maxlength]="3"  placeholder="From" name="ageFrom" [(ngModel)]="searchParams.ageRange.from"></md-input> -->
+         
+        <!-- <md-input class="age-input"  OnlyNumber="true" [maxlength]="3" placeholder="To" name="ageTo" [(ngModel)]="searchParams.ageRange.to"></md-input> -->
       </td>
       <td class="genderCont">
         <div class="flex-j">
@@ -16,9 +27,9 @@
             <label style="margin-right: 8px"> Gender :</label>
           </div>
           <div style="display: flex;justify-content: space-between;width: 62%;margin-left: 26px;">
-            <md-checkbox value="MALE" name="male" [checked]="false" [(ngModel)]="genderMale">Male</md-checkbox>
-            <md-checkbox  value="FEMALE" name="female" [checked]="false" [(ngModel)]="genderFemale">Female</md-checkbox>
-            <md-checkbox style="margin-bottom:16px;" value="TRANSGENDER" name="trans" [checked]="false" [(ngModel)]="genderTrans">Transgender</md-checkbox>
+            <mat-checkbox value="MALE" name="gender" [checked]="false" [(ngModel)]="genderMale">Male</mat-checkbox>
+            <mat-checkbox  value="FEMALE" name="gender" [checked]="false" [(ngModel)]="genderFemale">Female</mat-checkbox>
+            <mat-checkbox style="margin-bottom:16px;" value="TRANSGENDER" name="gender" [checked]="false" [(ngModel)]="genderTrans">Transgender</mat-checkbox>
           </div>
         </div>
       </td>
@@ -32,36 +43,36 @@
           <span>Full Time</span>
           <br>
           <div class="flagCheckBox">
-            <md-checkbox name="ftF" [(ngModel)]="fultimeImmidiate">
+            <mat-checkbox name="ftF" [(ngModel)]="fultimeImmidiate">
               <img src="assets/flag_new/F-Green.png" alt="">
-            </md-checkbox>
-            <md-checkbox name="ftFL" [(ngModel)]="fultimeAvailable">
+            </mat-checkbox>
+            <mat-checkbox name="ftFL" [(ngModel)]="fultimeAvailable">
               <img src="assets/flag_new/F-Yellow.png" alt="">
-            </md-checkbox>
+            </mat-checkbox>
           </div>
         </div>
         <div class="flagInlineTbl">
             <span>Part Time / Internship</span>
             <br>
           <div class="flagCheckBox">
-            <md-checkbox [(ngModel)]="partTimeImmidiate">
+            <mat-checkbox [(ngModel)]="partTimeImmidiate">
               <img src="assets/flag_new/P-Green.png" alt="">
-            </md-checkbox>
-            <md-checkbox [(ngModel)]="partTimeAvailable"> 
+            </mat-checkbox>
+            <mat-checkbox [(ngModel)]="partTimeAvailable"> 
               <img src="assets/flag_new/P-Yellow.png" alt="">
-            </md-checkbox>
+            </mat-checkbox>
           </div>
         </div>
         <div class="flagInlineTbl">
           <span>Freelance</span>
           <br>
           <div class="flagCheckBox">
-            <md-checkbox [(ngModel)]="freelanceImmidiate">
+            <mat-checkbox [(ngModel)]="freelanceImmidiate">
               <img src="assets/flag_new/FL-Green.png" alt="">
-            </md-checkbox>
-            <md-checkbox [(ngModel)]="freelanceAvailable">
+            </mat-checkbox>
+            <mat-checkbox [(ngModel)]="freelanceAvailable">
               <img src="assets/flag_new/FL-Yellow.png" alt="">
-            </md-checkbox>
+            </mat-checkbox>
           </div>
         </div>
         </div>
@@ -82,11 +93,11 @@
         <div class="p-3px sortBy">
           <div class="w-30per"><label>Level</label></div>
           <div class="w-60per" style="margin-left: 20px">
-            <md-radio-group name="experience" [(ngModel)]="searchParams.experienceLevel">
-              <md-radio-button color="primary" name="experience" value="FRESHER" >Fresher<br><span class="exp-legend">(Less than 1 year work experience)</span></md-radio-button>
-              <md-radio-button color="primary" name="experience" value="EXPERIENCED" >Experienced<br><span  class="exp-legend">(More than 1 year work experience)</span></md-radio-button>
-              <md-radio-button style="margin-bottom:16px;" color="primary" name="experience" value="BOTH" >Both</md-radio-button>
-            </md-radio-group>
+            <mat-radio-group name="experience" [(ngModel)]="searchParams.experienceLevel">
+              <mat-radio-button color="primary" name="experience" value="FRESHER" >Fresher<br><span class="exp-legend">(Less than 1 year work experience)</span></mat-radio-button>
+              <mat-radio-button color="primary" name="experience" value="EXPERIENCED" >Experienced<br><span  class="exp-legend">(More than 1 year work experience)</span></mat-radio-button>
+              <mat-radio-button style="margin-bottom:16px;" color="primary" name="experience" value="BOTH" >Both</mat-radio-button>
+            </mat-radio-group>
           </div>
         </div>
       </td>
@@ -98,10 +109,10 @@
             <label>Prioritize by</label>
           </div>
           <div class="w-60per" style="margin-left: 20px">
-            <md-radio-group name="prioritizeBy" [(ngModel)]="searchParams.prioritizeBy" style="display: flex;">
-              <md-radio-button color="primary" name="prioritizeBy" value="PAST">Career Credentials</md-radio-button>
-              <md-radio-button color="primary" name="prioritizeBy" value="FUTURE">Alternate Career Preference</md-radio-button>
-            </md-radio-group>
+            <mat-radio-group name="prioritizeBy" [(ngModel)]="searchParams.prioritizeBy" style="display: flex;">
+              <mat-radio-button color="primary" name="prioritizeBy" value="PAST">Career Credentials</mat-radio-button>
+              <mat-radio-button color="primary" name="prioritizeBy" value="FUTURE">Alternate Career Preference</mat-radio-button>
+            </mat-radio-group>
           </div>
           </div>
         </td>
@@ -113,10 +124,10 @@
           <label>Sort search results by</label>
         </div>
         <div  class="w-60per" style="margin-left: 20px">
-          <md-radio-group name="sortResultsBy" [(ngModel)]="searchParams.sortResultsBy">
-            <md-radio-button color="primary" name="sortResultsBy" value="CREDENTIALS">Credentials</md-radio-button>
-            <md-radio-button color="primary" name="sortResultsBy" value="TRAITS">Traits</md-radio-button>
-          </md-radio-group>
+          <mat-radio-group name="sortResultsBy" [(ngModel)]="searchParams.sortResultsBy">
+            <mat-radio-button color="primary" name="sortResultsBy" value="CREDENTIALS">Credentials</mat-radio-button>
+            <mat-radio-button color="primary" name="sortResultsBy" value="TRAITS">Traits</mat-radio-button>
+          </mat-radio-group>
         </div>
         </div>
       </td>

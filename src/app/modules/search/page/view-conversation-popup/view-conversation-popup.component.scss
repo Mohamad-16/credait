@@ -1,0 +1,141 @@
+.ViewCon {
+  width: 500px;
+}
+.inboxIfo {
+  position: relative;
+  .toggleIcon {
+    position: absolute;
+    top: 10px;
+    right: 4px;
+    cursor: pointer;
+    md-icon {
+      color: #a6a6a6;
+      font-size: 32px;
+    }
+  }
+  p:focus {
+    border: 0px !important;
+    box-shadow: none !important;
+  }
+  h2 {
+    color: #9a9a9a;
+    font-size: 18px;
+    font-weight: normal;
+  }
+  .detail, .chatdetail {
+    position: relative;
+    border-radius: 3px;
+    min-height: 270px;
+    border: 1px solid #ababab;
+    padding: 15px;
+    p {
+      color: #989898;
+      margin: 0;
+      font-size: 15px;
+      font-weight: lighter;
+    }
+    .msg-details {
+      height: 212px;
+      overflow-y: auto;
+      &::-webkit-scrollbar
+      {
+        width: 6px;
+        background-color: #f0efed;
+      }
+
+      &::-webkit-scrollbar-thumb
+      {
+        -webkit-box-shadow: inset 0 0 2px rgba(255,255,255,.3);
+        background-color: #fff;
+      }
+    }
+    .msgBox1 {
+      display: flex;
+      justify-content: space-between;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      border-top: 1px solid #ababab;
+      textarea {
+        width: 100%;
+        padding: 8px;
+        resize: none;
+        border: none;
+        &:focus, &:hover {
+          border: none;
+          outline: none;
+        }
+      }
+      > div:last-child {
+        width: 10%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        .material-icons {
+          color: #3db54a;
+          font-size: 25px;
+        }
+      }
+      > div:first-child {
+        width: 90%;
+      }
+
+    }
+  }
+
+  .chatdetail {
+    padding: 2px;
+    .comChat {
+      position: relative;
+      min-height: 22px;
+      border-radius: 10px;
+      width: 90%;
+      margin-left: 18px;
+      margin-bottom: 8px;
+      margin-top: 8px;
+      /*&::before {
+        content: "";
+        position: absolute;
+        right: 100%;
+        top: 16px;
+        width: 0;
+        height: 0;
+        border-top: 14px solid transparent;
+        border-right: 16px solid #e9e9e9;
+        border-bottom: 16px solid transparent;
+      }*/
+      p:focus {
+        border: 0px !important;
+        box-shadow: none !important;
+        outline: -webkit-focus-ring-color auto 0px;
+      }
+    }
+    .quesChat {
+      position: relative;
+      min-height: 22px;
+      border-radius: 10px;
+      width: 90%;
+      margin-left: 18px;
+      margin-bottom: 8px;
+      margin-top: 8px;
+      /*&::before {
+        content: "";
+        position: absolute;
+        left: 100%;
+        top: 16px;
+        width: 0;
+        height: 0;
+        border-top: 14px solid transparent;
+        border-left: 14px solid rgba(241, 241, 241, 0.45);
+        border-bottom: 16px solid transparent;
+      }*/
+      p:focus {
+        border: 0px !important;
+        box-shadow: none !important;
+        outline: -webkit-focus-ring-color auto 0px;
+      }
+    }
+  }
+}

@@ -149,7 +149,9 @@ export class PaymentHistoryComponent implements OnInit, OnDestroy {
     if(localStorage.getItem('isActive') && localStorage.getItem('isActive') == 'me'){
       this.catId = 'profile';
       //this.state.go('app.CredaitHome.Payment');
+      debugger;
       this.route.navigate(['/home/myPay',{isCategory:this.typeId}])
+      debugger;
       this.serv.raiseEvent("me")
     }else{
       this.catId = 'company';

@@ -1,6 +1,6 @@
 <!--<app-go-back></app-go-back>-->
 <bread-crumb></bread-crumb>
-<div class="flex-container alignCenter"
+<div class="flex-container alignCenter paddCls"
      fxLayout="column"
      fxLayoutAlign="start start"
 >
@@ -25,10 +25,10 @@
     </div>
     <div class="buttongrp">
         <div class="btnflex">
-            <button md-raised-button color="primary" (click)="saveAsDraft()" class="btn btn-2">Save as Draft</button>
-            <button md-raised-button color="primary" (click)="assignHRList()" class="btn btn-2" *ngIf="canShowAssignRecruiter && !masterAdmin">Assign Recruiter / Hiring Manager</button>
+            <button mat-raised-button color="primary" (click)="saveAsDraft()" class="btn btn-2">Save as Draft</button>
+            <button mat-raised-button color="primary" (click)="assignHRList()" class="btn btn-2" *ngIf="canShowAssignRecruiter && !masterAdmin">Assign Recruiter / Hiring Manager</button>
             <span *ngIf="canShowAssignRecruiter">OR</span>
-            <button md-raised-button color="primary" (click)="showResults()" class="btn">Show Results</button>
+            <button mat-raised-button color="primary" (click)="showResults()" class="btn">Show Results</button>
         </div>
     </div>
 </div>

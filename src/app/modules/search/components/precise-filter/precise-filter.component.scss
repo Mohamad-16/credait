@@ -1,11 +1,11 @@
 .flex-j {
   align-items: center !important;
 }
-.preciseFilterContainer table tr td md-radio-group {
+.preciseFilterContainer table tr td mat-radio-group {
   display: flex;
   align-items: center;
 }
-.genderCont md-radio-group md-radio-button {
+.genderCont mat-radio-group mat-radio-button {
   min-width: 72px !important;
   margin-right: 9px !important;
   text-align: left !important;
@@ -31,11 +31,11 @@
       display: block;
       margin-bottom: 10px;
     }
-    md-radio-group {
+    mat-radio-group {
       flex-direction: column;
     }
   }
-  .preciseFilterContainer table tr td md-radio-group {
+  .preciseFilterContainer table tr td mat-radio-group {
     align-items: flex-start !important;
   }
   .preciseFilterContainer table .flagTblGrp .flagInlineTbl .flagCheckBox {
@@ -81,7 +81,7 @@
       margin-left: 0;
     }
   }
-  .preciseFilterContainer table .flagTblGrp .flagInlineTbl .flagCheckBox md-checkbox {
+  .preciseFilterContainer table .flagTblGrp .flagInlineTbl .flagCheckBox mat-checkbox {
     margin-top: 5px;
   }
   .w-30per {
@@ -91,7 +91,7 @@
     width: 57%;
   }
   .spaceBtn {
-    md-radio-group md-radio-button {
+    mat-radio-group mat-radio-button {
       min-width: 160px !important;
       margin-right: 9px !important;
       text-align: left !important;
@@ -101,7 +101,7 @@
   }
 }
 @media (max-width: 767px) {
-  .preciseFilterContainer table .flagTblGrp .flagInlineTbl .flagCheckBox md-checkbox {
+  .preciseFilterContainer table .flagTblGrp .flagInlineTbl .flagCheckBox mat-checkbox {
     padding: 0 4px;
     margin-top: 0px;
   }
@@ -126,10 +126,17 @@
   }
 }
 
-:host /deep/ .age-input input{
+::ng-deep .age-input input{
 text-align: center !important;
 }
 
 .exp-legend{
   font-size: 9px;
+}
+.ageWidth{
+  width: 35%;
+}
+.toInput{
+  position: relative;
+  left: 10px;
 }

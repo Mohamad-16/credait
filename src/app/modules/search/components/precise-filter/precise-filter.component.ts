@@ -1,6 +1,6 @@
 import { Component, OnInit, Input } from '@angular/core';
 
-import { SearchRequest } from '../../services/DTOs/search'
+import { SearchRequest } from 'src/app/data/service/DTOs/search'
 
 @Component({
   selector: 'app-precise-filter',

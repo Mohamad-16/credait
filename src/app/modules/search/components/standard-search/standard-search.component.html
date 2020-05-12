@@ -7,24 +7,38 @@
     </span>
   </div>
   <div class="standfilterForm" *ngIf="searchParams">
-    <section class="selectCategory" style="position: relative;height: 40px;">
+    
+    <!-- <section class="selectCategory" style="position: relative;height: 40px;">
       <md-select class="md-menu" [disabled]="isRecruiter" name="selectCategory" placeholder="Perform search as ..." [(ngModel)]="searchForName" (onClose)="OnClosed()">
           <md-option class="capitalize" [value]="'Me'">Me</md-option>
         <md-option class="capitalize" *ngFor="let item of searchForList" [value]="item.name">{{item.name}} {{ (item.category == "COMPANY")? "(Company)":"(Associate)"}}</md-option>
       </md-select>
       <md-hint style="position: absolute;top: 30px;" align="start" *ngIf="validSearchId">This field is required</md-hint>
-    </section>
+    </section> -->
+
+    <mat-form-field class="selectCategory" style="position: relative;height: 40px;">
+      <mat-select class="md-menu" [disabled]="isRecruiter" name="selectCategory" placeholder="Perform search as ..." [(ngModel)]="searchForName" (onClose)="OnClosed()">
+        <mat-option class="capitalize" [value]="'Me'">Me</mat-option>
+        <mat-option class="capitalize" *ngFor="let item of searchForList" [value]="item.name">{{item.name}} {{ (item.category == "COMPANY")? "(Company)":"(Associate)"}}</mat-option>
+      </mat-select>
+      <mat-hint style="position: absolute;top: 30px;" align="start" *ngIf="validSearchId">This field is required</mat-hint>
+    </mat-form-field>
+
     <div class="full-wid"><div *ngIf="popupTokenType" class="inline-block"><span class="remaining-token-txt">{{popupTokenType}} tokens remaining: </span><span class="gren-txt">{{token}}</span></div> <div class="buymore-btn-sec"><button (click)="buyMoreBtn(btnPurchaseType)" class="buymore-btn" >Buy More</button></div></div>
-    <md-input style="margin-top:10px;margin-bottom:0px;" [disabled]="isRecruiter || isHiringManager" name="fileName" placeholder="Search Name (for later reference from Draft / Active / Completed Search)" [(ngModel)]="searchParams.searchName"  (keyup)="isValidField()">
+    <!-- <md-input style="margin-top:10px;margin-bottom:0px;" [disabled]="isRecruiter || isHiringManager" name="fileName" placeholder="Search Name (for later reference from Draft / Active / Completed Search)" [(ngModel)]="searchParams.searchName"  (keyup)="isValidField()">
       <md-hint align="start" *ngIf="validSearchName">Search name is mandatory</md-hint>
-    </md-input>
+    </md-input> -->
+
+    <mat-form-field class="nameCls">
+      <input matInput  [disabled]="isRecruiter || isHiringManager" name="fileName" placeholder="Search Name (for later reference from Draft / Active / Completed Search)" [(ngModel)]="searchParams.searchName"  (keyup)="isValidField()">
+    </mat-form-field>
     <!-- <md-input [disabled]="isRecruiter || isHiringManager" name="candidateLocation" placeholder="Search Candidate from (City, State, or Country)" [(ngModel)]="searchParams.searchLocation"></md-input> -->
 
-    <div class="credentialTagInput city_loc">
-        <div class="cred-label loc_label"> 
+    <div class="ngTagInput">
+        <!-- <div class="cred-label loc_label"> 
           <span>City</span>
-        </div>
-        <tag-input flex="100" [(ngModel)]="searchParams.searchLocation"
+        </div> -->
+        <!-- <tag-input flex="100" [(ngModel)]="searchParams.searchLocation"
         [disabled]="true"
                  [placeholder]="''"
                  [secondaryPlaceholder]="''"
@@ -34,10 +48,22 @@
                  [removable]="true"
                  [modelAsStrings]="true"
                  [displayBy]="'value'">
-      </tag-input>
-        <input flex="100" class="location" id="location" style="font-size: 15px;" 
+      </tag-input> -->
+        <!-- <input flex="100" class="location" id="location" style="font-size: 15px;" 
         [(ngModel)]="city" placeholder="Ex : Mumbai" (keyup.enter)="isEnter($event)"
-        (setAddress) = "getAddress($event)" ng2-google-place-autocomplete/>
+        (setAddress) = "getAddress($event)" ng2-google-place-autocomplete/> -->
+<!-- 
+        <input flex="100" class="location" id="location" style="font-size: 15px;" 
+        [(ngModel)]="city" placeholder="Ex : Mumbai" (keyup)="isEnter($event)"
+        (setAddress) = "getAddress($event)" ngx-google-places-autocomplete/> -->
+
+        <mat-form-field class="nameCls">
+          <mat-label>City</mat-label>
+          <input matInput flex="100" class="location" id="location" style="font-size: 15px;" 
+          [(ngModel)]="city" placeholder="Ex : Mumbai" (keyup)="isEnter($event)"
+          (setAddress) = "getAddress($event)">
+        </mat-form-field>
+
       <!-- <div class="cred-label" *ngIf="searchParams.searchLocation && searchParams.searchLocation.length != 0" > City </div>
       <tag-input [(ngModel)]="searchParams.searchLocation"
                  [placeholder]="''"
@@ -51,7 +77,7 @@
                  (keypress)="onType($event)"
                  [displayBy]="'value'">
       </tag-input>
-      <button md-raised-button color="primary" class="btn btn-2" (click)="showCredential('CITY')">
+      <button mat-raised-button color="primary" class="btn btn-2" (click)="showCredential('CITY')">
         Pick
       </button>
       <small [hidden]="canShowCityHint" *ngIf="searchParams.searchLocation && searchParams.searchLocation.length == 0">
@@ -63,9 +89,9 @@
       </small> -->
     </div>
     
-    <div class="credentialTagInput">
-      <div class="cred-label" *ngIf="searchParams.credentials.industry && searchParams.credentials.industry.length != 0" > Industry </div>
-      <tag-input [(ngModel)]="searchParams.credentials.industry"
+    <div class="ngTagInput">
+      <!-- <div class="cred-label" *ngIf="searchParams.credentials.industry && searchParams.credentials.industry.length != 0" > Industry </div> -->
+      <!-- <tag-input [(ngModel)]="searchParams.credentials.industry"
                  [placeholder]="''"
                  [secondaryPlaceholder]="'Industry'"
                  [onlyFromAutocomplete]="true"
@@ -76,9 +102,22 @@
                  [modelAsStrings]="true"
                  (keypress)="onType($event)"
                  [displayBy]="'value'">
-        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForIndustory"></tag-input-dropdown>-->
-      </tag-input>
-      <button md-raised-button color="primary"   class="btn btn-2" (click)="showCredential('INDUSTRY')">
+        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForIndustory"></tag-input-dropdown>
+      </tag-input> -->
+
+      <mat-form-field>
+        <mat-chip-list #industry >
+          <mat-chip *ngFor="let industry of searchParams.credentials.industry" [selectable]="true"
+                   [removable]="true" (removed)="searchParams.credentials.industry.splice(searchParams.credentials.industry.indexOf(industry),1)">
+            {{industry}}
+            <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
+          </mat-chip>
+          <input placeholder="Industry"
+                 [matChipInputFor]="industry">
+        </mat-chip-list>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary"   class="btn btn-2" (click)="showCredential('INDUSTRY')">
         <!--<i class="material-icons">more_vert</i>--> Pick
       </button>
       <small [hidden]="canShowIndustryHint" *ngIf="searchParams.credentials.industry && searchParams.credentials.industry.length == 0">
@@ -90,9 +129,9 @@
       </small>
     </div>
 
-    <div class="credentialTagInput">
-      <div class="cred-label" *ngIf="searchParams.credentials.subIndustry && searchParams.credentials.subIndustry.length != 0" > Sub Industry </div>
-      <tag-input [(ngModel)]="searchParams.credentials.subIndustry"
+    <div class="ngTagInput">
+      <!-- <div class="cred-label" *ngIf="searchParams.credentials.subIndustry && searchParams.credentials.subIndustry.length != 0" > Sub Industry </div> -->
+      <!-- <tag-input [(ngModel)]="searchParams.credentials.subIndustry"
                  [placeholder]="''"
                  [secondaryPlaceholder]="'Sub Industry'"
                  [onlyFromAutocomplete]="true"
@@ -103,10 +142,23 @@
                  [modelAsStrings]="true"
                  (keypress)="onType($event)"
                  [displayBy]="'value'">
-        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForSubIndustory"></tag-input-dropdown>-->
+        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForSubIndustory"></tag-input-dropdown>
                  
-      </tag-input>
-      <button md-raised-button color="primary"  class="btn btn-2" (click)="showCredential('SUBINDUSTRY')">
+      </tag-input> -->
+
+      <mat-form-field>
+        <mat-chip-list #subindustry >
+          <mat-chip *ngFor="let subIn of searchParams.credentials.subIndustry" [selectable]="true"
+                   [removable]="true" (removed)="searchParams.credentials.subIndustry.splice(searchParams.credentials.subIndustry.indexOf(industry),1)">
+            {{subIn}}
+            <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
+          </mat-chip>
+          <input placeholder="Sub Industry"
+                 [matChipInputFor]="subindustry">
+        </mat-chip-list>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary"  class="btn btn-2" (click)="showCredential('SUBINDUSTRY')">
         <!--<i class="material-icons">more_vert</i>--> Pick
       </button>
       <small [hidden]="canShowsubIndustryHint" *ngIf="searchParams.credentials.subIndustry && searchParams.credentials.subIndustry.length == 0">
@@ -120,9 +172,9 @@
 
 
 
-    <div class="credentialTagInput">
-      <div class="cred-label" *ngIf="searchParams.credentials.subjectExpertise && searchParams.credentials.subjectExpertise.length != 0" > Subject Expertise </div>
-      <tag-input [(ngModel)]="searchParams.credentials.subjectExpertise"
+    <div class="ngTagInput">
+      <!-- <div class="cred-label" *ngIf="searchParams.credentials.subjectExpertise && searchParams.credentials.subjectExpertise.length != 0" > Subject Expertise </div> -->
+      <!-- <tag-input [(ngModel)]="searchParams.credentials.subjectExpertise"
                  [placeholder]="''"
                  [secondaryPlaceholder]="'Subject Expertise'"
                  [onlyFromAutocomplete]="true"
@@ -133,9 +185,22 @@
                  [modelAsStrings]="true"
                  (keypress)="onType($event)"
                  [displayBy]="'value'">
-        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForSubjectExperties"></tag-input-dropdown>-->
-      </tag-input>
-      <button md-raised-button color="primary"  class="btn btn-2" (click)="showCredential('SUBJECTEXPERTISE')">
+        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForSubjectExperties"></tag-input-dropdown>
+      </tag-input> -->
+
+      <mat-form-field>
+        <mat-chip-list #subexperties >
+          <mat-chip *ngFor="let subIn of searchParams.credentials.subjectExpertise" [selectable]="true"
+                   [removable]="true" (removed)="searchParams.credentials.subjectExpertise.splice(searchParams.credentials.subjectExpertise.indexOf(industry),1)">
+            {{subIn}}
+            <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
+          </mat-chip>
+          <input placeholder="Subject Expertise"
+                 [matChipInputFor]="subexperties">
+        </mat-chip-list>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary"  class="btn btn-2" (click)="showCredential('SUBJECTEXPERTISE')">
         <!--<i class="material-icons">more_vert</i>--> Pick
       </button>
       <small [hidden]="canShowSubjectHint" *ngIf="searchParams.credentials.subjectExpertise && searchParams.credentials.subjectExpertise.length == 0">
@@ -146,9 +211,9 @@
         You can add {{3 - strLength}} more Subject Expertise
       </small>
     </div>
-    <div class="credentialTagInput">
-      <div class="cred-label" *ngIf="searchParams.credentials.talents && searchParams.credentials.talents.length != 0" > Super Skills </div>
-      <tag-input [(ngModel)]="searchParams.credentials.talents"
+    <div class="ngTagInput">
+      <!-- <div class="cred-label" *ngIf="searchParams.credentials.talents && searchParams.credentials.talents.length != 0" > Super Skills </div> -->
+      <!-- <tag-input [(ngModel)]="searchParams.credentials.talents"
                  [placeholder]="''"
                  [secondaryPlaceholder]="'Super Skills'"
                  [onlyFromAutocomplete]="true"
@@ -159,10 +224,23 @@
                  [modelAsStrings]="true"
                  (keypress)="onType($event)"
                  [displayBy]="'value'">
-        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForSkills"></tag-input-dropdown>-->
+        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForSkills"></tag-input-dropdown>
                  
-      </tag-input>
-      <button md-raised-button color="primary"  class="btn btn-2" (click)="showCredential('SKILL')">
+      </tag-input> -->
+
+      <mat-form-field>
+        <mat-chip-list #talentVal >
+          <mat-chip *ngFor="let talent of searchParams.credentials.talents" [selectable]="true"
+                   [removable]="true" (removed)="searchParams.credentials.talents.splice(searchParams.credentials.talents.indexOf(industry),1)">
+            {{talent}}
+            <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
+          </mat-chip>
+          <input placeholder="Super Skills"
+                 [matChipInputFor]="talentVal">
+        </mat-chip-list>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary"  class="btn btn-2" (click)="showCredential('SKILL')">
         <!--<i class="material-icons">more_vert</i>--> Pick
       </button>
       <small [hidden]="canShowSkillHint" *ngIf="searchParams.credentials.talents && searchParams.credentials.talents.length == 0">
@@ -173,9 +251,9 @@
         You can add {{3 - strLength}} more Super Skills
       </small>
     </div>
-    <div class="credentialTagInput">
-      <div class="cred-label" *ngIf="searchParams.credentials.tools && searchParams.credentials.tools.length != 0" > Tools / Software </div>      
-      <tag-input [(ngModel)]="searchParams.credentials.tools"
+    <div class="ngTagInput">
+      <!-- <div class="cred-label" *ngIf="searchParams.credentials.tools && searchParams.credentials.tools.length != 0" > Tools / Software </div>       -->
+      <!-- <tag-input [(ngModel)]="searchParams.credentials.tools"
                  [placeholder]="''"
                  [secondaryPlaceholder]="'Tools / Software'"
                  [onlyFromAutocomplete]="true"
@@ -186,10 +264,23 @@
                  [modelAsStrings]="true"
                  (keypress)="onType($event)"
                  [displayBy]="'value'">
-        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForTools"></tag-input-dropdown>-->
-      </tag-input>
-      <button md-raised-button color="primary"   class="btn btn-2" (click)="showCredential('TOOLS')">
-        <!--<i class="material-icons">more_vert</i>--> Pick
+        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForTools"></tag-input-dropdown>
+      </tag-input> -->
+
+      <!-- <mat-form-field>
+        <mat-chip-list #toolsSoft >
+          <mat-chip *ngFor="let tools of searchParams.credentials.tools" [selectable]="true"
+                   [removable]="true" (removed)="searchParams.credentials.tools.splice(searchParams.credentials.tools.indexOf(industry),1)">
+            {{tools}}
+            <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
+          </mat-chip>
+          <input placeholder="Tools / Software"
+                 [matChipInputFor]="toolsSoft">
+        </mat-chip-list>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary"   class="btn btn-2" (click)="showCredential('TOOLS')">
+        <!--<i class="material-icons">more_vert</i> Pick
       </button>
       <small [hidden]="canShowToolHint" *ngIf="searchParams.credentials.tools && searchParams.credentials.tools.length == 0">
         You can add up to {{3 - strLength}} Tools / Software
@@ -197,11 +288,11 @@
 
       <small [hidden]="canShowToolHint" *ngIf="searchParams.credentials.tools && searchParams.credentials.tools.length > 0 && searchParams.credentials.industry.tools <= 2">
         You can add {{3 - strLength}} more Tools / Software
-      </small>
+      </small> -->
     </div>
-    <div class="credentialTagInput">
-      <div class="cred-label" *ngIf="searchParams.credentials.spokenLanguages && searchParams.credentials.spokenLanguages.length != 0" > Spoken Languages </div>            
-      <tag-input [(ngModel)]="searchParams.credentials.spokenLanguages"
+    <div class="ngTagInput">
+      <!-- <div class="cred-label" *ngIf="searchParams.credentials.spokenLanguages && searchParams.credentials.spokenLanguages.length != 0" > Spoken Languages </div>             -->
+      <!-- <tag-input [(ngModel)]="searchParams.credentials.spokenLanguages"
                  [placeholder]="''"
                  [secondaryPlaceholder]="'Spoken Languages'"
                  [onlyFromAutocomplete]="true"
@@ -212,10 +303,23 @@
                  [modelAsStrings]="true"
                  (keypress)="onType($event)"
                  [displayBy]="'value'">
-        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForLanguages"></tag-input-dropdown>-->
+        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForLanguages"></tag-input-dropdown>
 
-      </tag-input>
-      <button md-raised-button color="primary"  class="btn btn-2" (click)="showCredential('LANGUAGES')">
+      </tag-input> -->
+
+      <mat-form-field>
+        <mat-chip-list #spLanguage >
+          <mat-chip *ngFor="let lan of searchParams.credentials.spokenLanguages" [selectable]="true"
+                   [removable]="true" (removed)="searchParams.credentials.spokenLanguages.splice(searchParams.credentials.spokenLanguages.indexOf(industry),1)">
+            {{lan}}
+            <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
+          </mat-chip>
+          <input placeholder="Spoken Languages"
+                 [matChipInputFor]="spLanguage">
+        </mat-chip-list>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary"  class="btn btn-2" (click)="showCredential('LANGUAGES')">
         <!--<i class="material-icons">more_vert</i>--> Pick
       </button>
       <small [hidden]="canShowLanguageHint" *ngIf="searchParams.credentials.spokenLanguages && searchParams.credentials.spokenLanguages.length == 0">
@@ -230,7 +334,7 @@
       <div class="labelSection">
         <label name="chooseTraits">Choose Top 4 Traits</label>
       </div>
-      <button  md-raised-button (click)="showTraits()" class="btn-2">
+      <button  mat-raised-button (click)="showTraits()" class="btn-2">
         {{( searchParams.traitMatrix && (searchParams.traitMatrix.length > 0)) ? 'Edit Traits': 'Select Traits'}}
       </button>
       <span class="selectedTraitLabel" *ngIf="  searchParams.traitMatrix && (searchParams.traitMatrix.length > 0)">

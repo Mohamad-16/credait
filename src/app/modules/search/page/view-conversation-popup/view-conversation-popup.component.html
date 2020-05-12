@@ -1,0 +1,37 @@
+<div class="ViewCon">
+  <div class="inboxIfo">
+    <h2 style="color: #00cb42 !important;">Chat Conversation</h2>
+    <div class="chatdetail">
+      <div class="chatbox">
+        <div class="msg-details">
+          <ul>
+            <li class="sender">
+              <p *ngFor="let message of chatList">
+                <b *ngIf="message.fromUser.companyName">{{message.fromUser.companyName}}</b>
+                <b *ngIf="message.fromUser.userName">{{message.fromUser.userName}}</b>
+                {{message.msg}}
+              </p>
+            </li>
+          </ul>
+          <!--  raj fix <div class="quesChat" *ngIf="value && jobDetail && jobDetail.from && jobDetail.from.userName"> -->
+            <div class="quesChat" >
+              
+            <p contenteditable="true" >  <!-- *ngFor="let msg of value" -->
+              <b>You</b>
+              </p><!-- {{msg}} -->
+          </div>
+        </div>
+      </div>
+      <div class="msgBox1">
+        <div>
+          <!-- <textarea  placeholder="Type Message here" [(ngModel)]="message.message" (keyup.enter)="sendNewChat()"></textarea> -->
+          <!-- <mat-form-field class="example-full-width">
+            <textarea matInput placeholder="Type Message here" [(ngModel)]="message.message" (keyup.enter)="sendNewChat()"></textarea>
+          </mat-form-field> -->
+          
+        </div>
+        <div><i class="material-icons" (click)="sendNewChat()">&#xE163;</i></div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,26 +1,29 @@
 import {Component, OnInit, ViewContainerRef} from '@angular/core';
-import {MdDialog, MdDialogConfig, MdDialogRef } from '@angular/material';
+import {MatDialog, MatDialogConfig, MatDialogRef } from '@angular/material/dialog';
 import {RequestContactDetailPopupComponent} from "../request-contact-detail-popup/request-contact-detail-popup.component";
-import {ViewConversationPopupComponent} from "../view-conversation-popup/view-conversation-popup.component";
-import {UserDetail} from "../../services/DTOs/search"
-import {App} from "../../app.common"
-import {AvailabilityType} from "../../services/DTOs/common";
+//import {ViewConversationPopupComponent} from "../view-conversation-popup/view-conversation-popup.component";
+import {UserDetail} from "src/app/data/service/DTOs/search"
+import {App} from "src/app/app.common"
+import {AvailabilityType} from "src/app/data/service/DTOs/common";
 import * as moment from 'moment';
-import { Transition, StateService } from "ui-router-ng2"
-import {Utils} from "../../utils/Utils";
-import {SearchServices} from '../../services/search.services'
-import {ErrorshowService} from "../../services/error_show.service";
+//import { Transition, StateService } from "ui-router-ng2"
+import {Utils} from "src/app/utils/Utils";
+import {SearchServices} from 'src/app/data/service/search.services'
+import {ErrorshowService} from "src/app/data/service/error_show.service";
+import { ViewConversationPopupComponent } from '../view-conversation-popup/view-conversation-popup.component';
 
 
 @Component({
   selector: 'app-search-candidate-profile',
   templateUrl: './search-candidate-profile.component.html',
-  styleUrls: ['./search-candidate-profile.component.scss','../../../assets/bootstrap/bootstrap.css', '../../../assets/base/wave3.scss']
+  // styleUrls: ['./search-candidate-profile.component.scss','../../../assets/bootstrap/bootstrap.css', '../../../assets/base/wave3.scss']
+  styleUrls: ['./search-candidate-profile.component.scss']
+
 })
 export class SearchCandidateProfileComponent implements OnInit {
   public contacted:boolean = false;
   public showText:boolean = false;
-  public dialogRef: MdDialogRef<any>;
+  public dialogRef: MatDialogRef<any>;
   public bcums: Array<any> = [];
   userDetails:UserDetail;
   paramObj:any;
@@ -30,7 +33,9 @@ export class SearchCandidateProfileComponent implements OnInit {
   isCredFuture:boolean=true;
   public isBusy = false;
 
-  constructor(public dialog: MdDialog, public vcr: ViewContainerRef,private trans: Transition, private searchService: SearchServices, private errorShowService: ErrorshowService) {
+  constructor(public dialog: MatDialog, public vcr: ViewContainerRef,
+    //private trans: Transition, 
+    private searchService: SearchServices, private errorShowService: ErrorshowService) {
     if(App.isNewSearch == '1'){
       this.isNewSearch=false;
     }else {
@@ -133,7 +138,7 @@ export class SearchCandidateProfileComponent implements OnInit {
 
 
   requestContactPopup(userDetails): void {
-    const config = new MdDialogConfig();
+    const config = new MatDialogConfig();
     config.viewContainerRef = this.vcr;
     this.dialogRef = this.dialog.open(RequestContactDetailPopupComponent, config);
     this.dialogRef.componentInstance.selectedUserId = userDetails.id;
@@ -204,7 +209,7 @@ export class SearchCandidateProfileComponent implements OnInit {
   }
 
   viewConversation(): void {
-    const config = new MdDialogConfig();
+    const config = new MatDialogConfig();
     config.viewContainerRef = this.vcr;
     this.dialogRef = this.dialog.open(ViewConversationPopupComponent, config);
     this.dialogRef.componentInstance.userId=this.userDetails.id;

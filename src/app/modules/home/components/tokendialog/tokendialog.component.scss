@@ -81,7 +81,7 @@ color: #3DB54A;
     .tokendialogContainer .tokendialogForm .checkBox {
         display: flex;
         flex-direction: column;
-        md-radio-group {
+        mat-radio-group {
             display: flex !important;
             justify-content: space-between !important;
             width: 50% !important;

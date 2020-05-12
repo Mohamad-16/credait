@@ -1,33 +1,40 @@
 import { Component, OnInit, Input, ViewContainerRef, Output, EventEmitter } from '@angular/core';
-import { MdDialog, MdDialogConfig, MdDialogRef } from '@angular/material';
+import { MatDialog, MatDialogConfig, MatDialogRef } from '@angular/material/dialog';
 
-import { CredentialsPickerDialogComponent } from '../../shared/credentials-picker-dialog/credentials-picker-dialog.component'
-import { TraitMatrixDialogComponent } from '../../shared/trait-matrix-dialog/trait-matrix-dialog.component'
-import { CompanyServices } from '../../services/company.services'
-import { AccountServices } from '../../services/account.services'
-import { SearchRequest } from '../../services/DTOs/search'
-import { Company } from '../../services/DTOs/company'
-import { CreditSerivces } from '../../services/credit.services';
-import { TokenDialogComponent} from "../tokendialog/tokendialog.component";
-import { TimeExpiredTokenDialogComponent } from '../timeexpiredtokendialog/timeexpiredtokendialog.component';
-import { TokenfreedialogComponent } from '../tokenfreedialog/tokenfreedialog.component'
-import { ActivateTokenfreedialogComponent } from '../activatetokenfreedialog/activatetokenfreedialog.component'
-import { Associate } from '../../services/DTOs/associate'
-import { App } from '../../app.common'
-import {MdSnackBar} from "@angular/material";
-import {UIRouter} from "ui-router-ng2";
-import {MESSAGES, snakBarTimeOut} from "../../app.constants";
-import { Transition, StateService } from "ui-router-ng2";
-import { SharedNavigate} from '../../services/sharedNavigate.service';
-import {REGEX} from "../../services/regex.service";
-import {MapService} from "../../services/map.service";
-import {TranslateService} from 'ng2-translate';
-import {searchListParam} from "../../services/DTOs/search-list";
-import {ErrorshowService} from "../../services/error_show.service";
+//import { CredentialsPickerDialogComponent } from 'src/app/data/shared/credentials-picker-dialog/credentials-picker-dialog.component'
+//import { TraitMatrixDialogComponent } from 'src/app/shared/trait-matrix-dialog/trait-matrix-dialog.component'
+import { CompanyServices } from 'src/app/data/service/company.services'
+import { AccountServices } from 'src/app/data/service/account.services'
+import { SearchRequest } from 'src/app/data/service/DTOs/search'
+import { Company } from 'src/app/data/service/DTOs/company'
+import { CreditSerivces } from 'src/app/data/service/credit.services';
+//import { TokenDialogComponent} from "../tokendialog/tokendialog.component";
+//import { TimeExpiredTokenDialogComponent } from '../timeexpiredtokendialog/timeexpiredtokendialog.component';
+//import { TokenfreedialogComponent } from '../tokenfreedialog/tokenfreedialog.component'
+//import { ActivateTokenfreedialogComponent } from '../activatetokenfreedialog/activatetokenfreedialog.component'
+import { Associate } from 'src/app/data/service/DTOs/associate'
+import { App } from 'src/app/app.common'
+import {MatSnackBar} from "@angular/material/snack-bar";
+//import {UIRouter} from "ui-router-ng2";
+import {MESSAGES, snakBarTimeOut} from "src/app/app.constants";
+//import { Transition, StateService } from "ui-router-ng2";
+import { SharedNavigate} from 'src/app/data/service/sharedNavigate.service';
+import {REGEX} from "src/app/data/service/regex.service";
+import {MapService} from "src/app/data/service/map.service";
+//import {TranslateService} from 'ng2-translate';
+import {searchListParam} from "src/app/data/service/DTOs/search-list";
+import {ErrorshowService} from "src/app/data/service/error_show.service";
 
 const _ = require('underscore');
 import * as waterfall from 'async/waterfall';
 import * as eachSeries from 'async/eachSeries';
+import { CredentialsPickerDialogComponent } from 'src/app/modules/application-common/components/credentials-picker-dialog/credentials-picker-dialog.component';
+import { TraitMatrixDialogComponent } from '../trait-matrix-dialog/trait-matrix-dialog.component';
+import { TokenDialogComponent } from 'src/app/modules/home/components/tokendialog/tokendialog.component';
+import { TimeExpiredTokenDialogComponent } from '../timeexpiredtokendialog/timeexpiredtokendialog.component';
+import { TokenfreedialogComponent } from '../tokenfreedialog/tokenfreedialog.component';
+import { ActivateTokenfreedialogComponent } from '../activatetokenfreedialog/activatetokenfreedialog.component';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-standard-search',
@@ -118,23 +125,31 @@ export class StandardSearchComponent implements OnInit {
   rawItemsForLanguages: Array<string>;
   rawItemsForCity: Array<string>;
 
-  dialogRef: MdDialogRef<CredentialsPickerDialogComponent>;
-  dialogRefToken: MdDialogRef<TokenDialogComponent>;
-  expiredDialogToken:MdDialogRef<TimeExpiredTokenDialogComponent>;
-  freeTokenDialogToken:MdDialogRef<TokenfreedialogComponent>;
-  ActivatefreeTokenDialog:MdDialogRef<ActivateTokenfreedialogComponent>;
+  dialogRef: MatDialogRef<CredentialsPickerDialogComponent>;
+  dialogRefToken: MatDialogRef<TokenDialogComponent>;
+  expiredDialogToken:MatDialogRef<TimeExpiredTokenDialogComponent>;
+  freeTokenDialogToken:MatDialogRef<TokenfreedialogComponent>;
+  ActivatefreeTokenDialog:MatDialogRef<ActivateTokenfreedialogComponent>;
   
 
   @Input()
   currentUserId = App.userId;
-  state: StateService;
+  //state: StateService;
 
   public filteredRawCredentials;
-  constructor(public dialog: MdDialog, stateService: StateService,public serv:SharedNavigate, public creditService:CreditSerivces, public vcr: ViewContainerRef, public ErrorshowService:ErrorshowService,private translate: TranslateService, public viewContainerRef: ViewContainerRef, private router: UIRouter,private snackBar:MdSnackBar, private companyService: CompanyServices, private accountService: AccountServices) {
+  constructor(public dialog: MatDialog, 
+    //stateService: StateService,
+    public serv:SharedNavigate, public creditService:CreditSerivces, public vcr: ViewContainerRef, 
+    public ErrorshowService:ErrorshowService,
+    //private translate: TranslateService,
+     public viewContainerRef: ViewContainerRef, 
+     private router:Router,
+     //private router: UIRouter,
+     private snackBar:MatSnackBar, private companyService: CompanyServices, private accountService: AccountServices) {
     // App.userId;
-    translate.use('en');
+    //translate.use('en');
     this.errorMap = new MapService();
-    this.state = stateService;
+    //this.state = stateService;
     // this.isBusy = true;
     this.companyService.listAssociateAndCompany().subscribe(
       resp => {
@@ -155,6 +170,7 @@ export class StandardSearchComponent implements OnInit {
   ngOnInit() {
 
     //search draft result comes on this page auto fil the search location in search candidate page.
+    if(this.searchParams)
   if(this.searchParams.searchLocation && this.searchParams.searchLocation[0] instanceof Array ){
       let tempVal = this.searchParams.searchLocation[0];
       let tempLength = this.searchParams.searchLocation[0].length;
@@ -218,7 +234,7 @@ export class StandardSearchComponent implements OnInit {
   }
 
   openDefaultTokenDialog(){
-    const config = new MdDialogConfig();
+    const config = new MatDialogConfig();
     config.viewContainerRef = this.vcr;
     this.dialogRefToken = this.dialog.open(TokenDialogComponent, config);
     this.dialogRefToken.componentInstance.token = this.token;
@@ -237,8 +253,7 @@ export class StandardSearchComponent implements OnInit {
 
 
   openTimeExpiredTokenDialog(){
-    const config = new MdDialogConfig();
-    console.log(">>>>>>calling Expired token>>>>>")
+    const config = new MatDialogConfig();
     config.viewContainerRef = this.vcr;
     this.expiredDialogToken = this.dialog.open(TimeExpiredTokenDialogComponent, config);
     this.expiredDialogToken.componentInstance.popupTokenType = this.popupTokenType;
@@ -256,7 +271,7 @@ export class StandardSearchComponent implements OnInit {
 
 
   openFreeTokenDialog(){
-    const config = new MdDialogConfig();
+    const config = new MatDialogConfig();
     config.viewContainerRef = this.vcr;
     this.freeTokenDialogToken = this.dialog.open(TokenfreedialogComponent, config);
     this.freeTokenDialogToken.componentInstance.userOrCompanyId = this.userOrCompanyId;
@@ -271,7 +286,7 @@ export class StandardSearchComponent implements OnInit {
   }
 
   openActivateFreeTokenDialog(){
-    const config = new MdDialogConfig();
+    const config = new MatDialogConfig();
     config.viewContainerRef = this.vcr;
     this.ActivatefreeTokenDialog = this.dialog.open(ActivateTokenfreedialogComponent, config);
     this.ActivatefreeTokenDialog.componentInstance.userOrCompanyId = this.userOrCompanyId;
@@ -310,7 +325,7 @@ export class StandardSearchComponent implements OnInit {
     Data.companyId = this.searchParams.searchForId;
 
     this.creditService.getSearchToken(Data).subscribe(
-      resp => {
+      (resp:any) => {
 
        let TokenExpiredKey = resp.result.isTokenExpired
 
@@ -396,7 +411,7 @@ export class StandardSearchComponent implements OnInit {
   getAutoCompleteLists(){
     //get hte list from APIs
     this.accountService.getCityList().subscribe(
-      resp => {
+      (resp:any) => {
         this.rawItemsForCity = resp.cities;
         this.autocompleteItemsForCity = resp.cities.map(cred => cred.city).sort();
       },
@@ -522,7 +537,7 @@ export class StandardSearchComponent implements OnInit {
     Data.companyId = this.searchParams.searchForId;
 
     this.creditService.getSearchToken(Data).subscribe(
-      resp => {
+      (resp:any) => {
 
         let TokenExpiredKey = resp.result.isTokenExpired
 
@@ -611,11 +626,14 @@ export class StandardSearchComponent implements OnInit {
     //redirect the payment page when user dont have token
       if(type == "Individual"){
         this.catId = 'profile';
-        this.state.go('app.CredaitHome.Payment');
+       // this.state.go('app.CredaitHome.Payment');
+       this.router.navigate(['/home/myPay',{isCategory:this.catId}])
         this.serv.raiseEvent("me")
       }else{
         this.catId = 'company';
-        this.state.go('app.CredaitHome.CompanyPayment');
+       // this.state.go('app.CredaitHome.CompanyPayment');
+       this.router.navigate(['/home/myPay',{isCategory:this.catId}])
+
         this.serv.raiseEvent("company")
       }
   }
@@ -663,9 +681,9 @@ export class StandardSearchComponent implements OnInit {
   }
 
   showTraits(){
-    let config = new MdDialogConfig();
+    let config = new MatDialogConfig();
     config.viewContainerRef = this.viewContainerRef;
-    let dialogRef=this.dialog.open(TraitMatrixDialogComponent, config);
+    let dialogRef:any=this.dialog.open(TraitMatrixDialogComponent, config);
     localStorage.setItem("traitSelected",JSON.stringify(this.searchParams.traitMatrix));
     dialogRef.componentInstance.searchObject= this.searchParams;
     dialogRef.componentInstance.showTraitLegend= false;
@@ -682,7 +700,7 @@ export class StandardSearchComponent implements OnInit {
   showCredential(key) {
     //console.log("click");
     this.updateCredentials(key);
-    let config = new MdDialogConfig();
+    let config = new MatDialogConfig();
     config.viewContainerRef = this.viewContainerRef;
     localStorage.setItem('libAddId',App.userId);
     this.dialogRef=this.dialog.open(CredentialsPickerDialogComponent, config);
