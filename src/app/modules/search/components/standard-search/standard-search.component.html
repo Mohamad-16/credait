@@ -17,7 +17,7 @@
     </section> -->
 
     <mat-form-field class="selectCategory" style="position: relative;height: 40px;">
-      <mat-select class="md-menu" [disabled]="isRecruiter" name="selectCategory" placeholder="Perform search as ..." [(ngModel)]="searchForName" (onClose)="OnClosed()">
+      <mat-select class="md-menu" [disabled]="isRecruiter" name="selectCategory" placeholder="Perform search as ..." [(ngModel)]="searchForName" (selectionChange)="OnClosed()">
         <mat-option class="capitalize" [value]="'Me'">Me</mat-option>
         <mat-option class="capitalize" *ngFor="let item of searchForList" [value]="item.name">{{item.name}} {{ (item.category == "COMPANY")? "(Company)":"(Associate)"}}</mat-option>
       </mat-select>
@@ -267,11 +267,11 @@
         <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForTools"></tag-input-dropdown>
       </tag-input> -->
 
-      <!-- <mat-form-field>
+      <mat-form-field>
         <mat-chip-list #toolsSoft >
-          <mat-chip *ngFor="let tools of searchParams.credentials.tools" [selectable]="true"
-                   [removable]="true" (removed)="searchParams.credentials.tools.splice(searchParams.credentials.tools.indexOf(industry),1)">
-            {{tools}}
+          <mat-chip *ngFor="let sftools of searchParams.credentials.tools" [selectable]="true"
+                   [removable]="true" (removed)="searchParams.credentials.tools.splice(searchParams.credentials.tools.indexOf(sftools),1)">
+            {{sftools}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
           <input placeholder="Tools / Software"
@@ -279,10 +279,10 @@
         </mat-chip-list>
       </mat-form-field>
 
-      <button mat-raised-button color="primary"   class="btn btn-2" (click)="showCredential('TOOLS')">
-        <!--<i class="material-icons">more_vert</i> Pick
+      <button mat-raised-button color="primary"   class="btn btn-2 " (click)="showCredential('TOOLS')">
+        <!--<i class="material-icons">more_vert</i> -->Pick
       </button>
-      <small [hidden]="canShowToolHint" *ngIf="searchParams.credentials.tools && searchParams.credentials.tools.length == 0">
+      <!-- <small [hidden]="canShowToolHint" *ngIf="searchParams.credentials.tools && searchParams.credentials.tools.length == 0">
         You can add up to {{3 - strLength}} Tools / Software
       </small>
 
