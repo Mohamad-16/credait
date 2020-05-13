@@ -12,6 +12,7 @@ import { CreditSerivces } from 'src/app/data/service/credit.services';
 //import {UIRouter} from "ui-router-ng2";
 import {REGEX} from "src/app/data/service/regex.service";
 import {ErrorshowService} from "src/app/data/service/error_show.service";
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-activatetokenfreedialog',
@@ -28,7 +29,7 @@ export class ActivateTokenfreedialogComponent implements OnInit {
   //state: StateService;
 
   constructor(private companyService:  CompanyServices,
-              public ErrorshowService:ErrorshowService,
+              public ErrorshowService:ErrorshowService,private router:Router,
               public creditService:CreditSerivces,
               //stateService: StateService,
               private serv:SharedNavigate,
@@ -51,11 +52,11 @@ export class ActivateTokenfreedialogComponent implements OnInit {
     //redirect the payment page when user dont have tokenCreditSerivces
       if(type == "Individual"){
         this.catId = 'profile';
-        //this.state.go('app.CredaitHome.Payment');
+        this.router.navigate(['/home/myPay',{isCategory:this.catId}])
         this.serv.raiseEvent("me")
       }else{
         this.catId = 'company';
-        //this.state.go('app.CredaitHome.CompanyPayment');
+        this.router.navigate(['/home/myPay',{isCategory:this.catId}])
         this.serv.raiseEvent("company")
       }
       this.dialogRef.close();
@@ -80,5 +81,8 @@ export class ActivateTokenfreedialogComponent implements OnInit {
       this.dialogRef.close();
     })
 
+  }
+  cancelBtn(){
+    this.dialogRef.close();
   }
 }
