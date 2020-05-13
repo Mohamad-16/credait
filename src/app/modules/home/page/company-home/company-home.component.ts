@@ -45,6 +45,7 @@ export class CompanyHomeComponent implements OnInit,OnDestroy {
               // private trans: Transition,
               private serv:SharedNavigate,
               public creditService:CreditSerivces,
+              private router:Router,
               private credaitInboxServices : CredaitInboxSerivces,
               private observableService : observableServices,
               private dialogsService: ConfirmDialogService,private route:Router,
@@ -103,6 +104,7 @@ export class CompanyHomeComponent implements OnInit,OnDestroy {
     //redirect the payment page when user dont have tokenCreditSerivces
         this.catId = 'company';
         // this.state.go('app.CredaitHome.CompanyPayment');
+        this.router.navigate(['/home/myPay',{isCategory:this.catId}])
         this.serv.raiseEvent("company")
   }
 

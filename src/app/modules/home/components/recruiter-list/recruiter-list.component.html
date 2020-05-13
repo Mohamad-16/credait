@@ -52,8 +52,14 @@
 
           <td style="overflow: hidden; max-width: 14%;" *ngIf="company && company.owner">
             <ul>
-              <li><i class="fa fa-pencil-square-o" aria-hidden="true" (click)="editHRList(recruiter)"></i></li>
-              <li><i class="fa fa-trash-o" aria-hidden="true" (click)="deleteHrList(recruiter)"></i></li>
+              <li> 
+                 <mat-icon class="posR" (click)="editHRList(recruiter)">edit</mat-icon> 
+                  <!-- <i class="fa fa-pencil-square-o" aria-hidden="true" (click)="editHRList(recruiter)"></i> -->
+              </li>
+              <li>
+                <mat-icon class="posR" (click)="deleteHrList(recruiter)">delete</mat-icon>
+                <!-- <i class="fa fa-trash-o" aria-hidden="true" (click)="deleteHrList(recruiter)"></i> -->
+              </li>
             </ul>
           </td>
         </tr>

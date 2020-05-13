@@ -8,6 +8,7 @@ import { CreditSerivces } from 'src/app/data/service/credit.services';
 import { ErrorshowService } from 'src/app/data/service/error_show.service';
 import { MatDialogRef, MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -99,6 +100,7 @@ export class ProfileViewComponent implements OnInit {
               // private transition: Transition,
               // private uiRouter: UIRouter,
               // stateService: StateService,
+              private router:Router,
               private serv:SharedNavigate,
               public creditService:CreditSerivces,
               public errorshowService:ErrorshowService,
@@ -146,6 +148,7 @@ export class ProfileViewComponent implements OnInit {
     //redirect the payment page when user dont have token
         this.catId = 'profile';
         // this.state.go('app.CredaitHome.Payment');
+        this.router.navigate(['/home/myPay',{isCategory:this.catId}])
         this.serv.raiseEvent("me")
      
   }
