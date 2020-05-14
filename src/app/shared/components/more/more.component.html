@@ -1,6 +1,15 @@
 <div class="moreStyle">
-    <a *ngIf="isShowHomeIcon" (click)="gotoMainProfile()"><i class="material-icons app-toolbar-menu" >home</i></a>
-    <a *ngIf="isShowVideoIcon" (click)="fillingInstructions()"><i mat-tooltip="Filling Instructions" class="material-icons app-toolbar-menu">play_circle_outline</i></a>
+    <a *ngIf="isShowHomeIcon" class="padR" (click)="gotoMainProfile()">
+        <!-- <i class="material-icons app-toolbar-menu" >home</i> -->
+        <mat-icon>home</mat-icon>
+    </a>
+    <!-- <a *ngIf="isShowVideoIcon" class="padR" (click)="fillingInstructions()">
+        <mat-icon>play_circle_outline</mat-icon>
+    </a> -->
+    <a  class="padR" (click)="fillingInstructions()">
+        <!-- <i mat-tooltip="Filling Instructions" class="material-icons app-toolbar-menu">play_circle_outline</i> -->
+        <mat-icon>play_circle_outline</mat-icon>
+    </a>
     <a (click)="faqLink()"><i mat-tooltip="FAQ" class="material-icons app-toolbar-menu">help_outline</i></a>
     <mat-icon [matMenuTriggerFor]="menu">settings_power</mat-icon>
     <mat-menu x-position="before" #menu="matMenu">

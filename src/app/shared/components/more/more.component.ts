@@ -18,7 +18,7 @@ declare var $:any;
   template: `
       <div style="width: 60vw; position: relative;" class="video">
           <span class="closeBtn" (click)="done()">
-              <i class="fa fa-times-circle" aria-hidden="true"></i>
+          <img class="imgCls" src="../../../../assets/images/download.png" alt="">
           </span>
           <iframe style="margin-top: 20px;" width="100%" height="500" [src]="videoUrl" frameborder="0" allowfullscreen></iframe>
       </div>
@@ -67,10 +67,14 @@ export class MoreComponent {
           }
       });
       if(App.notProfileView){
-          this.fillingIns(App.notProfileView);
+          //this.fillingIns(App.notProfileView);
+          this.fillingIns(this.router.url)
       }else {
-          this.fillingIns(App.currentState);
+          //this.fillingIns(App.currentState);
+          this.fillingIns(this.router.url)
       }
+     
+      
     // uiRouter.transitionService.onSuccess({ to: 'app.CredaitHome.*' }, transition => {
     //   let uiroute = transition.router.stateService;
     //   let trans= transition;
@@ -96,14 +100,20 @@ export class MoreComponent {
     }else {
       this.isShowHomeIcon=false;
     }
+    if(this.router.url=='/search'){
+      this.isShowHomeIcon=true;
+      this.isShowVideoIcon=true;
+    }
   }
 
   gotoMainProfile(){
     App.currentState="";
     // this.stateService.go('app.CredaitHome.profilePage');
+    this.router.navigate(['/home']);
   }
 
   fillingIns(pathName : string){
+
     switch (pathName){
       case 'app.CredaitHome.associateProfile':
             App.DynamicLinkId='Yy01rvimXQc';
