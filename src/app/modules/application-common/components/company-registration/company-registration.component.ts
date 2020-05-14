@@ -446,18 +446,19 @@ export class CompanyRegistrationComponent implements OnInit {
   }
 
   updateCompany(){
+    //alert("FFFFFFF");
     // console.log("update company");
     // if(this.validateCompany(0)){
       console.log('location', this.companyLocationArr)
       // let locationsArr = this.locations.split(',').map(location => location.trim());
       this.company.locations = this.companyLocationArr;
-      var input = $("#phone");
-      var iniCode ;//=input.intlTelInput("getSelectedCountryData");
-      let localCCode=JSON.parse(JSON.stringify(iniCode));
-      this.company.cCode=localCCode.iso2;
+      // var input = $("#phone");
+      // var iniCode ;//=input.intlTelInput("getSelectedCountryData");
+      // let localCCode=JSON.parse(JSON.stringify(iniCode));
+      // this.company.cCode=localCCode.iso2;
       // let dialCode = this.allCountries.find( country => country.code == this.company.cCode).dial_code;
       // console.log("update company");
-      let mobileNo = "+" + localCCode.dialCode + this.company.cntNo;
+      let mobileNo = "+91" + this.company.cntNo;
       this.company.mbNo = mobileNo;
       this.isBusy = true;
       this.companyService.editCompany(this.company).subscribe(
