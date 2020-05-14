@@ -202,6 +202,7 @@ export class MoreComponent {
           });
     }else {
       localStorage.clear();
+      this.router.navigate(['/registerlogin']);
       // this.stateService.go('login.Home');
     }
   }
