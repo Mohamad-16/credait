@@ -190,7 +190,7 @@ export class MoreComponent {
   signOut(){
     App.isOTPSignin='false';
     App.registerData='';
-    if(App.notProfileView == 'app.profileSetup' ||  App.notProfileView == 'app.profileSelection'){
+    if(this.router.url=='/profile-setup'){
       this.dialogsService
           .confirm('Confirm Sign out', 'Your profile setup will be lost. Do you want to continue?', this.vcr)
           .subscribe(res => {
