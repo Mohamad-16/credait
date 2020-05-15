@@ -5,7 +5,7 @@ import { FlexLayoutModule } from '@angular/flex-layout';
 import { ApplicationCommonModule } from '../application-common/application-common.module';
 import { AngularMaterialModule } from 'src/app/material.module';
 
-import {MatDialogModule,MatDialogRef} from '@angular/material/dialog';
+import {MatDialogModule, MatDialogRef} from '@angular/material/dialog';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatInputModule } from '@angular/material/input';
@@ -27,7 +27,11 @@ import { DeactivateReasonPopupComponent } from './components/deactivate-reason-p
     FormsModule,ReactiveFormsModule,MatCheckboxModule,MatInputModule,MatDialogModule,
     MatRadioModule,MatButtonToggleModule
   ],
-  providers:[{provide: MatDialogRef, useValue: {}}],
-  exports:[MatDialogModule]
+  providers:[{
+    provide: MatDialogRef,
+    useValue: {}
+  }],
+  entryComponents:[DeactivateReasonPopupComponent],
+  exports:[]
 })
 export class settingModule { }

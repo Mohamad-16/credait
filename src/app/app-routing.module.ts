@@ -28,7 +28,7 @@ const routes: Routes = [
   },
   {
     path: 'setting',
-    component: SettingComponent,
+    component: ContentLayoutComponent,
     loadChildren: () =>
       import('./modules/settings/settings.module').then(m => m.settingModule)
   },

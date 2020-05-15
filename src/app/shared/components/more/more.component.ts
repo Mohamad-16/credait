@@ -209,7 +209,7 @@ export class MoreComponent {
 
   settings(){
     // this.uiRouter.stateService.go('app.settings');
-    //this.router.navigate(['/setting']);
+    this.router.navigate(['/setting']);
   }
   feedback(){
     // this.uiRouter.stateService.go('app.Feedback');    
