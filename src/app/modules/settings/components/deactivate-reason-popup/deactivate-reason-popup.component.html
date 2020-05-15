@@ -1,0 +1,46 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-xs-12 text-center">
+      <h3>Could you please choose the   reason for deactivation? <br> This is to ensure we improve user experience for everyone moving forward. </h3>
+    </div>
+    <div class="row d-flex justify-content-around" style="line-height: 30px">
+      <div class="col-xs-6">
+        <!-- <md-radio-group [(ngModel)]="deactiveAccountReason" >
+          <md-radio-button value="Too many requests" name="reasonA" (click)="isCheckOtherOption('')">Too many requests</md-radio-button>
+          <md-radio-button value="Not finding right job matches"  name="reasonB" (click)="isCheckOtherOption('')">Not finding right job matches</md-radio-button>
+          <md-radio-button value="Taking temporary break"  name="reasonC" (click)="isCheckOtherOption('')">Taking temporary break</md-radio-button>
+          <md-radio-button value="No time to use"  name="reasonF" (click)="isCheckOtherOption('')">No time to use</md-radio-button>
+          <md-radio-button value="Others" name="reasonG" (click)="isCheckOtherOption('Others')">Others - please specify</md-radio-button>
+        </md-radio-group> -->
+
+        <mat-radio-group [(ngModel)]="deactiveAccountReason">
+          <mat-radio-button value="Too many requests" name="reasonA" (click)="isCheckOtherOption('')">Too many requests</mat-radio-button>
+          <mat-radio-button value="Not finding right job matches"  name="reasonB" (click)="isCheckOtherOption('')">Not finding right job matches</mat-radio-button>
+          <mat-radio-button value="Taking temporary break"  name="reasonC" (click)="isCheckOtherOption('')">Taking temporary break</mat-radio-button>
+          <mat-radio-button value="No time to use"  name="reasonF" (click)="isCheckOtherOption('')">No time to use</mat-radio-button>
+          <mat-radio-button value="Others" name="reasonG" (click)="isCheckOtherOption('Others')">Others - please specify</mat-radio-button>
+        </mat-radio-group>
+
+      </div>
+      <div class="col-xs-6 align-self-end">
+        <!-- <textarea *ngIf="isenableTextArea"  [(ngModel)]="textcontent" style="width: 100%;border: none;border-bottom: 2px solid #3db54a;background: white;"
+                  placeholder="Please type your message" rows="10" name="message"></textarea> -->
+
+                  <mat-form-field class="example-full-width">
+                    <textarea matInput *ngIf="isenableTextArea"  [(ngModel)]="textcontent" style="width: 100%;border: none;border-bottom: 2px solid #3db54a;background: white;"
+                    placeholder="Please type your message" rows="10" name="message"></textarea>
+                  </mat-form-field>
+      </div>
+    </div>
+    <div class="col-xs-12 my-4 text-center">
+      <button mat-raised-button (click)="deactiveAccount()">Submit and Logout</button>
+    </div>
+  </div>
+</div>
+
+<!-- <app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner> -->
+
+
+
+
+

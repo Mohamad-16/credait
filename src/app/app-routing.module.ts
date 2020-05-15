@@ -3,6 +3,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { RegisterLayoutComponent } from './layout/register-layout/register-layout.component';
 import { ContentLayoutComponent } from './layout/content-layout/content-layout.component';
 import { ProfilePageMainComponent } from './layout/profile-page-main/profile-page-main.component';
+import { SettingComponent } from './modules/settings/components/setting/setting.component';
 
 
 const routes: Routes = [
@@ -24,6 +25,12 @@ const routes: Routes = [
     component: ProfilePageMainComponent,
     loadChildren: () =>
       import('./modules/home/home.module').then(m => m.HomeModule)
+  },
+  {
+    path: 'setting',
+    component: SettingComponent,
+    loadChildren: () =>
+      import('./modules/settings/settings.module').then(m => m.settingModule)
   },
   {
     path: 'search',
