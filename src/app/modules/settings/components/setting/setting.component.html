@@ -1,18 +1,19 @@
 <!-- <app-go-back [isShowNoLogin]="false"></app-go-back> -->
-<div class="container alignCenter" >
+<mat-icon (click)="goBack()" class="posCls" >arrow_back</mat-icon>
+<div class="container alignCenter padCls" >
     <mat-tab-group>
         <mat-tab label="Manage Account">
             <div class="settingComp" style="margin-top: 5%">
                 <mat-card>
                 <h1 style="text-align: center;">Change Password</h1>
-                <div class="mb-2">
+                <div class="mb-2 colCls">
                     <!-- <md-input placeholder="Old Password" style="margin-bottom: 12px;" type="password" name="cPassword" [(ngModel)]="cPassword" (blur)="validatePassword(1)">
                         <md-hint align="start" *ngIf="errorMap.get('cPassword')!=null">{{errorMap.get('cPassword')|translate}}</md-hint>
                     </md-input> -->
 
                     <mat-form-field class="example-full-width">
                         <input matInput placeholder="Old Password" style="margin-bottom: 12px;" type="password" name="cPassword" [(ngModel)]="cPassword" (blur)="validatePassword(1)">
-                        <mat-hint align="start" *ngIf="errorMap.get('cPassword')!=null">{{errorMap.get('cPassword')}}</mat-hint>
+                        <mat-hint align="start" *ngIf="errorMap.get('cPassword')!=null">Please enter old password</mat-hint>
                     </mat-form-field>
 
                     <!-- <md-input placeholder="New Password" style="margin-bottom: 12px;" type="password" name="rPassword" [(ngModel)]="nPassword" (blur)="validatePassword(2)">
@@ -21,21 +22,22 @@
 
                     <mat-form-field class="example-full-width">
                         <input matInput placeholder="New Password" style="margin-bottom: 12px;" type="password" name="rPassword" [(ngModel)]="nPassword" (blur)="validatePassword(2)">
-                        <mat-hint align="start" *ngIf="errorMap.get('rPassword')!=null">{{errorMap.get('rPassword')}}</mat-hint>
+                        <mat-hint align="start" *ngIf="errorMap.get('rPassword')!=null">Enter new password</mat-hint>
                     </mat-form-field>
 
                     <mat-form-field class="example-full-width">
                         <input matInput placeholder="Re-type New Password" style="margin-bottom: 12px;" type="password" name="rNePassword" [(ngModel)]="reCPassword" (blur)="validatePassword(3)">
-                        <mat-hint align="start" *ngIf="errorMap.get('rNPassword')!=null">{{errorMap.get('rNPassword')}}</mat-hint>
+                        <mat-hint align="start" *ngIf="errorMap.get('rNPassword')!=null">Re-type New Password</mat-hint>
                     </mat-form-field>
 
                     <!-- <md-input placeholder="Re-type New Password" style="margin-bottom: 12px;" type="password" name="rNePassword" [(ngModel)]="reCPassword" (blur)="validatePassword(3)">
                         <md-hint align="start" *ngIf="errorMap.get('rNPassword')!=null">{{errorMap.get('rNPassword')|translate}}</md-hint>
                     </md-input> -->
-                    <div class="text-center">
+                   
+                </div>
+                <div class="text-center">
                     <button mat-raised-button color="primary" class="btn  my-2 text-center" (click)="changePswd()">Save</button>
                     </div>
-                </div>
                 </mat-card>
                 <h1 class="text-center mt-2">Deactivate Account</h1>
                 <p >If you don't want to be pursued. you can choose red flags from your profile. However, are you sure you want

@@ -13,7 +13,7 @@
           <md-radio-button value="Others" name="reasonG" (click)="isCheckOtherOption('Others')">Others - please specify</md-radio-button>
         </md-radio-group> -->
 
-        <mat-radio-group [(ngModel)]="deactiveAccountReason">
+        <mat-radio-group [(ngModel)]="deactiveAccountReason" class="colCls" >
           <mat-radio-button value="Too many requests" name="reasonA" (click)="isCheckOtherOption('')">Too many requests</mat-radio-button>
           <mat-radio-button value="Not finding right job matches"  name="reasonB" (click)="isCheckOtherOption('')">Not finding right job matches</mat-radio-button>
           <mat-radio-button value="Taking temporary break"  name="reasonC" (click)="isCheckOtherOption('')">Taking temporary break</mat-radio-button>
@@ -26,10 +26,10 @@
         <!-- <textarea *ngIf="isenableTextArea"  [(ngModel)]="textcontent" style="width: 100%;border: none;border-bottom: 2px solid #3db54a;background: white;"
                   placeholder="Please type your message" rows="10" name="message"></textarea> -->
 
-                  <mat-form-field class="example-full-width">
+                  <!-- <mat-form-field class="example-full-width">
                     <textarea matInput *ngIf="isenableTextArea"  [(ngModel)]="textcontent" style="width: 100%;border: none;border-bottom: 2px solid #3db54a;background: white;"
                     placeholder="Please type your message" rows="10" name="message"></textarea>
-                  </mat-form-field>
+                  </mat-form-field> -->
       </div>
     </div>
     <div class="col-xs-12 my-4 text-center">

@@ -312,5 +312,8 @@ export class SettingComponent{
     }
 
   }
+  goBack(){
+    
+  }
 }
 
