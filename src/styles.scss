@@ -16,8 +16,8 @@ textarea::-webkit-input-placeholder {
 color: #c8c8c8 !important;
 }
 
-textarea:-ms-input-placeholder {  
-color: #c8c8c8 !important;  
+textarea:-ms-input-placeholder {
+color: #c8c8c8 !important;
 }
 
 
@@ -34,13 +34,28 @@ color: #c8c8c8 !important;
 //  box-shadow: none !important;
 //}
 
+.mat-form-field-wrapper {
+  margin-bottom: 12px;
+}
+
+.mat-form-field-underline {
+    margin-top: 4px;
+    border-top-width: 1px;
+    border-top-style: solid;
+    border-color:  #e8e7e4;
+}
+
+// .mat-form-field-label-wrapper {
+//   font-size: 17px !important;
+//   color: #989898 !important;
+// }
 
 mat-select:focus:not(.mat-select-disabled) .mat-select-trigger{
   border-bottom:1px solid #3db54a !important;
   color: #3db54a !important;
 }
 .mat-select-trigger {
-  border-bottom: 1px solid rgb(232, 231, 228) !important;
+  border-bottom: 1px solid #e8e7e4 !important;
 }
 mat-select:focus:not(.mat-select-disabled) .mat-select-arrow{
   color: $brandClr-green;
@@ -54,6 +69,10 @@ mat-option.mat-selected {
 }
 mat-option {
   color: $brandClr-dark !important;
+}
+
+.mat-select-arrow {
+  color: rgba(0,0,0,.38) !important;
 }
 
 .btn-2{
@@ -214,7 +233,7 @@ md-ink-bar{
   width: 50px;
   mat-input.age-input > div > div.mat-input-table > div.mat-input-infix > input {
       // background-color: teal;
-      text-align: center !important;  
+      text-align: center !important;
 
   }
   mat-input{
@@ -1591,7 +1610,7 @@ md-dialog-container{
     width: 25px;
   }
 }
-  
+
 .mat-progress-spinner circle, .mat-spinner circle {
   stroke: #3cb54b !important;
 }

@@ -7,6 +7,7 @@ import { RegistrationComponent } from './components/registration/registration.co
 import { FormsModule } from '@angular/forms';
 import { RegistrationLandingComponent } from './page/registration-landing/registration-landing.component';
 import { FlexLayoutModule } from '@angular/flex-layout';
+import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input'
 import { AngularMaterialModule } from '../../material.module';
 import { RegistrationMobileComponent } from './components/registration-mobile/registration-mobile.component';
 
@@ -23,7 +24,8 @@ import { RegistrationMobileComponent } from './components/registration-mobile/re
     RegisterLoginRoutingModule,
     FlexLayoutModule,
     SharedModule,
-    FormsModule
+    FormsModule,
+    NgxMatIntlTelInputModule
   ]
 })
 export class RegisterloginModule { }
