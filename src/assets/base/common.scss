@@ -322,12 +322,18 @@ $font-Rlight:'Roboto', sans-serif;
       color: $brandClr-green;
       .d1{
         font-size: 16px;
+        margin-right: auto;
+        width: auto;
       }
       .d2{
         font-size: 14px;
+        margin-right: auto;
+        width: auto;
       }
       .d3{
         font-size: 12px;
+        margin-right: auto;
+        width: auto;
       }
 
     }
@@ -2045,7 +2051,7 @@ textarea{
   .comapnyListContainer {
     padding: 0;
     .matcard {
-      margin-right: 0px !important;
+      margin-right: 05px !important;
       min-width: 100%;
       min-height: inherit;
       margin-bottom: 10px;
