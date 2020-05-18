@@ -1,0 +1,221 @@
+.main-sec{
+  margin: 30px 0px 0px 70px;
+}
+
+.promo-code-txt{
+  font-size: 0.9em;
+}
+
+.aply-btn{
+  font-size: 0.9em;
+  padding: 8px 25px 8px 25px;
+  margin-left: 10px;
+  background-color: #57b54b;
+  outline: none;
+  border-radius: 2px;
+  border: 1px solid #57b54b;
+  cursor: pointer;
+  color: #fff;
+  box-shadow: 0 1px 1px 0px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.1), 0 0px 2px 0px rgba(0, 0, 0, 0.1);
+}
+.chkPad{
+  padding: 10px;
+}
+
+.pay-btn{
+  font-size: 0.9em;
+  padding: 8px 30px 8px 30px;
+  margin-left: 10px;
+  background-color: #57b54b;
+  outline: none;
+  border-radius: 2px;
+  border: 1px solid #57b54b;
+  cursor: pointer;
+  color: #fff;
+  box-shadow: 0 1px 1px 0px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.1), 0 0px 2px 0px rgba(0, 0, 0, 0.1);
+}
+
+.ipt-box{
+  width: 100px;
+  height: 33px;
+  border-radius: 2px;
+  padding-left: 5px;
+  border: 1px solid #ccc;
+}
+
+.tokeninp-sec{
+  font-size: 1.0em;
+  margin-top: 20px;
+}
+
+.tokentxt-sec{
+  margin-top: 10px;
+  font-size: 1.0em;
+}
+
+.inline-block{
+  display: inline-block;
+}
+
+.box-sec{
+  width: 375px;
+  padding: 15px 12px 15px 25px;
+  line-height: 1.8;
+  font-size: 1.0em;
+  border: 1px solid #ccc;
+  background-color: #f3f3f3;
+  border-radius: 4px;
+  margin-left: 150px;
+}
+
+.underline-txt{
+  text-decoration: underline;
+}
+
+.refund-box{
+  width: 540px;
+  padding: 15px 10px 15px 10px;
+  font-size: 1.0em;
+  border: 1px solid #ccc;
+  background-color: #ffffff;
+  border-radius: 4px;
+  margin: 20px 0px 20px 0px;
+}
+
+.checkbox-txt{
+  font-size: 0.73em;
+  color: #989898;
+}
+
+.checkbox-sec{
+  width: 28%;
+}
+
+.txt-left{
+  text-align: left;
+}
+
+.txt-right{
+  text-align: right;
+}
+
+.num-clr{
+  color: #57b54b;
+}
+
+#mail-lick:hover{
+  color: #57b54b;
+}
+#mail-lick{
+  color: #57b54b;
+}
+
+.normal-font{
+  font-size: 0.9em;
+}
+
+.inclusive-tax-txt{
+  font-size: 0.76em;
+    font-style: italic;
+    color: #f00;
+}
+
+.paybtn-sec{
+  width: 50%;
+  display: flex;
+  margin-top: 40px;
+}
+
+.amnt-sec{
+  width: 50%;
+}
+
+.display-flex{
+  display: flex;
+}
+
+.btn-wrapper{
+  // width: 25%;
+    text-align: right;
+}
+
+.discount-sec{
+  width: 40%;
+  margin-top: 40px;
+  font-size: 1.0em;
+}
+
+.font-bold{
+  font-weight: bold;
+}
+
+/* Webkit browsers like Safari and Chrome */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}
+
+/* For Firefox */
+input[type='number'] {
+  -moz-appearance:textfield;
+}
+
+.history-btn{
+  padding: 9px;
+  font-size: 0.8em;
+  border-radius: 5px;
+  background-color: transparent;
+  border: 1px solid #683190;
+  color: #673190;
+}
+.history-sec{
+  text-align: right;
+  width: 95%;
+}
+.history-btn:hover{
+  background-color: #673090;
+  border: 1px solid #673090;
+  color: #ffffff;
+}
+.bullet {
+  list-style-type: square !important;
+}
+
+@media (max-width: 375px) {
+
+  .main-sec {
+    margin: 50px 0px 0px 0px;
+ }
+
+ .box-sec {
+  margin-left: 0px;
+  margin-top: 10px;
+  width: 285px;
+  font-size: 0.8em;
+}
+
+.refund-box {
+  width: 270px;
+}
+
+.checkbox-sec {
+  width: unset;
+}
+
+.paybtn-sec {
+  width: unset;
+}
+
+.discount-sec {
+  width: unset;
+}
+
+.btn-wrapper {
+  width: 50%;
+}
+.amnt-sec {
+  width: 47%;
+}
+
+}

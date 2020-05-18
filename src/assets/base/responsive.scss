@@ -1,0 +1,103 @@
+/*================= MEDIA QUERIES =================*/
+
+@media (max-width: 459px) {
+
+}/*ENDS 459PX SCREEN*/
+
+@media (min-width: 460px) and (max-width: 599px) {
+
+}/*ENDS 462PX to 599PX SCREEN*/
+@media (min-width: 600px) and (max-width:767px) {
+
+}/*ENDS 600PX to 959PX SCREEN*/
+
+@media (min-width: 768px) and (max-width:1024px) {
+  .welcomePopup {
+    h2 {
+      font-size: 18px;
+      font-weight: 400;
+    }
+    .content {
+      margin-bottom: 20px;
+      padding: 10px 8px;
+    }
+    mat-input-container {
+      width: 100%;
+    }
+    mat-checkbox {
+      font-size: 11px !important;
+    }
+    h3 {
+      font-size: 17px;
+      font-weight: 400;
+      margin-bottom: 10px;
+      margin-top: 0;
+    }
+    p{
+      line-height: 20px;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+  }
+
+
+}/*ENDS 960PX to 1024PX SCREEN*/
+
+@media (max-width: 768px) {
+  .welcomePopup {
+    mat-card {
+      width: 92%;
+      height: 94%;
+      padding-bottom: 0;
+      .content {
+        height: 60%;
+        margin-bottom: 15px;
+        padding: 10px 8px;
+      }
+    }
+    .footerBtn {
+      top: -10px;
+      >div {
+        display: flex;
+        justify-content: space-between;
+        flex-direction: column;
+        > div {
+          width: 100%;
+        }
+      }
+      .btn {
+        position: relative;
+        top: -5px;
+      }
+    }
+
+    mat-input-container {
+      width: 100%;
+    }
+    mat-checkbox {
+      font-size: 13px !important;
+    }
+    h2 {
+      font-size: 18px;
+      font-weight: 400;
+    }
+    h3 {
+      font-size: 15px;
+      font-weight: 300;
+      margin-bottom: 10px;
+      margin-top: 0;
+    }
+    p{
+      line-height: 20px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+  }
+
+  .containerX{
+    width: 92%;
+    margin: 10px auto;
+  }
+}

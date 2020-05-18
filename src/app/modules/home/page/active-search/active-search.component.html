@@ -1,0 +1,237 @@
+<div class="flex-container padCls"
+     fxLayout="row"
+     fxLayoutAlign="start start">
+<div class="activeSearchMain">
+  <mat-select name="associate" style="margin: 25px 0 20px; width: 20%" placeholder="Select Associate" [(ngModel)]="selectedAssociateName" (selectionChange)="associateSelected('')" class="selectUser" *ngIf="isShowList">
+    <mat-option *ngFor="let name of associatesNames" [value]="name">{{name}}</mat-option>
+  </mat-select>
+  <mat-tab-group id="search-box-mar" style="margin-top: 20px;" [style.width]="isCompanyActive ? '100%' : ''" [ngClass]="isAssociatedSelect || isShowProfile || companySelected ?  '' : 'displayN'" [selectedIndex]="selectedIndexVal" (selectedIndexChange)="selectedIndexValue($event)" >
+    <mat-tab label="Search Draft"><!--<a (click)="isDraft()">-->
+      <!-- <template mat-tab-label>
+        Search Draft
+      </template> -->
+      <!--</a>-->
+      <div class="fixedFilter">
+        <div class="mr-16">
+          <div class="inputIcon">
+            <mat-form-field class="example-full-width">
+              <input matInput class="w-100" [(ngModel)]="searchFilter" (keyup)="filterSearch()" type="search" placeholder="Search" value="">
+            </mat-form-field>
+
+            <!-- <md-input-container style="width: 100%">
+              <input md-input class="w-100" [(ngModel)]="searchFilter" (input)="filterSearch()" type="search" placeholder="Search" value="">
+            </md-input-container> -->
+          </div>
+        </div>
+      </div>
+      <div id="tableMain" class="tableMain"
+            infiniteScroll
+           [infiniteScrollDistance]="1"
+           [infiniteScrollThrottle]="10"
+           (scrolled)="onLoadMoreDraft()"
+           [scrollWindow]="false">
+        <table>
+          <tbody *ngFor="let draftList of rawSeachList let i = index">
+          <tr class="firstChilTR">
+            <td>{{draftList.searchName}}</td>
+            <td style="width:210px;">{{getDataActive(draftList.cDate)}}</td>
+            <td (click)="preventFucn($event)" width="20px">
+              <mat-icon [matMenuTriggerFor]="menu">more_vert</mat-icon>
+              <mat-menu x-position="before" #menu="matMenu">
+                <button mat-menu-item (click)="editDraft(draftList)">Edit</button>
+                <button mat-menu-item (click)="deleteDraft(draftList.id,i)">Delete</button>
+              </mat-menu>
+            </td>
+          </tr>
+          <tr>
+            <td *ngIf="rawSeachList.length == 0" colspan="3" style="display: flex;flex-direction: column;justify-content: center;font-size: 16px;">No Records Available</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </mat-tab>
+    <mat-tab label="Active Search">
+      <!-- <template mat-tab-label>
+        Active Search
+      </template> -->
+      <div class="fixedFilter">
+        <!--<div>
+          <div class="msgIntimation">
+           <span><i class="material-icons" style="color: #683091;vertical-align: middle;">&#xE313;</i>Click to view full details</span>
+          </div>
+        </div>-->
+        <div class="mr-16">
+          <div class="inputIcon">
+            <mat-form-field class="example-full-width">
+              <input matInput class="w-100" [(ngModel)]="searchFilter" (keyup)="filterSearch()" type="search" placeholder="Search" value="">
+            </mat-form-field>
+            <!-- <md-input-container style="width: 100%">
+              <input md-input class="w-100" [(ngModel)]="searchFilter" (input)="filterSearch()" type="search" placeholder="Search" value="">
+            </md-input-container> -->
+          </div>
+        </div>
+      </div>
+      <div id="tableMain" class="tableMain"
+            infiniteScroll
+           [infiniteScrollDistance]="1"
+           [infiniteScrollThrottle]="10"
+           (scrolled)="onLoadMoreActive()"
+           [scrollWindow]="false">
+        <table>
+          <tbody *ngFor="let activeList of rawSeachList;let i=index">
+          <tr (click)="isShowActiveDetails(activeList.id)" class="firstChilTR">
+            <td style="width:20px; padding-left:14px!important;">
+              <span>
+                <i class="material-icons" *ngIf="isShowFullDetailActive ? indexVal != activeList.id : !isShowFullDetailActive"  style="color: #683091;vertical-align: middle;">&#xE313;</i>
+                <i class="material-icons" *ngIf="isShowFullDetailActive ? indexVal == activeList.id : isShowFullDetailActive" style="color: #683091;vertical-align: middle;">&#xE316;</i>
+              </span>
+            </td>
+            <td style="width:350px;">{{activeList.searchName}}</td>
+            <td style="width:150px;">{{getDataActive(activeList.cDate)}}</td>
+            <td style="width: 200px;">{{getEndTime(activeList.expiryDate)}} left</td>
+            <td (click)="preventFucn($event)" width="20px">
+              <mat-icon [matMenuTriggerFor]="menu">more_vert</mat-icon>
+              <mat-menu x-position="before" #menu="matMenu">
+                <button mat-menu-item (click)="showSearchResult(activeList)">Show Results</button>
+                <button mat-menu-item (click)="duplicateActive(activeList)">Duplicate</button>
+              </mat-menu>
+            </td>
+          </tr>
+          <tr  class="lastChildTR" *ngIf="indexVal == activeList.id ? isShowFullDetailActive : ''">
+            <td colspan="2">
+              <div class="firstSec">
+                <span *ngIf="activeList.createdBy && activeList.createdBy.name && activeList.createdBy.name.firstName && activeList.createdBy.name.lastName"><b>Created by :</b>&nbsp; {{activeList?.createdBy?.name?.firstName}} {{activeList?.createdBy?.name?.lastName}}</span>
+                <br>
+                <span *ngIf="activeList.executedBy && activeList.executedBy.name && activeList.executedBy.name.firstName && activeList.executedBy.name.lastName"><b>Executed by :</b>&nbsp; {{activeList?.executedBy?.name?.firstName}} {{activeList.executedBy.name.lastName}}</span>
+              </div>
+            </td>
+            <td colspan="3">
+              <div class="act">
+                  <div class="secondSec">
+                      <span class="w-50per">Messages Sent</span>
+                      <span>-</span>
+                      <span class="w-30per tl-R">{{activeList.messagesSentCnt}}</span>
+                  </div>
+                  <div class="secondSec" style="color: green;">
+                      <span class="w-50per">Contact Detail Shared</span>
+                      <span>-</span>
+                      <span class="w-30per tl-R" style="color: green;">{{activeList.contactsSharedCnt}}</span>
+                  </div>
+                  <div class="secondSec">
+                      <span class="w-50per" style="color: red;">Not Interested </span>
+                      <span>-</span>
+                      <span class="w-30per tl-R" style="color: red;">{{activeList.notInterestedCnt}}</span>
+                  </div>
+                  <div class="secondSec" >
+                      <span class="w-50per" style="color: orange;">Not Responded </span>
+                      <span>-</span>
+                      <span class="w-30per tl-R" style="color: orange;">{{activeList.notRespondedCnt}}</span>
+                  </div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td *ngIf="rawSeachList.length == 0" colspan="4" style="display: flex;flex-direction: column;justify-content: center;font-size: 16px;">No Records Available</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </mat-tab>
+    <mat-tab label="Completed Search">
+      <!-- <template mat-tab-label>
+        Completed Search
+      </template> -->
+      <div class="fixedFilter">
+        <!--<div>
+          <div class="msgIntimation">
+            <span><i class="material-icons" style="color: #683091;vertical-align: middle;">&#xE313;</i>Click to view full details</span>
+          </div>
+        </div>-->
+        <div class="mr-16">
+          <div class="inputIcon">
+            <mat-form-field class="example-full-width">
+              <input matInput class="w-100" [(ngModel)]="searchFilter" (keyup)="filterSearch()" type="search" placeholder="Search" value="">
+            </mat-form-field>
+            <!-- <md-input-container style="width: 100%">
+              <input md-input class="w-100" [(ngModel)]="searchFilter" (input)="filterSearch()" type="search" placeholder="Search" value="">
+            </md-input-container> -->
+          </div>
+        </div>
+      </div>
+      <div id="tableMain" class="tableMain"
+      infiniteScroll
+           [infiniteScrollDistance]="1"
+           [infiniteScrollThrottle]="10"
+           (scrolled)="onLoadMoreCompleted()"
+           [scrollWindow]="false">
+        <table>
+          <tbody *ngFor="let completedList of rawSeachList let i = index">
+          <tr (click)="isShowCompletedDetails(completedList.id)" class="firstChilTR">
+            <td  style="width:20px; padding-left:14px!important;">
+                <span>
+                <i class="material-icons" *ngIf="!isShowFullDetailCompleted" style="color: #683091;vertical-align: middle;">&#xE313;</i>
+                <i class="material-icons" *ngIf="isShowFullDetailCompleted" style="color: #683091;vertical-align: middle;">&#xE316;</i>
+                </span>
+            </td>
+            <td style="width:250px;">{{completedList.searchName}}</td>
+            <td style="width:250px;">{{getDataActive(completedList.cDate)}}</td>
+            <td (click)="preventFucn($event)" width="20px">
+              <mat-icon [matMenuTriggerFor]="menu">more_vert</mat-icon>
+              <mat-menu x-position="before" #menu="matMenu">
+                <button mat-menu-item (click)="completedShowResult(completedList)">Show Results</button>
+                <button mat-menu-item (click)="completedDuplicate(completedList)">Duplicate</button>
+              </mat-menu>
+            </td>
+          </tr>
+          <tr *ngIf="indexVal == completedList.id ? isShowFullDetailCompleted  : '' " class="lastChildTR">
+            <td colspan="2">
+              <div class="firstSec">
+                <span *ngIf="completedList.createdBy && completedList.createdBy.name && completedList.createdBy.name.firstName && completedList.createdBy.name.lastName">Created by:&nbsp; {{completedList?.createdBy?.name?.firstName}} {{completedList?.createdBy?.name?.lastName}}</span>
+                <br>
+                <span *ngIf="completedList.executedBy && completedList.executedBy.name && completedList.executedBy.name.firstName && completedList.createdBy.name.lastName">Executed by:&nbsp; {{completedList?.executedBy?.name?.firstName}} {{completedList?.executedBy?.name?.lastName}}</span>
+              </div>
+            </td>
+            <td colspan="2">
+                <div class="act">
+              <div class="secondSec">
+                <span class="w-50per">Messages Sent</span>
+                <span>-</span>
+                <span class="w-30per tl-R">{{completedList.messagesSentCnt}}</span>
+              </div>
+              <div class="secondSec">
+                <span class="w-50per" style="color: green;">Contact Detail Shared</span>
+                <span>-</span>
+                <span class="w-30per tl-R" style="color: green;">{{completedList.contactsSharedCnt}}</span>
+              </div>
+              <div class="secondSec">
+                <span class="w-50per" style="color: red;">Not Interested </span>
+                <span>-</span>
+                <span class="w-30per tl-R" style="color: red;">{{completedList.notInterestedCnt}}</span>
+              </div>
+              <div class="secondSec">
+                <span class="w-50per" style="color: orange;">Not Responded </span>
+                <span>-</span>
+                <span class="w-30per tl-R" style="color: orange;">{{completedList.notRespondedCnt}}</span>
+              </div>
+                </div>
+
+            </td>
+          </tr>
+          <tr>
+            <td *ngIf="rawSeachList.length == 0" colspan="3" style="display: flex;flex-direction: column;justify-content: center;font-size: 16px;">No Records Available</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+
+  <div *ngIf="!isAssociatedSelect && paramId == 'associate'">
+    <span style="display: flex;flex-direction: column;align-items: center;font-size: 20px;color: #dadada">No Associate Selected</span>
+  </div>
+
+</div>
+</div>
+
+<!-- <app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner> -->
+

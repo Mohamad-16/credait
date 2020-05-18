@@ -1,0 +1,45 @@
+<div class="flex-container"
+     fxLayout="row"
+     fxLayout.xs="column"
+     fxLayoutAlign="center center"
+     fxLayoutAlign.xs="start"
+     style="width: 448px !important">
+  <span class="closeBtn" (click)="done()">
+      <i class="fa fa-times-circle" aria-hidden="true"></i>
+  </span>
+  <div class="flex-item" fxFlex>
+    <form [formGroup]="form">
+      <!-- <md-input required style="width: 100%" placeholder="Subject" name="subject" [formControl]="form.controls['subject']" [(ngModel)]="requestContact.title"></md-input> -->
+
+      <mat-form-field class="example-full-width">
+        <input matInput required style="width: 100%" placeholder="Subject" name="subject" [formControl]="form.controls['subject']" [(ngModel)]="requestContact.title">
+      </mat-form-field>
+
+      <!-- <textarea required style="width: 100%;border: none;border-bottom: 2px solid #3db54a;background: white;"
+                placeholder="Please type your message" rows="10" name="message" [formControl]="form.controls['message']" [(ngModel)]="requestContact.message"></textarea> -->
+    
+    
+                <mat-form-field class="example-full-width">
+                  <textarea matInput required style="width: 100%;border: none;border-bottom: 2px solid #3db54a;background: white;"
+                  placeholder="Please type your message" rows="10" name="message" [formControl]="form.controls['message']" [(ngModel)]="requestContact.message"></textarea>
+                </mat-form-field>
+
+                <p>Set Expiry time: Midnight of Calendar Date
+      <!--<datetime [(ngModel)]="requestDate"  [datepicker]="startDatePicOpts" [timepicker]="false" [formControl]="form.controls['date']" ></datetime>-->
+      <!--<ng2-datepicker placeholder="YYYY/DD/MM" [options]="options" id="date" (keyup)="onType($event)"  [(ngModel)]="requestDate" OnlyNumber="true" [formControl]="form.controls['date']" name="datePicker" ></ng2-datepicker>-->
+      <!-- <md-input required min="currentDate" type="date"  [(ngModel)]="requestDate" OnlyNumber="true" [formControl]="form.controls['date']" name="datePicker"></md-input> -->
+    
+      <mat-form-field class="example-full-width">
+        <input matInput required min="currentDate" type="date"  [(ngModel)]="requestDate" OnlyNumber="true" [formControl]="form.controls['date']" name="datePicker">
+      </mat-form-field>
+    </p>
+    <p style="margin: 10px 0; font-size: 12px;">Note: This message will be saved as a default message for this search </p>
+    <button mat-raised-button class="btn btn-green pull-right mt-2 pull-right" [disabled]="!form.valid" (click)="sendContactRequest()">Send</button>
+    </form>
+  </div>
+</div>
+
+<app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>
+
+
+

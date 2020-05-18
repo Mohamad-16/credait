@@ -1,0 +1,129 @@
+<!-- <app-go-back [isShowNoLogin]="false"></app-go-back> -->
+<mat-icon (click)="goBack()" class="posCls" >arrow_back</mat-icon>
+<div class="container alignCenter padCls" >
+    <mat-tab-group>
+        <mat-tab label="Manage Account">
+            <div class="settingComp" style="margin-top: 5%">
+                <mat-card>
+                <h1 style="text-align: center;">Change Password</h1>
+                <div class="mb-2 colCls">
+                    <!-- <md-input placeholder="Old Password" style="margin-bottom: 12px;" type="password" name="cPassword" [(ngModel)]="cPassword" (blur)="validatePassword(1)">
+                        <md-hint align="start" *ngIf="errorMap.get('cPassword')!=null">{{errorMap.get('cPassword')|translate}}</md-hint>
+                    </md-input> -->
+
+                    <mat-form-field class="example-full-width">
+                        <input matInput placeholder="Old Password" style="margin-bottom: 12px;" type="password" name="cPassword" [(ngModel)]="cPassword" (blur)="validatePassword(1)">
+                        <mat-hint align="start" *ngIf="errorMap.get('cPassword')!=null">Please enter old password</mat-hint>
+                    </mat-form-field>
+
+                    <!-- <md-input placeholder="New Password" style="margin-bottom: 12px;" type="password" name="rPassword" [(ngModel)]="nPassword" (blur)="validatePassword(2)">
+                        <md-hint align="start" *ngIf="errorMap.get('rPassword')!=null">{{errorMap.get('rPassword')|translate}}</md-hint>
+                    </md-input> -->
+
+                    <mat-form-field class="example-full-width">
+                        <input matInput placeholder="New Password" style="margin-bottom: 12px;" type="password" name="rPassword" [(ngModel)]="nPassword" (blur)="validatePassword(2)">
+                        <mat-hint align="start" *ngIf="errorMap.get('rPassword')!=null">Enter new password</mat-hint>
+                    </mat-form-field>
+
+                    <mat-form-field class="example-full-width">
+                        <input matInput placeholder="Re-type New Password" style="margin-bottom: 12px;" type="password" name="rNePassword" [(ngModel)]="reCPassword" (blur)="validatePassword(3)">
+                        <mat-hint align="start" *ngIf="errorMap.get('rNPassword')!=null">Re-type New Password</mat-hint>
+                    </mat-form-field>
+
+                    <!-- <md-input placeholder="Re-type New Password" style="margin-bottom: 12px;" type="password" name="rNePassword" [(ngModel)]="reCPassword" (blur)="validatePassword(3)">
+                        <md-hint align="start" *ngIf="errorMap.get('rNPassword')!=null">{{errorMap.get('rNPassword')|translate}}</md-hint>
+                    </md-input> -->
+                   
+                </div>
+                <div class="text-center">
+                    <button mat-raised-button color="primary" class="btn  my-2 text-center" (click)="changePswd()">Save</button>
+                    </div>
+                </mat-card>
+                <h1 class="text-center mt-2">Deactivate Account</h1>
+                <p >If you don't want to be pursued. you can choose red flags from your profile. However, are you sure you want
+                    to deactivate your account?</p>
+                <div class="btn-group text-center" >
+                <button mat-raised-button color="primary" class="btn  my-2 text-center" (click)="openDialog2()">Deactivate Account</button>
+                </div>
+            </div>
+        </mat-tab>
+        <mat-tab label="Manage Blocks">
+            <table class="table table-bordered table-hover mt-4" [style.height.px]="windowH - 200">
+                <!--<thead style="background: #fcfcfc !important;">-->
+                <thead>
+                    <tr style="border-top-width: 0px !important;">
+                        <th style="padding: 10px 15px 0 !important">
+                            <div class="manageBlock">
+                                <div>
+                                    <!-- <md-select placeholder="Choose Account" class="select" [(ngModel)]="searchForId" (onClose)="OnClosed()">
+                                        <md-option *ngFor="let item of totalArrList" [value]="item.id">{{item.name}} {{ item.category ? ((item.category == "COMPANY")? "(Company)":"(Associate)") : ""}}</md-option>
+                                    </md-select> -->
+
+                                    <mat-form-field>
+                                        <mat-select placeholder="Choose Account" class="select" [(ngModel)]="searchForId" (selectionChange)="OnClosed()">
+                                          <mat-option *ngFor="let item of totalArrList" [value]="item.id">
+                                              {{item.name}} {{ item.category ? ((item.category == "COMPANY")? "(Company)":"(Associate)") : ""}}
+                                          </mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+
+                                </div>
+                                <div>
+                                        <!-- <md-input-container style="width: 100%;">
+                                            <span class="material-icons" md-suffix >&#xE8B6;</span>
+                                            <input md-input class="w-100" [(ngModel)]="searchFilter" (input)="filterSearchList()"   placeholder="Search" value="">
+                                        </md-input-container> -->
+
+                                        <mat-form-field class="example-full-width">
+                                            <span class="material-icons" mat-suffix >&#xE8B6;</span>
+                                            <input matInput class="w-100" [(ngModel)]="searchFilter" (input)="filterSearchList()"   placeholder="Search" value="">
+                                        </mat-form-field>
+                                </div>
+                            </div>
+                        </th>
+                    </tr>
+                    <tr>
+                        <th style="padding: 10px 15px !important; border-top-width: 0;">
+                            <div class="body d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h5>Company / User name</h5>
+                                </div>
+                                <div>
+                                    <h5></h5>
+                                </div>
+                            </div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="h-100">
+                   <tr [hidden]="blockListArr.length <= 0" *ngFor="let blockList of blockListArr; let i=index;" style="display: block;border-bottom: 1px solid #dadada">
+                       <td  style="padding: 10px 20px !important;border-bottom: none; width: 100%; display: block;">
+                           <div class="mBlock">
+                               <div>
+                                   <span *ngIf="blockList.name"><b>{{blockList.name.firstName}} {{blockList.name.lastName}}</b></span>
+                                   <span *ngIf="blockList.companyName"><b>{{blockList.companyName}}</b></span>
+                               </div>
+                               <div>
+                                   <button mat-raised-button (click)="unblockList(blockList,i)" class="btn btn-light-gray">Unblock</button>
+                               </div>
+                           </div>
+                       </td>
+                   </tr>
+                   <tr [style.display]="blockListArr.length == 0 ? 'block' : 'none'"  style="display: block;height: 100%">
+                       <td style="width: 100%;display: flex;justify-content: center;">
+                           <div class="mBlock">
+                               <div>
+                                   <span><b>No company blocked</b></span>
+                               </div>
+                           </div>
+                       </td>
+                   </tr>
+                </tbody>
+            </table>
+        </mat-tab>
+    </mat-tab-group>
+</div>
+
+<!-- <app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner> -->
+
+

@@ -1,0 +1,76 @@
+.loginTab{
+    font-size: 14px;
+    font-family: 'Roboto', sans-serif;
+    margin-bottom: 12px;
+     mat-input,  mat-input-container{
+      margin-right: 15px;
+    }
+    button{
+      width: inherit;
+      height: inherit;
+      label{
+        vertical-align: top;
+      }
+    }
+     mat-hint{
+      color: red;
+    }
+  }
+  /*.Fpassword{
+    margin-left: 182px;
+    margin-top: -10px;
+    a{
+      font-size: 12px;
+      color: #683091;
+      font-weight: 400;
+      text-decoration: none;
+      font-family:Roboto-light;
+      cursor: pointer;
+      &:hover{
+        text-decoration: underline;
+      }
+    }
+  }*/
+  @media (max-width: 599px) {
+    .mobileHide {
+      display: none;
+    }
+  }
+  @media (max-width: 640px) {
+    .loginTab {
+      button{
+        margin-top: 25px;
+      }
+    }
+    .mobileotp {
+      position: absolute;
+      bottom: -32px;
+      right: 0;
+      font-size: 11px;
+      display: inline-block;
+      background: #e2e2e2;
+      padding: 2px 6px 1px;
+      border-radius: 3px;
+      color: #505050;
+    }
+  }
+  @media (min-width: 600px) {
+    .deskHide {
+      display: none;
+    }
+  }
+  @media (min-width: 641px) {
+    .mobileotp{
+      position: absolute;
+      display: inline-block;
+      bottom: -24px;
+      left: 0;
+      font-size: 12px;
+      color: #683091;
+      font-weight: 400;
+      text-decoration: none;
+      font-family: 'Roboto', sans-serif;
+      cursor: pointer;
+    }
+  
+  }

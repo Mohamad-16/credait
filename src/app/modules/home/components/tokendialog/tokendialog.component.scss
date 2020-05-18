@@ -1,0 +1,115 @@
+mat-hint{
+    color: red;
+}
+
+.tokendialoglabel {
+    width: 400px;
+}
+ 
+.popup-grn-txt{
+    color: #3DB54A;
+    text-align: center;
+    padding-bottom: 40px;
+    padding-top: 40px;
+    font-size: 1.28em;
+}
+
+.popup-ash-txt{
+    color: #696565;
+    text-align: center;
+    font-size: 0.9em;
+    padding-bottom: 30px;
+}
+
+.popup-red-txt{
+    color: red;
+    text-align: center;
+    padding-bottom: 30px;
+}
+
+.popup-para-txt{
+    color: #696565;
+    text-align: center;
+    font-size: 0.89em;
+    padding: 0px;
+    width: 350px;
+    margin: 0 auto;
+}
+
+.popup-cancel-btn{
+    padding: 7px;
+    width: 30%;
+    background-color: #ccc;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    color: #ffff;
+    outline: none;
+    cursor: pointer;
+}
+
+.popup-ok-btn{
+    padding: 7px;
+    width: 30%;
+    background-color: #3DB54A;
+    border: 1px solid #3DB54A;
+    border-radius: 2px;
+    outline: none;
+    color: #ffff;
+    cursor: pointer;
+}
+
+.btn-sec{
+    margin-bottom: 40px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+.genderErrMsg{
+    color: red;
+    font-size: 11px;
+    pointer-events: none;
+    //display: flex;
+    position: absolute;
+    top: 20px;
+}
+
+.grn-txt{
+color: #3DB54A;
+}
+
+@media (max-width: 599px) {
+    .tokendialogContainer .tokendialogForm .checkBox {
+        display: flex;
+        flex-direction: column;
+        mat-radio-group {
+            display: flex !important;
+            justify-content: space-between !important;
+            width: 50% !important;
+            flex-direction: column !important;
+        }
+    }
+}
+.tokendialogContainer{
+    position: relative;
+    .closeBtn{
+        position: absolute;
+        right: -20px;
+        top: -20px;
+        z-index: 9999999 !important;
+        cursor: pointer;
+        i{
+            color: black;
+            font-size: 40px;
+        }
+    }
+}
+
+@media (max-width: 425px) {
+    .popup-para-txt{
+        width: unset;
+    }
+
+    .tokendialoglabel {
+         width: unset;
+    }
+}

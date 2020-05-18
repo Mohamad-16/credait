@@ -1,0 +1,396 @@
+.Cardcontainer{
+  table{
+    td:first-child{
+      width: 157px !important;
+      text-align: left;
+      //padding-left: 14px;
+    }
+    td{
+      label {
+        color: #999;
+        font-size: 17px;
+        font-weight: 300;
+      }
+    }
+  }
+  width: 100%;
+  padding: 6px;
+  font-family: 'Roboto', sans-serif !important;
+  .radioGrp{
+    word-spacing: 48px;
+  }
+  img{
+    vertical-align: middle;
+    padding: 0 0 0 20px;
+  }
+  mat-radio-button{
+    color: #989998 !important;
+    font-size: 16px !important;
+  }
+
+}
+.loca {
+  width: 326px;
+}
+.location {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  border-bottom: 2px solid #dadada;
+  width: 100%;
+  color: #989998 !important;
+  font-size: 15px !important;
+  &:focus{
+    border-bottom: 2px solid #3db54a;
+  }
+}
+
+.expirenceCss{
+  margin-top: 12px;
+  padding: 4px !important;
+  box-shadow: none !important;
+  background: #FCFCFC;
+  border-radius: 12px;
+  border: 1px solid #F2F2F2 !important;
+  color: #999;
+  font-size: 18px;
+  font-weight: 400;
+  .fresher{
+    margin: 0px;
+    width: 180px !important;
+    padding-left: 12px !important;
+    text-align: center;
+  }
+  .exp{
+    text-align: left;
+  }
+}
+.fs-title {
+  font-size: 22px;
+  color: #3db54a;
+  margin-bottom: 18px;
+  font-weight: 500;
+  margin-top: 8px;
+}
+.af-main{
+  height: auto;
+  width: auto;
+  margin:auto;
+  mat-card{
+    //background-color: rgba(247, 247, 247, 0.25) !important;
+    border: 1px solid #bfbfbf;
+    color: #989998;
+    font-family: 'Roboto', sans-serif;
+    padding: 12px;
+  }
+}
+
+.av-footer{
+  width: 100%;
+  padding: 8px;
+  margin-top: 12px;
+  tr{
+    td{
+      border-right: 1px solid #bfbfbf;
+      &:last-child{
+        border-right: none;
+      }
+    }
+  }
+  img{
+    vertical-align: middle;
+    width: 20px;
+    height: 20px;
+  }
+  span{
+    vertical-align: middle;
+    padding: 10px;
+    color: #999;
+    font-size: 14px !important;
+    font-weight: 300;
+  }
+  i{
+    font-size: 11px !important;
+    color: #a0a0a0;
+  }
+}
+
+
+
+#availFlagsComp {
+  // background: #FCFCFC;
+  // border-radius: 12px;
+  .pad {
+    padding: 6px 0px;
+  }
+  td {
+    span {
+      color: #999;
+      font-size: 17px;
+      font-weight: 300;
+    }
+    label {
+      color: #999;
+      font-size: 17px;
+      font-weight: 300;
+    }
+  }
+  .box {
+    // border: 1px solid #F2F2F2 !important;
+    // border-radius: 12px;
+    //box-shadow: 0px 2px 5px 1px #d1d1d1;
+    span {
+      color: #999;
+      font-size: 17px;
+      font-weight: 300;
+    }
+    // padding: 6px 15px;
+    .items {
+      margin-bottom: 15px;
+      background: #FCFCFC;
+      display: -ms-flexbox;
+      display: flex;
+      height: 10px;
+      border: 1px solid #efefef;
+      padding-bottom: 32px;
+      -ms-flex-align: center;
+      align-items: center;
+      padding-left: 15px;
+      padding-right: 15px;
+      padding-top: 28px;
+      border-radius: 2px;
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+    .flagitems {
+      display: flex;
+      justify-content: space-between;
+    }
+    mat-radio-button {
+      position: relative;
+      top: 3px;
+      img {
+        display: inline-block;
+        position: relative;
+        padding-left: 15px;
+        width: 48px;
+        top: 8px;
+      }
+    }
+  }
+  .col-xs-3{
+    width: 31%;
+  }
+  .col-xs-9{
+    position: relative;
+    top: -12px;
+    width: 75%;
+  }
+  mat-radio-button{
+    color: #dadada !important;
+  }
+  .text-left {
+    text-align: left;
+  }
+  .pl-0 {
+    padding-left: 0;
+  }
+  .pr-0 {
+    padding-right: 0;
+  }
+
+}
+.flagTitle {
+  display: inline-block;
+  width: 130px;
+}
+
+
+.warning-txt{
+  color: #d26565;
+}
+
+/* The Modal (background) */
+.modal {
+  // display: none; /* Hidden by default */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Sit on top */
+  padding-top: 100px; /* Location of the box */
+  left: 0;
+  top: 0;
+  width: 100%; /* Full width */
+  height: 100%; /* Full height */
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgb(0,0,0); /* Fallback color */
+  background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+}
+
+.display-block{
+  display: block;
+}
+
+/* Modal Content */
+.modal-content {
+  box-shadow: 0px 0px 28px -2px rgba(0,0,0,0.57);
+  background-color: #fefefe;
+  margin: auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 30%;
+  border-radius: 5px;
+}
+
+/* The Close Button */
+.close {
+  color: #2cd83c;
+  font-size: 0.9em;
+  padding: 5px 20px 5px 20px;
+  border: 1px solid #8ff388;
+  border-radius: 2px;
+}
+
+.pupup-txt{
+  padding-bottom: 20px;
+  color: #656262;
+  margin: 0px;
+  padding-top: 25px;
+}
+
+.close:hover,
+.close:focus {
+  color: #008c0d;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+@media (max-width: 768px)  {
+  .arrow-right {
+    font-size: 42px !important;
+    right: 6px;
+  }
+}
+@media (max-width: 599px)  {
+  .loca {
+    width: 430px;padding-left: 6px;
+  }
+  .fs-title {
+    font-size: 18px;
+    margin-bottom: 12px;
+    margin-top: 0px;
+  }
+  .pad {
+    padding: 0px 2px;
+  }
+  #availFlagsComp .box {
+    border-radius: 8px;
+    padding: 5px 8px;
+  }
+  #availFlagsComp .box .items {
+    padding-bottom: 20px;
+    padding-top: 30px;
+  }
+  #availFlagsComp .col-xs-3 {
+    width: 118px;
+  }
+  #availFlagsComp .box span {
+    position: relative;
+    font-size: 15px;
+    font-weight: normal;
+    top: -5px;
+  }
+  #availFlagsComp .col-xs-9 {
+    position: relative;
+    top: -9px;
+    width: 75%;
+  }
+  #availFlagsComp .box mat-radio-button img {
+    width: 40px;
+    top: 7px;
+  }
+
+
+  .expirenceCss {
+    margin-top: 15px;
+    padding: 0px !important;
+    border-radius: 4px;
+
+  }
+
+  .Cardcontainer table td:first-child {
+    padding-left: 0px !important;
+  }
+  .Cardcontainer table td label {
+    font-size: 15px;
+    font-weight: normal;
+  }
+  .location {
+    height: 27px;
+    font-size: 15px !important;
+  }
+  .av-footer {
+    tr {
+      display: block;
+      td {
+        display: block;
+        text-align: left;
+        width: 100%;
+        margin-bottom: 8px;
+        img {
+          width: 22px;
+          height: initial;
+        }
+        span {
+          padding: 0px 8px;
+          font-size: 14px !important;
+          font-weight: normal !important;
+        }
+      }
+    }
+  }
+}
+.mat-radio-container {
+  color: #989998 !important;
+}
+@media (max-width: 599px)  {
+  #availFlagsComp .box {
+    overflow: hidden;
+  }
+  #availFlagsComp .box .items {
+    padding-bottom: 20px;
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    justify-content: center;
+    >div:nth-child(2) {
+      display: none !important;
+    }
+  }
+  #availFlagsComp .col-xs-9 {
+    position: relative;
+    top: 0;
+    width: 100%;
+  }
+}
+@media (max-width: 500px)  {
+  .modal-content {
+    width: 75%;
+}
+}
+
+@media (max-width: 375px) {
+  .Cardcontainer{
+    table{
+      tbody{
+        display: flex;
+      }
+    }
+    mat-radio-button{
+      margin-left: 0px !important;
+    }
+    .loca{
+      width: 50% !important;
+    }
+  }
+}

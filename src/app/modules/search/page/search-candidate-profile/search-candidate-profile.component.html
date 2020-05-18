@@ -1,0 +1,374 @@
+<!--<app-go-back></app-go-back>-->
+<bread-crumb  id="BreadCrumbShowOne" *ngIf="isNewSearch"></bread-crumb>
+<div class="breadCrumb" *ngIf="!isNewSearch" id="BreadCrumbShowTwo">
+    <div>
+    <a uiSref="app.CredaitHome.profilePage">Home</a>
+    <span>/</span>
+    <a uiSref="app.SearchResultComponent">Search Results</a>
+    <span>/</span>
+    <a uiSref="app.candidateProfile">Candidate Profile</a>
+    </div>
+</div>
+<div class="container-fluid alignCenter" style="position: relative; top: 50px;  padding-bottom: 20px" >
+    <!--<app-go-back style="position: absolute; left: 0;"></app-go-back>-->
+    <div class="col-xs-5 wfull mb-3 plr0">
+        <div class="row">
+            <div class="col-xs-12 text-center" style="margin-top: 6px; margin-bottom: 15px;">
+                <div class="d-inline-flex align-items-center justify-content-center w-80per mb-1">
+                    <div style="position: absolute; left: 25%;">
+                        <div><b style="font-size: 24px; color: #3cb54b;">{{getRoundNumber(userDetails.credentialsInPercentage)}}%</b></div>
+                        <span style="color: #585858">Credentials</span>
+                    </div>
+                    <div style="position: absolute;  right: 25%;">
+                        <div><b style="font-size: 24px; color: #683091;">{{getRoundNumber(userDetails.traitsInPercentage)}}%</b></div>
+                        <span style="color: #585858">Traits</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xs-12 text-center" style="margin-top: 32px; margin-bottom: 15px;">
+                <div class="d-inline-flex align-items-center justify-content-center w-80per mb-2">
+                    <mat-progress-bar mode="determinate"
+                                     color="primary"
+                                     value="{{userDetails.credentialsInPercentage}}"
+                                     style=" height:21px;
+                              border-bottom-right-radius: 15px;
+                              border-top-right-radius: 15px;
+                              transform: rotate(180deg);
+                              position: relative;
+                              right: -1px;">
+                    </mat-progress-bar>
+                    <mat-progress-bar mode="determinate"
+                                     color="accent"
+                                     value="{{userDetails.traitsInPercentage}}"
+                                     style=" height: 21px;
+                              border-bottom-right-radius: 15px;
+                              border-top-right-radius: 15px;
+                              position: relative;
+                              left: -1px;">
+                    </mat-progress-bar>
+                </div>
+            </div>
+        </div>
+        <div class="panel panel-default flagComp" *ngIf="userDetails.shared">
+            <div class="panel-heading">
+                User Details
+            </div>
+            <div class="panel-body" style="padding: 7px 15px;">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <ul class="list-unstyled text-left">
+                            <li class="capitalize" *ngIf="userDetails.name && userDetails.name.firstName && userDetails.name.lastName">{{userDetails.name.firstName}} {{userDetails.name.lastName}}</li>
+                            <li *ngIf="userDetails.location">{{userDetails.location}}</li>
+                            <li *ngIf="userDetails.gender">{{userDetails.gender}}</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <ul class="list-unstyled text-right">
+                            <li *ngIf="userDetails.emailId">{{userDetails.emailId}}</li>
+                            <li *ngIf="userDetails.mbNo">{{userDetails.mbNo}}</li>
+                            <li *ngIf="userDetails.mbNo">{{getAge(userDetails.dob | date :  'yyyy MM dd')}}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div><!--Panel Ends-->
+        <div class="panel panel-default flagComp mt-1">
+            <div class="panel-heading">
+                Flags
+            </div>
+            <div class="panel-body flagbody">
+                <div class="flagSec">
+                    <div>
+                        <img *ngIf="fullTimeImg" src="{{fullTimeImg}}" style="width: 21px">
+                        <span *ngIf="!fullTimeImg">N/A</span>
+                        <span>Full Time</span>
+                    </div>
+                    <div>
+                        <img *ngIf="partTimeImg" src="{{partTimeImg}}" style="width: 21px">
+                        <span *ngIf="!partTimeImg">N/A</span>
+                        <span>Part Time / Internship</span>
+                    </div>
+                    <div>
+                        <img *ngIf="freelanceImg" src="{{freelanceImg}}" style="width: 21px">
+                        <span *ngIf="!freelanceImg">N/A</span>
+                        <span>Freelance</span>
+                    </div>
+                    <div>
+                        <span *ngIf="!userDetails.experienceLevel">N/A</span>
+                        <span *ngIf="userDetails.experienceLevel" style="position: relative; top: 16px;">{{userDetails.experienceLevel}}</span>
+                    </div>
+                </div>
+            </div>
+        </div><!--Panel Ends-->
+        <div class="panel panel-default flagComp" style="margin-bottom: 15px">
+            <div class="panel-heading">
+                Trait Matrix
+            </div>
+            <div class="panel-body" style="padding: 10px 15px;">
+                <div class="d-flex align-items-center justify-content-between traitMat">
+                    <div *ngFor="let traits of userDetails.traitMatrix; let i = index;">
+                        <span style="text-transform: capitalize;">{{i+1}}. {{traits | lowercase}}</span>
+                    </div>
+                </div>
+                <div *ngIf="userDetails.traitMatrix && !userDetails.traitMatrix" >
+                    <label>N/A</label>
+                </div>
+            </div>
+        </div><!--Panel Ends-->
+        <div class="row">
+            <div class="col-xs-12 d-flex justify-content-between">
+                <button *ngIf="userDetails.shared == true && userDetails.visibility == 'CONFIDENTIAL'" class="btn btn-green"
+                        mat-raised-button style="width: 49%">
+                    Contact Shared
+                </button>
+                <button
+                        *ngIf="userDetails.shared == false"
+                        (click)="sendRequest(userDetails)"
+                        mat-raised-button
+                        [ngClass]="userDetails.isRequested ? 'w-49' : 'w-100 btn btn-gray btn-gray-border-only'"
+                        [disabled] = "userDetails.isRequested || isShowPublic">
+                        {{userDetails.isRequested || isShowPublic ? 'Request Sent' : 'Request Contact Details'}}
+                </button>
+                <!--<button class="btn btn-gray-border-only"-->
+                        <!--(click)="viewConversation()"-->
+                        <!--*ngIf="userDetails.shared == false && userDetails.isRequested"-->
+                        <!--mat-raised-button [ngClass]="userDetails.shared == true || userDetails.isRequested || isShowPublic ? 'w-49' : 'w-100'" style=" background: lightgray">View Conversation-->
+                <!--</button>-->
+            </div>
+        </div>
+    </div>
+    <div class="col-xs-4 px-0 wfull pbtm ">
+        <div class="panel panel-default flagComp fullheight mb-10px" style="margin-bottom: 0px !important;">
+            <div class="panel-heading">
+                Credentials
+            </div>
+            <div class="panel-body pb-0">
+                <table class="table table-bordered" *ngIf="isCredFuture" style="min-height: 72vh;">
+                    <thead class="bg-none" style="background: transparent !important;">
+                    <th class="w-110px">Metrics</th>
+                    <th class="w-145px">Alternate Career Credentials</th>
+                    </thead>
+                    <tbody class="bg-none">
+                    <tr style="line-height: 2">
+                        <td>
+                            Industry / Profession
+                        </td>
+                        <td>
+                            <div *ngIf="userDetails && userDetails.future && userDetails.future.industry">
+                                <ul class="list-unstyled" *ngFor="let industry of userDetails.future.industry">
+                                    <li style="text-transform: capitalize;">{{industry | lowercase}}</li>
+                                </ul>
+                            </div>
+                            <span *ngIf="userDetails.future && !userDetails.future.industry">N/A</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Sub Industry
+                        </td>
+                        <td>
+                            <div *ngIf="userDetails && userDetails.future && userDetails.future.subIndustry">
+                            <ul class="list-unstyled"  *ngFor="let subIndustry of userDetails.future.subIndustry">
+                                <li  style="text-transform: capitalize;" *ngIf="subIndustry">{{subIndustry | lowercase}}</li>
+                            </ul>
+                            </div>
+                            <span *ngIf="userDetails.future && !userDetails.future.subIndustry">N/A</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Subject Expertise
+                        </td>
+                        <td>
+                            <div *ngIf="userDetails && userDetails.future && userDetails.future.subjectExpertise">
+                            <ul class="list-unstyled" *ngFor="let subject of userDetails.future.subjectExpertise">
+                                <li style="text-transform: capitalize;" *ngIf="subject">{{subject | lowercase}}</li>
+                            </ul>
+                            </div>
+                            <span *ngIf="userDetails.future && !userDetails.future.subjectExpertise">N/A</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Super Skills
+                        </td>
+                        <td>
+                            <div *ngIf="userDetails && userDetails.future && userDetails.future.talents">
+                            <ul class="list-unstyled" *ngFor="let talents of userDetails.future.talents">
+                                <li  style="text-transform: capitalize;" *ngIf="talents">{{talents}}</li>
+                            </ul>
+                            </div>
+                            <span *ngIf="userDetails.future && !userDetails.future.talents">N/A</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Tools / Software
+                        </td>
+                        <td>
+                            <div *ngIf="userDetails && userDetails.future && userDetails.future.tools">
+                            <ul class="list-unstyled" *ngFor="let tools of userDetails.future.tools">
+                                <li  style="text-transform: capitalize;" *ngIf="tools">{{tools | lowercase}}</li>
+                            </ul>
+                            </div>
+                            <span *ngIf="userDetails.future && !userDetails.future.tools">N/A</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Spoken Languages
+                        </td>
+                        <td>
+                            <div *ngIf="userDetails && userDetails.future && userDetails.future.tools">
+                            <ul class="list-unstyled" *ngFor="let spoken of userDetails.future.spokenLanguages">
+                                <li  style="text-transform: capitalize;" *ngIf="spoken">{{spoken | lowercase}}</li>
+                            </ul>
+                            </div>
+                            <span *ngIf="userDetails.future && !userDetails.future.spokenLanguages">N/A</span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <table class="table table-bordered" *ngIf="!isCredFuture" style="min-height: 72vh;">
+                    <thead class="bg-none" style="background: transparent !important;">
+                    <th class="w-110px">Metrics</th>
+                    <th class="w-145px">Career Credentials</th>
+                    </thead>
+                    <tbody class="bg-none">
+                    <tr style="line-height: 2">
+                        <td>
+                            Industry / Profession
+                        </td>
+                        <td>
+                            <div *ngIf="userDetails && userDetails.past && userDetails.past.industry">
+                                <ul class="list-unstyled" *ngFor="let industry of userDetails.past.industry">
+                                    <li style="text-transform: capitalize;">{{industry | lowercase}}</li>
+                                </ul>
+                            </div>
+                            <span *ngIf="userDetails.past && !userDetails.past.industry">N/A</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Sub Industry
+                        </td>
+                        <td>
+                            <div *ngIf="userDetails && userDetails.past && userDetails.past.subIndustry">
+                            <ul class="list-unstyled"  *ngFor="let subIndustry of userDetails.past.subIndustry">
+                                <li  style="text-transform: capitalize;" *ngIf="subIndustry">{{subIndustry | lowercase}}</li>
+                            </ul>
+                            </div>
+                            <span *ngIf="userDetails.past && !userDetails.past.subIndustry">N/A</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Subject Expertise
+                        </td>
+                        <td>
+                            <div *ngIf="userDetails && userDetails.past && userDetails.past.subjectExpertise">
+                            <ul class="list-unstyled" *ngFor="let subject of userDetails.past.subjectExpertise">
+                                <li style="text-transform: capitalize;" *ngIf="subject">{{subject | lowercase}}</li>
+                            </ul>
+                            </div>
+                            <span *ngIf="userDetails.past && !userDetails.past.subjectExpertise">N/A</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Super Skills
+                        </td>
+                        <td>
+                            <div *ngIf="userDetails && userDetails.past && userDetails.past.talents">
+                            <ul class="list-unstyled" *ngFor="let talents of userDetails.past.talents">
+                                <li  style="text-transform: capitalize;" *ngIf="talents">{{talents}}</li>
+                            </ul>
+                            </div>
+                            <span *ngIf="userDetails.past && !userDetails.past.talents">N/A</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Tools / Software
+                        </td>
+                        <td>
+                            <div *ngIf="userDetails && userDetails.past && userDetails.past.tools">
+                            <ul class="list-unstyled" *ngFor="let tools of userDetails.past.tools">
+                                <li  style="text-transform: capitalize;" *ngIf="tools">{{tools | lowercase}}</li>
+                            </ul>
+                            </div>
+                            <span *ngIf="userDetails.past && !userDetails.past.tools">N/A</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            Spoken Languages
+                        </td>
+                        <td>
+                            <div *ngIf="userDetails && userDetails.past && userDetails.past.tools">
+                            <ul class="list-unstyled" *ngFor="let spoken of userDetails.past.spokenLanguages">
+                                <li  style="text-transform: capitalize;" *ngIf="spoken">{{spoken | lowercase}}</li>
+                            </ul>
+                            </div>
+                            <span *ngIf="userDetails.past && !userDetails.past.spokenLanguages">N/A</span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-xs-3 wfull">
+        <div class="panel panel-default flagComp  fullheight">
+            <div class="panel-heading">
+                Dream Credentials
+            </div>
+            <div class="panel-body" style="line-height: 29px !important;">
+                <div class="panel panel-default flagComp">
+                    <div class="panel-heading subTitle">
+                        Passionate Subject
+                    </div>
+                    <div class="panel-body pb-0" *ngIf="userDetails && userDetails.dreamJob && userDetails.dreamJob.passionateSubject">
+                        <ul class="list-unstyled" *ngFor="let passionateSubject of userDetails.dreamJob.passionateSubject">
+                            <li *ngIf="passionateSubject"  style="text-transform: capitalize;">{{passionateSubject  | lowercase}}</li>
+                        </ul>
+                    </div>
+                    <div class="panel-body pb-0" *ngIf="userDetails && userDetails.dreamJob && !userDetails.dreamJob.passionateSubject">
+                        <span>N/A</span>
+                    </div>
+                </div>
+                <div class="panel panel-default flagComp">
+                    <div class="panel-heading subTitle">
+                        Passionate Work / physical Activity
+                    </div>
+                    <div class="panel-body pb-0" *ngIf="userDetails && userDetails.dreamJob && userDetails.dreamJob.passionateWork">
+                        <ul class="list-unstyled" *ngFor="let passionatework of userDetails.dreamJob.passionateWork">
+                            <li *ngIf="passionatework"  style="text-transform: capitalize;">{{passionatework | lowercase}}</li>
+                            <li *ngIf="!passionatework">N/A</li>
+                        </ul>
+                    </div>
+                    <div class="panel-body pb-0" *ngIf="userDetails && userDetails.dreamJob && !userDetails.dreamJob.passionateWork">
+                        <span>N/A</span>
+                    </div>
+                </div>
+                <div class="panel panel-default flagComp">
+                    <div class="panel-heading subTitle">
+                        Social Issues
+                    </div>
+                    <div class="panel-body pb-0" *ngIf="userDetails && userDetails.dreamJob && userDetails.dreamJob.socialIssues">
+                        <ul class="list-unstyled" *ngFor="let socialIssues of userDetails.dreamJob.socialIssues">
+                            <li *ngIf="socialIssues"  style="text-transform: capitalize;">{{socialIssues | lowercase}}</li>
+                            <li *ngIf="!socialIssues">N/A</li>
+                        </ul>
+                    </div>
+                    <div class="panel-body pb-0" *ngIf="userDetails && userDetails.dreamJob && !userDetails.dreamJob.socialIssues">
+                        <span>N/A</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>
+

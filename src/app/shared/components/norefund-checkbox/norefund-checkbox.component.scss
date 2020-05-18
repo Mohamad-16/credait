@@ -1,0 +1,117 @@
+md-hint{
+    color: red;
+}
+
+.tokendialoglabel {
+    width: 400px;
+    display: grid;
+    align-items: center;
+    justify-content: center;
+    height: 250px;
+}
+ 
+.popup-grn-txt{
+    color: #3c8134;
+    text-align: center;
+    padding-bottom: 40px;
+    padding-top: 40px;
+    font-size: 1.28em;
+}
+
+.popup-ash-txt{
+    color: #696565;
+    text-align: center;
+    font-size: 0.9em;
+    padding-bottom: 30px;
+}
+
+.popup-red-txt{
+    color: red;
+    text-align: center;
+    padding-bottom: 30px;
+}
+
+.popup-para-txt{
+    color: #696565;
+    text-align: center;
+    font-size: 1.1em;
+    padding: 0px;
+    width: 350px;
+    margin: 0 auto;
+}
+
+.popup-cancel-btn{
+    padding: 5px;
+    width: 30%;
+    background-color: #ccc;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    color: #ffff;
+    cursor: pointer;
+}
+
+.popup-ok-btn{
+    padding: 10px;
+    width: 35%;
+    background-color: #3DB54A;
+    border: 1px solid #3DB54A;
+    border-radius: 2px;
+    color: #ffff;
+    cursor: pointer;
+}
+
+.btn-sec{
+    text-align: center;
+}
+
+.genderErrMsg{
+    color: red;
+    font-size: 11px;
+    pointer-events: none;
+    //display: flex;
+    position: absolute;
+    top: 20px;
+}
+
+.grn-txt{
+color: #3c8034;
+}
+
+@media (max-width: 599px) {
+    .tokendialogContainer .tokendialogForm .checkBox {
+        display: flex;
+        flex-direction: column;
+        mat-radio-group {
+            display: flex !important;
+            justify-content: space-between !important;
+            width: 50% !important;
+            flex-direction: column !important;
+        }
+    }
+}
+.tokendialogContainer{
+    position: relative;
+    .closeBtn{
+        position: absolute;
+        right: -20px;
+        top: -20px;
+        z-index: 9999999 !important;
+        cursor: pointer;
+        i{
+            color: black;
+            font-size: 40px;
+        }
+    }
+}
+
+@media (max-width: 425px) {
+    .popup-para-txt{
+        width: unset;
+    }
+
+    .tokendialoglabel {
+         width: unset;
+         height: 200px;
+         font-size: 0.9em;
+    }
+}

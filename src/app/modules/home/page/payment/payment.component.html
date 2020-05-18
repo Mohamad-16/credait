@@ -1,0 +1,79 @@
+<div class="main-sec">
+  <div>
+    <div class="history-sec">
+        <button class="history-btn" (click)="paymentHistory()">Payment History</button>
+    </div>
+<div class="inline-block">
+  <div>
+      <span class="promo-code-txt">Enter Promo Code: </span> 
+      <!-- <md-input-container>
+        <input md-input ng-model="user.title" [(ngModel)]="promocode">
+      </md-input-container> -->
+
+      <mat-form-field class="example-full-width">
+        <input matInput [(ngModel)]="promocode">
+      </mat-form-field>
+
+     <button class="aply-btn" (click)="promocodeCreateOrder()">Apply</button>
+  </div>
+ 
+   <div class="tokeninp-sec">Enter the number of individual tokens for purchase
+     <input type="number" min='0' oninput="validity.valid||(value='');" [(ngModel)]="token_num" (keyup)="creditOrder()" class="ipt-box" name="token" [disabled]="readonly">
+   </div>
+   <div class="tokentxt-sec">You have chosen <span class="num-clr">{{token_num}}</span> Tokens</div>
+</div>
+ <div class="box-sec inline-block">
+   <ul>
+      <li *ngIf="typeId=='profile'" class="bullet">1 Individual token = INR 198</li> 
+      <li *ngIf="typeId=='company'" class="bullet">1 Company token = INR 396</li>
+      <li class="bullet">Click <a target="_blank" href="https://www.credait.com/pricing/" class="underline-txt">Pricing</a> for token validity and other details</li>
+  </ul>
+  </div>
+
+</div>
+
+<div class="refund-box">
+  <span class="font-bold">Attention: </span>There will be NO REFUNDS following payment. Please buy
+  as you deem appropriate. There is no expiration for tokens purchased. However once a 
+  single token is activated, it will be valid for 24 hrs.
+</div>
+
+<div class="checkbox-sec">
+    <mat-checkbox [checked]="isChecked" [(ngModel)]="checkboxVal" name="checkboxVal"></mat-checkbox>
+    <span class="checkbox-txt chkPad">I agree to the no-refund clause on token renewal / purchase 
+        accourding to our <span><a target="_blank" href="https://www.credait.com/credait-terms-conditions/">Terms & Conditions</a></span></span>
+</div>
+
+
+<div class="paybtn-sec">
+  <div class="amnt-sec">
+      <!-- <span class="normal-font display-flex">You Pay:&nbsp;<span class="num-clr"> INR&nbsp;{{totalAmt | number:0 }}</span></span> -->
+      <span class="normal-font display-flex">You Pay:&nbsp;<span class="num-clr"> INR&nbsp;{{totalAmt}}</span></span>
+      <span class="inclusive-tax-txt">(inclusive of all taxes)</span>
+  </div>
+  <div [hidden]="isFreeToken">
+   <div class="btn-wrapper" [hidden]="paymentBtnShow" >
+      <button class="pay-btn" (click)="checkoutAddress()">Proceed to Checkout</button>
+   </div>
+
+   <div class="btn-wrapper" [hidden]="!paymentBtnShow" >
+      <button class="pay-btn" (click)="sendPaymentPage()">Pay</button>
+   </div>
+  </div>
+  <div [hidden]="!isFreeToken">
+    <div class="btn-wrapper">
+      <button class="pay-btn" (click)="activateFreeToken()">Add Token</button>
+   </div>
+  </div>
+</div>
+
+
+<div class="discount-sec">
+    For discounts on bulk token purchase (100 or above) please email
+    us at <span><a id="mail-lick" href="mailto:billing@credait.com">billing@credait.com</a></span>
+  </div>
+</div>
+
+
+
+<app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>

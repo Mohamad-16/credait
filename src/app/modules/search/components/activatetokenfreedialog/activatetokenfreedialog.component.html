@@ -1,0 +1,32 @@
+<div class="tokendialogContainer">
+  <span class="closeBtn" (click)="done()">
+      <!-- <i class="fa fa-times-circle" aria-hidden="true"></i> -->
+      <img class="imgCls" src="../../../../../assets/images/download.png" alt="">
+  </span>
+    
+    <div class="tokendialoglabel">
+      <div>
+            <div class="popup-grn-txt">{{popupTokenType}} Token</div>
+            <!-- <div class="popup-red-txt">Your {{popupTokenType}} search token has expired!</div> -->
+            <div class="popup-ash-txt">{{popupTokenType}} tokens remaining: <span class="grn-txt"> {{token}}</span></div>
+       
+        <div [hidden]="token == 0">
+            <div class="popup-para-txt">By clicking OK, 1 {{popupTokenType}} token will be deducted and your {{popupTokenType}} search feature will now be valid until <span class="grn-txt">24 hours or {{popupTokenType == "Individual" ? 10 : 20 }} - whichever is earlier</span></div>
+            <div class="btn-sec">
+              <button class="popup-ok-btn" (click)="assigneToken(userOrCompanyId)">Ok</button>
+              <button class="popup-cancel-btn"  (click)="cancelBtn()">Cancel</button>
+            </div>
+        </div>
+
+        <div [hidden]="token != 0" >
+            <div class="popup-para-txt">Please buy search tokens to avail search feature</div>
+            <div class="btn-sec">
+                <button class="popup-ok-btn posR" (click)="buyBtn(popupTokenType)">Buy</button>
+                <button class="popup-cancel-btn" (click)="cancelBtn()">Cancel</button>
+            </div>
+        </div>
+
+      </div>
+    </div>
+
+</div>

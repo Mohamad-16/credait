@@ -1,16 +1,29 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RegisterLoginRoutingModule } from './registerlogin-routing.module'
-import { RegisterComponent } from './page/register/register.component';
-import { ProfilesetupComponent } from './page/profilesetup/profilesetup.component';
-
-
+import { SharedModule } from '../../shared/shared.module';
+import { SignMobileComponent } from './components/sign-mobile/sign-mobile.component';
+import { RegistrationComponent } from './components/registration/registration.component';
+import { FormsModule } from '@angular/forms';
+import { RegistrationLandingComponent } from './page/registration-landing/registration-landing.component';
+import { FlexLayoutModule } from '@angular/flex-layout';
+import { AngularMaterialModule } from '../../material.module';
+import { RegistrationMobileComponent } from './components/registration-mobile/registration-mobile.component';
 
 @NgModule({
-  declarations: [RegisterComponent, ProfilesetupComponent],
+  declarations: [
+    RegistrationLandingComponent,
+    RegistrationComponent,
+    SignMobileComponent,
+    RegistrationMobileComponent
+  ],
   imports: [
     CommonModule,
-    RegisterLoginRoutingModule
+    AngularMaterialModule,
+    RegisterLoginRoutingModule,
+    FlexLayoutModule,
+    SharedModule,
+    FormsModule
   ]
 })
 export class RegisterloginModule { }

@@ -1,0 +1,39 @@
+.fp-one{
+  text-align: center;
+  width: 350px ;
+  padding: 40px;
+  font-family: 'Roboto', sans-serif !important;
+  .mbl-subtitle{
+    width: 100%;
+    text-align: left;
+    font-size: 14px;
+    color: #67308f;
+    span{
+      color: #3db54a;
+    }
+  }
+  .fp-title{
+    color: #3db54a;
+    font-size: 20px;
+  }
+  .gt{
+    color: #3db54a;
+    font-size: 20px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  mat-input,button{
+    width: 100%;
+    margin-top: 14px;
+  }
+  .fp-footer{
+    font-size: 12px;
+    color: #dadada !important;
+    margin-top: 16px;
+    a{
+      text-decoration: none;
+      color: #dadada !important;
+    }
+  }
+}
+

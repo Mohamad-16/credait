@@ -1,0 +1,299 @@
+<!--<app-go-back></app-go-back>-->
+<bread-crumb *ngIf="isNewSearch"></bread-crumb>
+
+<div class="breadCrumb" *ngIf="!isNewSearch">
+    <div>
+        <a uiSref="app.CredaitHome.profilePage">Home</a>
+        <span>/</span>
+    <a uiSref="app.SearchResultComponent">Search Results</a>
+    </div>
+</div>
+
+<div class="flex-container"
+     fxLayout="column"
+     fxLayoutAlign="center center">
+    <div fxFlex="100%">
+        <div class="d-flex justify-content-end">
+                <!-- *ngIf="searchRemainingCount" -->
+            <div class="txt-sec" *ngIf="isNewSearch">
+                   <span class="token-txt">Searches remaining for current active token: <span class="grn-txt">{{searchRemainingCount}}</span></span>
+                    <button class="btn-buy" (click)="buyMoreBtn(btnPurchaseType)">Buy More</button>
+            </div>
+            <div class="left-btn">
+                <button *ngIf="isNewSearch" (click)="isShowCredential()" md-button color="primary" class="btn-md btn-green-border-only" >
+                    View Search Credential's Input
+                </button>
+            </div>
+            <div>
+                <button *ngIf="isNewSearch" (click)="isShowFilter()" md-button color="primary" class="btn-md btn-green-border-only" >
+                    <i class="material-icons" >&#xE152;</i>
+                    Apply Precise Filter
+                </button>
+            </div>
+        </div>
+    </div>
+    <div *ngIf="!filtershow" fxFlex="100%">
+        <div class="table-responsive">
+            <table class="table table-bordered table-sm mb-0" id="main2" >
+                <thead class="text-center">
+                <tr>
+                    <th class="w-220px">Availability Flags</th>
+                    <th class="w-150px">Age</th>
+                    <th class="w-88px">Gender</th>
+                    <th class="w-120px">Level</th>
+                    <th class="w-150px">Prioritize by</th>
+                    <th class="w-136px">Sort Search Results by</th>
+                    <th class="w-136px">Dream Credentials</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr class="text-center">
+                    <td class="align-middle">
+                        <ul class="list-inline text-center" style="margin-bottom: 6px;">
+                            <li>
+                                <mat-checkbox name="fullTimeImmediate" [(ngModel)]="fultimeImmidiate">
+                                    <img src="assets/icons/icon-flag-f.png" width="21px">
+                                </mat-checkbox>
+                            </li>
+                            <li>
+                                <mat-checkbox name="partTimeImmediate" [(ngModel)]="partTimeImmidiate">
+                                    <img src="assets/icons/icon-flag-p.png" width="21px">
+                                </mat-checkbox>
+                            </li>
+                            <li>
+                                <mat-checkbox name="freelanceImmediate" [(ngModel)]="freelanceImmidiate">
+                                    <img src="assets/icons/icon-flag-fl.png" width="21px">
+                                </mat-checkbox>
+                            </li>
+                        </ul>
+                        <ul class="list-inline text-center">
+                            <li>
+                                <mat-checkbox name="fullTimeAvailable" [(ngModel)]="fultimeAvailable">
+                                    <img src="assets/icons/icon-flag-f-yellow.png" width="21px">
+                                </mat-checkbox>
+                            </li>
+                            <li>
+                                <mat-checkbox  name="partTimeAvailable" [(ngModel)]="partTimeAvailable">
+                                    <img src="assets/icons/icon-flag-p-yellow.png" width="21px">
+                                </mat-checkbox>
+                            </li>
+                            <li>
+                                <mat-checkbox name="freelanceAvailable" [(ngModel)]="freelanceAvailable">
+                                    <img src="assets/icons/icon-flag-fl-yellow.png" width="21px">
+                                </mat-checkbox>
+                            </li>
+                        </ul>
+                    </td>
+                    <td class="pr-30">
+                        <ul class="list-unstyled text-left" style="position: relative; top: -11px;">
+                            <li>
+                                <ul class="list-inline" style="display: flex; position: relative; left: 6px;">
+                                    <li  style="display: flex; align-items: flex-end;">
+                                        <label style="position: relative; top: -2px; left: -5px;">From</label>
+                                        <md-input name="fromAge" OnlyNumber="true" [maxlength]="3" style="width: 30px" [(ngModel)]="searchRequestResult.searchData.ageRange.from"></md-input>
+                                    </li>
+                                    <li  style="display: flex; align-items: flex-end;">
+                                        <label style="position: relative; top: -2px; left: -5px;">To</label>
+                                        <md-input name="fromAge" OnlyNumber="true" [maxlength]="3" style="width: 30px" [(ngModel)]="searchRequestResult.searchData.ageRange.to"></md-input>
+                                    </li>
+                                </ul>
+                            </li>
+                            <!--<li>
+                                <mat-radio-group [(ngModel)]="isAll" (click)="isValidAllBtn()">
+                                    <mat-radio-button value="ALL" ngDefaultControl ><label style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">All</label></mat-radio-button>
+                                </mat-radio-group>
+                            </li>-->
+                        </ul>
+                    </td>
+                    <td class="pr-30">
+                        <ul class="list-unstyled text-left">
+                            <li>
+                                    <mat-checkbox style="display: flex" value="MALE" [checked]="false"  name="male" [(ngModel)]="genderMale"><label style="position: relative; display: inline-block; margin-bottom:0px; " >Male</label></mat-checkbox>
+                                    <mat-checkbox style="display: flex" value="FEMALE" [checked]="false"  name="female" [(ngModel)]="genderFemale"><label style="position: relative; display: inline-block; margin-bottom:0px;" >Female</label></mat-checkbox>
+                                    <mat-checkbox style="display: flex" value="TRANSGENDER"  [checked]="false"  name="trans" [(ngModel)]="genderTrans"><label style="position: relative; display: inline-block; margin-bottom:0px;" >Transgender</label></mat-checkbox>
+                            </li>
+                        </ul>
+                    </td>
+                    <td class="pr-30">
+                        <ul class="list-unstyled text-left">
+                            <li>
+                                <mat-radio-group style="display: flex;flex-direction: column;" [(ngModel)]="searchRequestResult.searchData.experienceLevel" name="expRadioGrp">
+                                <mat-radio-button value="FRESHER" name="fresher"><label style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Fresher</label></mat-radio-button>
+                                <mat-radio-button value="EXPERIENCED" name="experince"><label style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Experienced</label></mat-radio-button>
+                                <mat-radio-button value="BOTH" name="both"><label style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Both</label></mat-radio-button>
+                                </mat-radio-group>
+                            </li>
+                        </ul>
+                    </td>
+                    <td class="pr-30">
+                        <ul class="list-unstyled text-left">
+                            <li>
+                                <mat-radio-group style="display: flex;flex-direction: column;" [(ngModel)]="searchRequestResult.searchData.prioritizeBy" name="prioritizeBy">
+                                    <mat-radio-button value="PAST" name="Experienced" ngDefaultControl><label style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Career Credentials</label></mat-radio-button>
+                                    <mat-radio-button value="FUTURE" name="Both" ngDefaultControl><label style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Alternate Career Preference</label></mat-radio-button>
+                                </mat-radio-group>
+                            </li>
+                        </ul>
+                    </td>
+                    <td class="pr-30">
+                        <ul class="list-unstyled text-left">
+                            <li>
+                                <mat-radio-group style="display: flex;flex-direction: column" [(ngModel)]="searchRequestResult.searchData.sortResultsBy" name="sortResultsBy" >
+                                    <mat-radio-button name="sortResultsBy" value="CREDENTIALS" ><label style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Credentials</label></mat-radio-button>
+                                    <mat-radio-button name="sortResultsBy" value="TRAITS"><label style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Traits</label></mat-radio-button>
+                                </mat-radio-group>
+                            </li>
+                        </ul>
+                    </td>
+                    <td>
+                        <ul class="list-inline text-center">
+                            <li>
+                                <mat-checkbox [style.color]="isShowDream ? '#dadada' : ''" name="isDream" [disabled]="isShowDream" [(ngModel)]="searchRequestResult.searchData.isDream">
+                                    <span>Make Priority</span>
+                                </mat-checkbox>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+                </tbody>
+                <tfoot>
+                <tr>
+                    <td colspan="7" class="text-center">
+                        <button mat-raised-button
+                                color="primary"
+                                class="btn-md white appFilter"
+                                (click)="applyFilter()">
+                            Apply Filters
+                        </button>
+                    </td>
+                </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+    <div  fxFlex="100%">
+        <div class="table-responsive" style="overflow-y: hidden">
+            <table class="table table-bordered table-fixed-header flexTable" id="main" >
+                <thead class="text-center text-uppercase thead" style="background: #f8f8f8 !important">
+                <tr class="header">
+                    <th class="h1" style="display: flex !important;justify-content: center !important;">Availability</th>
+                    <th class="h2">Candidate</th>
+                    <th class="h3">Age</th>
+                    <th class="h4">Dream <br>Credentials</th>
+                    <th class="h5">Credentials</th>
+                    <th class="h6">Traits</th>
+                    <th class="h7">Action</th>
+                </tr>
+                </thead>
+                <tbody id="my_div1"
+                       [ngClass]="filtershow ? 'hfull' : 'hnor' "
+                       infinite-scroll
+                       [infiniteScrollDistance]="1"
+                       [infiniteScrollThrottle]="10"
+                       [scrollWindow]="false">
+                <tr [hidden]="rawSearchResultUserDetails.length <= 0"  *ngFor="let userDetail of rawSearchResultUserDetails  let i=index;"   (click)="rowSelected(userDetail)" class="tbody" >
+                    <td class="t1">
+                        <ul class="list-inline text-left" style="margin: 0; padding: 0">
+                            <li *ngIf="getPartTimeFlag(userDetail.flag)"><img src="{{getPartTimeFlag(userDetail.flag)}}" style="width: 21px;"></li>
+                            <li *ngIf="getFullTimeFlag(userDetail.flag)"><img src="{{getFullTimeFlag(userDetail.flag)}}" style="width: 21px;"></li>
+                            <li *ngIf="getFreelanceFlag(userDetail.flag)"><img src="{{getFreelanceFlag(userDetail.flag)}}" style="width: 21px;"></li>
+                        </ul>
+                    </td>
+                    <td class="t2">
+                        <div class="name-txt capitalize" *ngIf="userDetail.visibility == 'PUBLIC'|| userDetail.shared">
+                        {{userDetail.name.firstName}} {{userDetail.name.lastName}}
+                        </div>
+                        <div *ngIf="userDetail.visibility == 'CONFIDENTIAL' && userDetail.shared == false">
+                            Candidate {{i+1}}
+                        </div>
+                    </td>
+                    <td class="t3">
+                        <span *ngIf="userDetail.dob">{{getAge(userDetail.dob | date : 'yyyy MM dd')}}</span>
+                        <span *ngIf="!userDetail.dob"> -- </span>
+                    </td>
+                    <td class="t4 check">
+                        <span *ngIf="userDetail && userDetail.isDreamMatched">
+                            <i class="fa fa-check"></i>
+                            D
+                        </span>
+                        <span *ngIf="userDetail && !userDetail.isDreamMatched">---</span>
+                    </td>
+                    <!--*ngIf="userDetail.visibility == 'CONFIDENTIAL'"-->
+                    <td colspan="2" class="t5">
+                        <div class="d-flex align-items-center justify-content-around w-100">
+                            <span style="width: 15%;text-align: right;display: inline-block;position: relative;right: 10px;">{{getRoundNumber(userDetail.credentialsInPercentage)}}%</span>
+                            <mat-progress-bar mode="determinate"
+                                             color="primary"
+                                             value="{{userDetail.credentialsInPercentage}}"
+                                             style="width:35%; height:12px; border-bottom-right-radius: 5px; border-top-right-radius: 5px; transform: rotate(180deg);position: relative; right: -1px;">
+                            </mat-progress-bar>
+                            <mat-progress-bar mode="determinate" color="accent"  value="{{userDetail.traitsInPercentage}}" style="width:35%; height:12px; border-bottom-right-radius: 5px; border-top-right-radius: 5px; position: relative; left: -1px;">
+                            </mat-progress-bar>
+                            <span style="width: 15%;display: inline-block;position: relative;left: 10px;">{{getRoundNumber(userDetail.traitsInPercentage)}}%</span>
+                        </div>
+                    </td>
+                    <td class="t6 text-center " (click)="preventFunc($event)">
+                        <div class="d-flex justify-content-around" style="width: 100%" *ngIf="searchStatus != 'COMPLETED'">
+                            <div style="width: 280px;">
+                            <div *ngIf="userDetail.shared == false">
+                                <button md-button *ngIf="userDetail.isRequested"  [style.color]="userDetail.isRequested ? 'orange' : ''" color="primary" (click)="requestContactPopup(userDetail.id)" [ngClass]="userDetail.isRequested ? 'btn' : 'btn btn-gray btn-gray-border-only'"  [disabled]="userDetail.isRequested" >
+                                    {{userDetail.isRequested ? 'Request Sent' : 'Request Contact Details'}}
+                                </button>
+                                <button md-button *ngIf="!userDetail.isRequested" [style.color]="userDetail.isRequested ? 'orange' : ''" color="primary" (click)="requestContactPopup(userDetail.id)" [ngClass]="userDetail.isRequested ? 'btn' : 'btn btn-gray btn-gray-border-only'"  [disabled]="userDetail.isRequested" md-tooltip="Click here to message this candidate">
+                                    {{userDetail.isRequested ? 'Request Sent' : 'Request Contact Details'}}
+                                </button>
+                            </div>
+                            </div>
+                            <div style="width: 280px">
+                                <div *ngIf="userDetail.visibility == 'CONFIDENTIAL' && userDetail.shared == true">
+                                    <button md-button color="primary" class="btn btn-gray btn-gray-border-only" [disabled]="userDetail.shared">
+                                        Contact Shared
+                                    </button>
+                                </div>
+                            </div>
+                            <div style="width: 120px;text-align: center" class="delIcon">
+                                <a href="javascript:void(0);" style="margin-left: 20px;" (click)="delResultList(userDetail.id,i)"><i class="material-icons">delete</i></a>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr *ngIf="(rawSearchResultUserDetails.length == 0 && !isBusy)" class="tbody">
+                    <td style="border: none;" colspan="5" width="100%">
+                        <table width="100%">
+                            <tbody>
+                            <tr             style="width: 100%;
+                                            position: relative;
+                                            display: flex;
+                                            justify-content: center;
+                                            overflow: hidden;
+                                            align-items: center;
+                                            flex-direction: row;
+                                            height: 100%;">
+                                <td>
+                                    <span>There are no candidates matching your search requirement</span>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div style="width: 350px; margin-top: 10px; padding-bottom: 20px">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <img src="assets/images/flag.png"  style="width: 20px;margin-top: 4px;margin-right:8px;" alt="">
+                    <span style="font-size: 13px;color: #989998;">Available within 2 weeks</span>
+                </div>
+                <div>
+                    <img src="assets/images/flag-copy.png"  style="width: 20px;margin-top: 4px;margin-right:8px;" alt="">
+                    <span style="font-size: 13px;color: #989998;">Available after 2 weeks</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>
+

@@ -1,0 +1,14 @@
+<script src="../registration-update/registration-update.component.spec.ts"></script>
+<div class="EditTrait">
+  <span class="closeBtn" (click)="cancel()">
+    <!-- <i class="fa fa-times-circle" aria-hidden="true"></i> -->
+    <img class="clsImg" src="../../../../../assets/images/download.png" alt="">
+  </span>
+  <app-trait-matrix [showTraitLegend]="showTraitLegend" [userProfile]="searchObject"></app-trait-matrix>
+  <div class="footer-btn">
+    <div class="btn2-msg">
+      <button mat-raised-button class="btn-2 posR" (click)="cancel()">Cancel</button>
+      <button mat-raised-button color="primary" (click)="submit()">Submit</button>
+    </div>
+  </div>
+</div>

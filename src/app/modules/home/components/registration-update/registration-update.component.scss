@@ -1,0 +1,428 @@
+.containerUpdate{
+  width: 560px;
+  margin:18px auto ;
+  padding: 25px;
+  border: 1px solid #e3e4e3;
+  border-radius: 4px;
+  font-family: 'Roboto', sans-serif;
+  color: #989898 !important;
+  p{
+    color: #3cb54b;
+    font-weight: bold;
+    font-size: 20px;
+    margin: 0px !important;
+    text-align: center !important;
+  }
+  .form-inline{
+    position: relative;
+    md-input{
+      margin-bottom: 12px;
+    }
+    .countryCodeErrMsg{
+      position: absolute;
+      top: 21%;
+      left: 0%;
+      color: red;
+      font-size: 10px;
+      pointer-events: none;
+
+    }
+    .label-input{
+      color: #989898 !important;
+      display: block;
+      font-family: 'Roboto', sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 24px;
+      text-align: left;
+      margin-bottom: 12px;
+    }
+    .dob{
+      display: inline-block;
+      padding: 4px;
+      text-align: left;
+      margin-bottom: 12px;
+    }
+    .dobmonth{
+      display: inline-block;
+      color: #3d3b3b !important;
+      text-align: left !important;
+      select{
+        background-color: white !important;
+        border: none;
+        height: 32px !important;
+        border-bottom: 1px solid #dadada;
+        width: 100%;
+        color: #989898 !important;
+      }
+      option{
+        background-color: white !important;
+        //height: 1em !important;
+        padding: 4px 4px 4px 4px;
+
+      }
+    }
+    .dobday{
+      display: inline-block;
+      //color: #3d3b3b !important;
+      select{
+        background-color: white !important;
+        border: none;
+        height: 32px !important;
+        border-bottom: 1px solid #dadada;
+        width: 100%;
+        color: #989898 !important;
+      }
+      option{
+        background-color: white !important;
+        //height: 1em !important;
+        padding: 4px 4px 4px 4px;
+
+      }
+    }
+    .dobyear{
+      display: inline-block;
+      //color: #3d3b3b !important;
+      select{
+        background-color: white !important;
+        border: none;
+        height: 32px !important;
+        border-bottom: 1px solid #dadada;
+        color: #989898 !important;
+        width: 100%;
+
+      }
+      option{
+        background-color: white !important;
+        //height: 1em !important;
+        padding: 4px 4px 4px 4px;
+        max-height: 100px !important;
+        overflow-y: auto;
+
+      }
+
+    }
+    .radio-group{
+      text-align: left;
+      display: block;
+      margin-bottom: 16px;
+      mat-radio-button{
+        color: #989898 !important;
+      }
+    }
+    mat-hint{
+      color: red;
+    }
+    .genderErrMsg{
+      position: absolute;
+      top: 78%;
+      left: 0%;
+      font-size:11px;
+      color: red;
+      pointer-events: none;
+    }
+    .dobErrMsg{
+      position: absolute;
+      top: 66%;
+      left: 0%;
+      font-size: 11px;
+      color: red;
+      pointer-events: none;
+
+    }
+    .MblNoUpdate{
+      display: flex;
+      position: relative;
+      line-height: 0px !important;
+      width: 100%;
+      margin: 4px 0px 12px 0px;
+      .inputField{
+        width: 410px ;
+        line-height: 0px !important;
+      }
+      input{
+        border: none;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.38) !important;
+        font-size: 16px;
+        height: 26px;
+        color: #989898;
+        line-height: 0px !important;
+        border-bottom: 2px transparent;
+        &:focus{
+          outline: none;
+          border-bottom: 2px solid #3db54a !important;
+        }
+      }
+      mat-hint{
+        position: absolute;
+        pointer-events: none;
+        bottom:0 !important;
+        top: 36px;
+      }
+      .disableBtn{
+        height: 35px;
+        margin-top: -8px;
+        display:flex;
+      }
+
+    }
+
+    /*
+    .MblNo{
+      display: flex;
+      position: relative;
+      width: 100%;
+      .countryCode{
+        display:  flex;
+        overflow: hidden;
+        mat-select{
+          width: 100%;
+          overflow: hidden;
+          margin-top: 10px;
+        }
+        .countryCodeErrMsg{
+          position: absolute;
+          top: 44px;
+          left: 0%;
+          font-size: 11px;
+          color: #ffb90e;
+        }
+        select{
+          background-color: white !important;
+          border: none;
+          height: 26px !important;
+          border-bottom: 1px solid #dadada;
+          color: #989898 !important;
+          width: 100%;
+          outline:none;
+          &:focus{
+            border-bottom: 2px solid #3db54a;
+          }
+        }
+        option{
+          background-color: white !important;
+          //height: 1em !important;
+          padding: 4px 4px 4px 4px;
+          max-height: 100px !important;
+          overflow-y: auto;
+          background-repeat:no-repeat;
+          background-position:bottom left;
+          padding-left:30px;
+        }
+      }
+      .mobileNo{
+        display:flex;
+      }
+      .mobileNo{
+        display:flex;
+        width: 58%;
+      }
+      .disableBtn{
+        height: 35px;
+        margin-top: 5px;
+        display:flex;
+      }
+
+    }
+    */
+    .footer-btn {
+      width: 100%;
+      display: inline-block;
+      margin-top: 18px;
+      .btn1-msg {
+        display: inline-block;
+      }
+      .btn2-msg {
+        display: inline-block;
+      }
+    }
+  }
+
+
+
+}
+.fill-30{
+  width: 30%;
+}
+.fill-49{
+  width: 49%;
+}
+.fill-100{
+  width:100%;
+}
+
+
+.label-input span{
+  color: red;
+  line-height: inherit;
+  vertical-align: top;
+  i{
+    color:#683091;
+    font-size: 10px;
+  }
+}
+
+
+
+.mat-radio-button{
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #3d3b3b !important;
+}
+.button-register{
+  width: 100%;
+  height: 42px;
+  margin: auto;
+}
+
+.button-text{
+  color: white;
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.button-container{
+  width: 100%;
+  background: transparent;
+  text-align: center;
+}
+
+
+
+
+
+//OTP
+//.mbl-main{
+//    text-align: center;
+//    width: 404px !important;
+//    .mbl-title{
+//        font-size: 14px;
+//        color: green;
+//    }
+//    .mbl-subtitle{
+//        width: 80%;
+//        margin: 0 auto;
+//        font-size: 14px;
+//        color: #dadada;
+//        span{
+//            color: black;
+//        }
+//    }
+//    md-input{
+//        width: 60%;
+//    }
+//    .fp-footer1{
+//        margin: 0 auto;
+//        width: 60%;
+//        font-size: 12px;
+//        color: #dadada !important;
+//        display: block;
+//        .block1{
+//            text-align: left;
+//            float: left;
+//            font-size: 14px;
+//        }
+//        .block2{
+//            text-align: right;
+//            float: right;
+//        }
+//        a{
+//            text-decoration: none;
+//            color: #dadada !important;
+//        }
+//
+//    }
+//}
+
+
+.fp-one{
+  padding: 22px;
+  text-align: center;
+  width: 404px;
+  font-family: 'Roboto', sans-serif !important;
+  .mbl-subtitle{
+    width: 80%;
+    margin: 0 auto;
+    font-size: 14px;
+    color: #919191;
+    span{
+      color: #3db54a;
+    }
+  }
+  .fp-title{
+    color: #3db54a;
+    font-size: 20px;
+  }
+  mat-input,button{
+    width: 100%;
+    margin-top: 14px;
+  }
+  .fp-footer{
+    font-size: 12px;
+    color: #dadada !important;
+    margin-top: 16px;
+    a{
+      text-decoration: none;
+      color: #dadada !important;
+    }
+  }
+}
+
+.fp-footer1{
+  width: 100%;
+  font-size: 14px;
+  margin-top: 16px;
+  display: block;
+  .block1{
+    text-align: left;
+    float: left;
+  }
+  a{
+    text-decoration: none;
+    color: #919191 !important;
+  }
+
+}
+
+// :host /deep/ textarea:focus {
+//   border-bottom: none;
+//  } 
+
+@media (max-width: 599px)  {
+  .containerUpdate {
+    width: 100%;
+    padding: 10px 12px;
+  }
+  .MblNoUpdate {
+    .inputField {
+      width: 100% !important;
+      line-height: 0px !important;
+    }
+  }
+  .form-inline {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    .fill-49 {
+      width: 100%;
+    }
+    .radio-group {
+      margin-bottom: 5px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      mat-radio-button{
+        margin-bottom: 5px !important;
+      }
+    }
+  }
+  app-date-picker {
+    display: flex;
+    flex-direction: column;
+    mat-select {
+      width: 100% !important;
+      margin-bottom: 28px !important;
+    }
+  }
+}

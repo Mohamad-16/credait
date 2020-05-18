@@ -1,0 +1,749 @@
+#msform {
+  width: 100%;
+  text-align: center;
+  position: relative;
+  font-family: 'Roboto', sans-serif !important;
+  section{
+    padding: 14px;
+  }
+}
+.availaBleFlag{
+  width: 46.7% !important;
+  margin: auto !important;
+}
+@media(min-width: 1025px) {
+  #msform section {
+    background: white;
+    border: 0 none;
+    border-radius: 3px;
+    //box-shadow: 0 0 15px 1px rgba(0, 0, 0, 0.1);
+    padding: 10px 12px;
+    box-sizing: border-box;
+    width: 80%;
+    margin: 0 10%;
+    height: 580px;
+  }
+}
+#msform section {
+  background: white;
+  border: 0 none;
+  border-radius: 3px;
+  height:630px;
+  .pastBtn{
+    //background: none;
+    border: none;
+    outline: none;
+    //position: fixed;
+    width: 90px;
+    &:focus{
+      outline: none !important;
+    }
+    i{
+      color: #989998;
+      font-size: 88px;
+      margin-top: -1px;
+    }
+  }
+  button{
+    font-size: 14px;
+    color: white;
+    height: 48px;
+    margin-right: 4px;
+    width: 14%;
+    border-radius: 2px;
+    i{
+      font-size: 24px;
+      color: white;
+    }
+  }
+  //position: absolute;
+}
+.innerBody{
+  width: 90%;
+  height: auto;
+  margin: 0 5%;
+}
+
+/*Hide all except first section*/
+#msform section:not(:first-of-type) {
+  display: none;
+}
+/*headings*/
+.fs-title {
+  font-size: 22px;
+  /* text-transform: uppercase; */
+  color: #3db54a;
+  margin-bottom: 35px;
+  font-weight: 500;
+}
+.fs-subtitle {
+  font-weight: normal;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+#progressbar li {
+  list-style-type: none;
+  color: #dadada;
+  text-transform: uppercase;
+  font-size: 12px;
+  width: 24.33%;
+  float: left;
+  position: relative;
+}
+#progressbar li.active{
+  color:#683091;
+  //counter-reset: step;
+}
+#progressbar li:before {
+  content: counter(step);
+  counter-increment: step;
+  width: 32px;
+  line-height: 32px;
+  display: block;
+  font-size: 18px;
+  color: #333;
+  background: white;
+  border-radius: 24px;
+  margin: 0 auto 5px auto;
+  border: 3px solid #dadada;
+  //z-index: 3; /*put it behind the numbers*/
+}
+/*progressbar connectors*/
+#progressbar li:after {
+  content: '';
+  width: 60%;
+  height: 2px;
+  background: #dadada;
+  position: absolute;
+  left: -30% !important;
+  top: 40%;
+}
+#progressbar li:first-child:after {
+  /*connector not needed before the first step*/
+  content: none;
+}
+/*marking active/completed steps green*/
+/*The number of the step and the connector before it = green*/
+#progressbar li.active:before,  #progressbar li.active:after{
+  background: #3fb64b;
+  border: 0.5px solid  #3fb64b;
+  color: white;
+}
+.newclass{
+  background: #dadada;
+  border: 0.5px solid  #3fb64b;
+  color: white;
+}
+
+mat-card{
+  background-color: #f7f7f7 !important;
+  border-radius: 13px;
+  border: 1px solid #bfbfbf;
+  color: #989998;
+  font-family: 'Roboto', sans-serif;
+}
+
+.Cardcontainer{
+ width: 100%;
+ padding: 4px;
+}
+
+
+@media (min-width: 1025px) {
+  .dream-credential{
+    width: 52% !important;
+    margin: 0 auto;
+  }
+  .arrow-right{
+    color: #989998;
+    font-size: 88px;
+    position: absolute;
+    right: 3%;
+    bottom: 2%;
+    left: 50%;
+  }
+  .arrow-left{
+    color: #989998;
+    left: 40%;
+    bottom: 2%;
+    cursor: pointer;
+    position: absolute;
+  }
+  .arrow-leftPast{
+    color: #989998;
+    left: 40%;
+    bottom: 2%;
+    cursor: pointer;
+    position: absolute;
+  }
+  .arrow-rightPast{
+    color: #989998;
+    font-size: 88px;
+    position: absolute;
+    right: 3%;
+    bottom: 2%;
+    left: 50%;
+  }
+  .arrow-leftSubmit{
+    color: #989998;
+    left: 40%;
+    bottom: 15%;
+    cursor: pointer;
+    position: absolute;
+  }
+  .arrow-rightSubmit{
+    color: #989998;
+    font-size: 88px;
+    position: absolute;
+    right: 3%;
+    bottom: 15%;
+    left: 50%;
+  }
+  .arrow-rightAvail{
+    color: #989998;
+    font-size: 88px;
+    position: absolute;
+    right: 3%;
+    bottom: 12%;
+    left: 45%;
+  }
+  #btn-right {
+    //color: #989998;
+    //font-size: 88px;
+    //position: absolute;
+    //right: 3%;
+    ///* top: 53%; */
+    //left: 50%;
+    //bottom: 14px;
+  }
+}
+
+
+.parentCredential{
+  height: auto;
+  width: 100%;
+  padding-bottom: 20px;
+}
+
+
+//
+.fp-one{
+  text-align: center;
+  width: 250px ;
+  .mbl-subtitle{
+    width: 88%;
+    margin: 0 auto;
+    font-size: 14px;
+    color: #67308f;
+    span{
+      color: #3db54a;
+    }
+  }
+  .fp-title{
+    color: #3db54a;
+    font-size: 20px;
+  }
+  .gt{
+    color: #3db54a;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  mat-input,button{
+    width: 100%;
+    margin-top: 14px;
+  }
+  .fp-footer{
+    font-size: 12px;
+    color: #dadada !important;
+    margin-top: 16px;
+    a{
+      text-decoration: none;
+      color: #dadada !important;
+    }
+  }
+}
+
+@media (min-width: 1025px)  {
+  /*progressbar*/
+  #progressbar {
+    width: 427px;
+    margin: 16px auto 20px;
+    overflow: hidden;
+    counter-reset: step;
+    position: relative;
+    top:15px;
+  }
+}
+@media (max-width: 1024px) {
+  /*progressbar*/
+  #progressbar {
+    width: 100%;
+  }
+  .availaBleFlag{
+    width: 90%;
+  }
+  #msform section {
+    width: 90% !important;
+    margin: auto !important;
+    button{
+      font-size: 14px !important;
+      color: white !important;
+      width: 27px;
+      height: 48px;
+      //margin-right: 4px;
+      min-width: 82px !important;
+      i{
+        font-size: 24px;
+        color: white;
+      }
+    }
+  }
+  #progressbar {
+    width: 427px;
+  }
+  .pastCredential mat-card {
+    width: 100% !important;
+  }
+  .block {
+    flex: 1 1 100% !important;
+    box-sizing: border-box;
+    -webkit-box-flex: 1;
+    max-width: 100%  !important;
+    width: 100%!important;
+  }
+  .dream-credential {
+    width: 90% !important;
+    margin: 0 auto !important;
+  }
+  .arrow-right{
+    color: #989998 !important;
+    font-size: 18px !important;
+    //position: fixed !important;
+    position: absolute !important;
+    bottom: 2%;
+    //left: 50%;
+  }
+  .arrow-left{
+    color: #989998 !important;
+    font-size: 18px !important;
+    //position: fixed !important;
+    position: absolute !important;
+    left: 40%;
+    bottom: 2%;
+  }
+  .arrow-leftSubmit{
+    color: #989998 !important;
+    font-size: 18px !important;
+    //position: fixed !important;
+    position: absolute !important;
+    left: 40%;
+    bottom: 15%;
+  }
+
+  .arrow-leftPast{
+    color: #989998;
+    left: 40%;
+    bottom: 2%;
+    cursor: pointer;
+    position: absolute;
+  }
+  .arrow-rightPast{
+    color: #989998;
+    font-size: 88px;
+    position: absolute;
+    right: 3%;
+    bottom: 2%;
+    left: 50%;
+  }
+  .arrow-rightSubmit{
+    color: #989998;
+    font-size: 88px;
+    position: absolute;
+    right: 3%;
+    bottom: 15%;
+    left: 50%;
+  }
+
+  .style {
+    font-size: 21px !important;
+    color: white !important;
+    width: 110px !important;
+    height: 48px !important;
+    margin-right: 4px !important;
+  }
+}
+@media (max-width: 959px) {
+  #msform section {
+    width: 100% !important;
+  }
+}
+@media (max-width: 768px) {
+
+  //.arrow-left {
+  //  font-size: 36px !important;
+  //}
+  .arrow-rightAvail{
+    color: #989998;
+    font-size: 88px;
+    position: absolute;
+    right: 3%;
+    bottom: 12%;
+    left: 45%;
+  }
+  .arrow-right {
+    color: #989998;
+    font-size: 11px !important;
+    position: absolute !important;
+    //top: -5px !important;
+    bottom: 6% !important;
+    left: 55% !important;
+  }
+  .arrow-leftSubmit{
+    color: #989998 !important;
+    font-size: 18px !important;
+    //position: fixed !important;
+    position: absolute !important;
+    left: 40%;
+    bottom: 2%;
+  }
+  .arrow-rightSubmit{
+    color: #989998;
+    font-size: 88px;
+    position: absolute;
+    right: 3%;
+    bottom: 2%;
+    left: 55%;
+  }
+  .arrow-leftPast{
+    color: #989998;
+    left: 35%;
+    bottom: -74%;
+    cursor: pointer;
+    position: absolute;
+  }
+  .arrow-rightPast{
+    color: #989998;
+    font-size: 88px;
+    position: absolute;
+    right: 3%;
+    bottom: -74%;
+    left: 55%;
+  }
+  .arrow-left {
+    color: #989998;
+    cursor: pointer;
+    font-size: 11px !important;
+    position: absolute !important;
+    bottom: 6% !important;
+    left: 35% !important;
+  }
+  #msform section .pastBtn{
+    border: none;
+    outline: none;
+    position: absolute !important;
+    i{
+      font-size: 55px !important;
+    }
+  }
+
+  #msform section {
+    width: 90% !important;
+    margin: auto !important;
+    button{
+      //width: 31px !important;
+      //height: 30px !important;
+      //font-size: 11px !important;
+      //min-width: 44px !important;
+      //position: absolute !important;
+      ///* right: -18px !important; */
+      //text-align: center !important;
+      //display: -webkit-box !important;
+      //display: -ms-flexbox !important;
+      //display: flex !important;
+      //-webkit-box-pack: center;
+      //-ms-flex-pack: center;
+      //justify-content: center;
+      //top: 8px !important;
+    }
+  }
+  #availFlagsComp .box img {
+    width: 40px;
+    top: 7px;
+  }
+  /*#msform section .pastBtn i {
+    font-size: 46px !important;
+    position: fixed;
+    right: 0;
+  }*/
+  .style {
+    font-size: 21px !important;
+    color: white;
+    width: 110px !important;
+    height: 48px;
+    margin-right: 4px;
+  }
+
+}
+@media (max-width: 599px) {
+  /*#progressbar {
+    width: 85%;
+  }*/
+  .availaBleFlag{
+    padding: 4px 0px !important;
+  }
+  .arrow-leftPast{
+    color: #989998;
+    left: 35%;
+    bottom: -55% !important;
+    cursor: pointer;
+    position: absolute;
+  }
+  .arrow-rightPast{
+    color: #989998;
+    font-size: 88px;
+    position: absolute;
+    right: 3%;
+    bottom: -56% !important;
+    left: 55%;
+  }
+  .style {
+    font-size: 21px !important;
+    color: white;
+    width: 110px !important;
+    height: 48px;
+    margin-right: 4px;
+  }
+  .arrow-rightAvail{
+    color: #989998;
+    font-size: 88px;
+    position: absolute;
+    right: 3%;
+    bottom: 12%;
+    left: 45%;
+  }
+  .arrow-left{
+    color: #989998;
+    cursor: pointer;
+    font-size: 88px !important;
+    position: absolute !important;
+    /* bottom: 2% !important; */
+    bottom: 24% !important;
+    left: 35% !important;
+  }
+  .arrow-right{
+    color: #989998;
+    font-size: 88px !important;
+    position: absolute !important;
+    //top: -4% !important;
+    //right: 0% !important;
+    bottom: 24% !important;
+    left: 55% !important;
+  }
+  .arrow-leftSubmit{
+    color: #989998 !important;
+    font-size: 18px !important;
+    //position: fixed !important;
+    position: absolute !important;
+    left: 35%;
+    bottom: -46%;
+  }
+  .arrow-rightSubmit{
+    color: #989998;
+    font-size: 88px;
+    position: absolute;
+    right: 3%;
+    bottom: -46%;
+    left: 55%;
+  }
+      #msform section .pastBtn{
+        //background: none;
+        border: none;
+        outline: none;
+        position: absolute !important;
+        //top: -2% !important;
+        //right: 0% !important;
+        bottom: 1px;
+        i{
+          font-size: 88px !important;
+        }
+      }
+  #msform section {
+    width: 90% !important;
+    margin: auto !important;
+    button{
+      font-size: 14px !important;
+      color: white !important;
+      //width: 27px;
+      //height: 48px;\
+      //margin-right: 4px;
+      min-width: 82px !important;
+      //position: absolute !important;
+      //top: 0% !important;
+      //right: 0% !important;
+      i{
+        font-size: 24px;
+        color: white;
+      }
+    }
+  }
+}
+@media (max-width: 480px) {
+  .arrow-left{
+    color: #989998;
+    cursor: pointer;
+    font-size: 88px !important;
+    position: absolute !important;
+    /* bottom: 2% !important; */
+    bottom: 24% !important;
+    left: 35% !important;
+  }
+  .arrow-right{
+    color: #989998;
+    font-size: 11px !important;
+    position: absolute !important;
+    //top: -4% !important;
+    //right: 0% !important;
+    bottom: 24% !important;
+    left: 55% !important;
+  }
+  .arrow-leftSubmit{
+    color: #989998 !important;
+    font-size: 18px !important;
+    //position: fixed !important;
+    position: absolute !important;
+    left: 35%;
+    bottom: -45%;
+  }
+  .arrow-rightSubmit{
+    color: #989998;
+    font-size: 88px;
+    position: absolute;
+    right: 3%;
+    bottom: -45%;
+    left: 55%;
+  }
+  .arrow-leftPast{
+    color: #989998;
+    left: 35%;
+    bottom: -61% !important;
+    cursor: pointer;
+    position: absolute;
+  }
+  .arrow-rightPast{
+    color: #989998;
+    font-size: 88px;
+    position: absolute;
+    bottom: -61% !important;
+    left: 55%;
+  }
+  #progressbar {
+    width: 338px;
+  }
+  #progressbar li:after {
+    width: 60.9%;
+    left: -29.7%;
+  }
+  .arrow-rightAvail{
+    color: #989998;
+    font-size: 88px;
+    position: absolute;
+    right: 3%;
+    bottom: -3% !important;
+    left: 45%;
+  }
+  button{
+    font-size: 15px !important;
+    width: 35px !important;
+    min-width: 60px;
+  }
+}
+@media (max-width: 375px) {
+  .arrow-right {
+    color: #989998;
+    font-size: 40px !important;
+    position: absolute !important;
+    //top: -2px !important;
+    //right: -12px !important;
+    bottom: 24% !important;
+    left:55% !important;
+  }
+  .arrow-left{
+    color: #989998;
+    cursor: pointer;
+    font-size: 88px !important;
+    position: absolute !important;
+    bottom: 24% !important;
+    left: 35% !important;
+  }
+  .arrow-rightAvail{
+    color: #989998;
+    font-size: 88px;
+    position: absolute;
+    right: 3%;
+    bottom: -3% !important;
+    left: 45%;
+
+  }
+
+  .arrow-leftSubmit{
+    color: #989998 !important;
+    font-size: 18px !important;
+    //position: fixed !important;
+    position: absolute !important;
+    left: 35%;
+    bottom: -50%;
+  }
+  .arrow-rightSubmit{
+    color: #989998;
+    font-size: 88px;
+    position: absolute;
+    bottom: -50%;
+    left: 55%;
+  }
+  .arrow-leftPast{
+    color: #989998;
+    left: 35%;
+    bottom: -65% !important;
+    cursor: pointer;
+    position: absolute;
+  }
+  .arrow-rightPast{
+    color: #989998;
+    font-size: 88px;
+    position: absolute;
+    right: 3%;
+    bottom: -65% !important;
+    left: 55%;
+  }
+  #msform section .pastBtn{
+    //background: none;
+    border: none;
+    outline: none;
+    position: absolute !important;
+    bottom: 1px;
+    //top: -1px !important;
+    //right: -5% !important;
+    //i{
+    //  font-size: 40px !important;
+    //}
+  }
+
+  #msform section {
+    width: 90% !important;
+    margin: auto !important;
+    button{
+      font-size: 11px !important;
+      width: 35px !important;
+      min-width: 60px !important;
+      color: white !important;
+    }
+  }
+
+
+}
+
+.isDisableArrow{
+  color: white !important;
+}

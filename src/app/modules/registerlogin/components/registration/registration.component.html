@@ -1,0 +1,71 @@
+<form class="containerX" auto-complete="off">
+  <p>Signup for Credait</p>
+  <div class="form-inline">
+    <mat-form-field class="fill-49 tt-Cap">
+      <mat-label>First Name</mat-label>
+      <input matInput name="first"  placeholder="First Name" (blur)="validateRegister(1)"
+        [(ngModel)]="user.name.firstName">
+      <!-- <mat-error align="start" *ngIf="errorMap.get('fName')!=null">{{errorMap.get('fName') }}</mat-error> -->
+    </mat-form-field>
+    <mat-form-field class="fill-49 tt-Cap">
+      <mat-label>Last Name</mat-label>
+      <input matInput id="test" name="last" placeholder="Last Name" (blur)="validateRegister(2)"
+      [(ngModel)]="user.name.lastName">
+      <!-- <mat-error align="start" *ngIf="errorMap.get('lName')!=null">{{errorMap.get('lName') }}</mat-error> -->
+    </mat-form-field>
+
+    <mat-form-field class="fill-100">
+      <mat-label>Your Mobile Number</mat-label>
+      <span matPrefix>+91 &nbsp;</span>
+      <input type="tel" name="mobile" [(ngModel)]="user.cntNo" OnlyNumber="true" (keyup)="isAlphabet($event)" placeholder="Your Mobile Number" matInput (blur)="validateRegister(4)">
+    </mat-form-field>
+     <!-- <section class="MblNo">
+      <input type="tel" style="width: 100% !important;" OnlyNumber="true" (keyup)="isAlphabet($event)" id="phone"
+        name="mobile" [(ngModel)]="user.cntNo" placeholder="Your Mobile Number" (blur)="validateRegister(4)">
+      <!-- <span align="start" style="font-size: 11px;"
+        *ngIf="errorMap.get('cntNo')!=null">{{errorMap.get('cntNo') }}</span> 
+    </section>  -->
+    <mat-form-field class="fill-100">
+      <mat-label>Your Email ID</mat-label>
+      <input matInput name="emailId" placeholder="Your Email ID" id="emailId" max-length="100"
+        [(ngModel)]="user.emailId" (blur)="validateRegister(10)">
+      <!-- <mat-error align="start" *ngIf="errorMap.get('email')!=null">{{errorMap.get('email') }}</mat-error> -->
+    </mat-form-field>
+
+    <mat-form-field class="fill-100">
+      <mat-label>Set a Password</mat-label>
+      <input matInput name="registerPassword" type="password" placeholder="Set a Password"
+        max-length="20" (blur)="validateRegister(5)" [(ngModel)]="user.password">
+      <!-- <mat-error align="start" *ngIf="errorMap.get('password')!=null">{{errorMap.get('password') }}</mat-error> -->
+    </mat-form-field>
+    <label class="">Date of Birth <span
+        mat-tooltip="Strictly for verification by your prospective employer and prevent fake profile creation.">
+        <i style="color:#683091;cursor: pointer;font-size: 12px;">(Why?)</i>
+      </span>
+    </label>
+    <section class="dob fill-100 matSelect">
+      <app-date-picker [setDate]="user.dob" (blur)="validateRegister(6)" (select)="onDateSelect($event)">
+      </app-date-picker>
+      <!-- <span class="dobErrMsg" *ngIf="errorMap.get('dob')!=null">{{errorMap.get('dob') }}</span> -->
+    </section>
+    <section class="radio-group">
+      <mat-radio-group style="width: 100%;display: flex;justify-content: space-between;" name="genderGroup"
+        [(ngModel)]="user.gender" (change)="isChangeGender($event)" (blur)="validateRegister(9)">
+        <mat-radio-button name="genderGroup" value="MALE" ngDefaultControl>Male</mat-radio-button>
+        <mat-radio-button name="genderGroup" value="FEMALE" ngDefaultControl>Female</mat-radio-button>
+        <mat-radio-button name="genderGroup" value="TRANSGENDER" ngDefaultControl>Transgender</mat-radio-button>
+      </mat-radio-group>
+      <!-- <span align="start" class="genderErrMsg"
+        *ngIf="errorMap.get('gender')!=null">{{errorMap.get('gender') }}</span> -->
+    </section>
+    <div class="disclimerTag"><span>By clicking 'Get Credaited' below, you accept to our <a target="_blank"
+          href="https://www.credait.com/credait-privacy-policy/">privacy policy</a> and <a target="_blank"
+          href="https://www.credait.com/credait-terms-conditions/">terms &amp; conditions</a>.</span></div>
+    <div class="button-container">
+      <button name="register" mat-raised-button color="primary" type="submit" (click)="registerUser()"
+        class="button-register button-text">Create Account for free</button>
+    </div>
+  </div>
+</form>
+
+<app-progress-spinner [spinnerStatus]="isBusy" ></app-progress-spinner>

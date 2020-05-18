@@ -1,0 +1,74 @@
+<div class="table-sec">
+
+<div><mat-icon (click)="goBack()" class="icon-font cursor-pointer">arrow_back</mat-icon></div>
+  <!-- <label>Filter By: </label> -->
+  <div class="filter-sec">
+    <!-- <mat-select [(ngModel)]="selectedVal" (selectionChange)="filterInvoiceList();" placeholder="Filter By">
+      <mat-option [value]="state.name" *ngFor="let state of filterVal" >
+        {{state.name}}
+      </mat-option>
+    </mat-select> -->
+
+    <mat-form-field>
+      <!-- <mat-label>Favorite food</mat-label> -->
+      <mat-select [(ngModel)]="selectedVal" (selectionChange)="filterInvoiceList();" placeholder="Filter By">
+        <mat-option [value]="state.name" *ngFor="let state of filterVal">
+          {{state.name}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+
+  <div class="table-wrapper">
+    <table>
+      <tr>
+        <th class="th-sec">S.No</th>
+        <th class="th-sec">Date of invoice</th>
+        <th class="th-sec">Account</th>
+        <th class="th-sec">Tokens Purchased</th>
+        <th class="th-sec">Action</th>
+
+      </tr>
+      <tr *ngFor="let item of paymentList;let i = index;">
+        <td class="td-sec">{{i+1+offset}}</td>
+        <td class="td-sec">
+          <div class="token-numtxt">{{item.createdDate | date: 'MMM d, y'}}</div>
+          <div style="font-size: 0.75em;">{{item.localtime | date:'shortTime'}}</div>
+        </td>
+        <td class="td-sec">{{item.accountName}}</td>
+        <td class="td-sec">
+          <div class="token-numtxt">{{item.token}} Tokens</div>
+          <div class="not-chargedtxt" *ngIf="item.isPromo == 1 && item.status == 'PAID'">PromoCode applied</div>
+        </td>
+        <td class="td-sec"><button class="dwn-btn" (click)="downloadInvoice(item.orderId)">Download Receipt</button></td>
+      </tr>
+    <tr [hidden]="paymentList['length'] > 0" class="no-record"><td colspan="5"><span>No records</span></td></tr>
+    </table>
+
+
+    <div [hidden]="paymentList['length'] == 0" class="paginations">
+      <!-- show <select (change)='page=1;initiallist();' [(ngModel)]='limit' class="pagelimit">
+        <option *ngFor='let item of pager.limits' [ngValue]=item>{{item}}</option>
+      </select>
+      <span>
+        showing of {{((page-1)*limit)+1}}-{{((page-1)*limit)+limit}}, {{paymentList['length']||'0'}} entries
+      </span> -->
+      <div *ngIf="pager.pages && pager.pages.length" class="page-container">
+        <a [ngClass]="{disabled:pager.currentPage === 1}" (click)="page=page-1;list(page);">Prev</a>
+        <a *ngFor="let page of pager.pages" [ngClass]="{active:pager.currentPage === page}"
+          (click)="list(page);">{{page}}</a>
+        <span [hidden]="pager.totalPages<=5">...</span>
+        <a [hidden]="pager.totalPages<=5" [ngClass]="{disabled:pager.currentPage === pager.totalPages}"
+          (click)="page=pager.totalPages;list(page);">{{pager.totalPages}}</a>
+        <a [ngClass]="{disabled:pager.currentPage === pager.totalPages}" (click)="page=page+1;list(page);">Next</a>
+      </div>
+    </div>
+
+  </div>
+
+
+</div>
+
+
+<app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>

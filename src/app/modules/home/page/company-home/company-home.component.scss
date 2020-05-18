@@ -1,0 +1,230 @@
+  .companyList .companyHeader mat-select {
+  margin-left: 0px;
+}
+.companyList .companyHeader i {
+  vertical-align: bottom;
+  color: #7c7c7c;
+  top: 0px;
+  right: -3px;
+}
+.companyList .companyHeader {
+  position: relative;
+}
+.companyList .comapnyListContainer {
+  top: 0px;
+  position: relative !important;
+}
+#btnDel {
+  i {
+    color: #7c7c7c;
+    position: relative;
+    top: -7px !important;
+    left: 0px;
+  }
+}
+.btn-icon {
+  position: relative;
+  i {
+    position: absolute ;
+    right: -3px ;
+    top: 0px ;
+  }
+}
+.companyHeader {
+  div {
+    width: 100%;
+    margin-right: 15px;
+    margin-top: 15px;
+    input {
+      width: 100%;
+    }
+  }
+  .searchField {
+    i {
+      position: absolute;
+      right: 27px;
+    }
+    input{
+      font-size: 15px !important;
+      height: 26px;
+    }
+  }
+}
+.companyDetail {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  flex-direction: row;
+  flex-wrap: wrap;
+  > .flexitem:first-child {
+    width: 40%;
+  }
+  > .flexitem:last-child {
+    width: 60%;
+  }
+}
+
+.company-buy-btn{
+  background-color: #57b54b;
+  border: 1px solid #57b54b;
+  font-size: 0.7em;
+  padding: 5px;
+  cursor: pointer;
+  color: #fff;
+  border-radius: 2px;
+}
+.company-buy-btn-sec{
+  text-align: right;
+  width: 100%;
+  margin-right: 65px;
+}
+.company-but-txt{
+  font-size: 0.75em;
+}
+.company-num-txt{
+  color: #57b54b;
+  font-size: 0.8em;
+  margin: 0px 5px 0px 0px;
+}
+
+@media (max-width: 599px) {
+  .companyList .companyHeader {
+    position: relative;
+    margin-top: 8px;
+    flex-direction: column;
+    > div {
+      width:100% !important;
+      margin-bottom:0px;
+    }
+  }
+  .companyHeader button {
+    padding: 0 !important;
+    margin-right: 0 !important;
+    bottom: 0 !important;
+    margin-top: 0 !important;
+    position: relative !important;
+  }
+  .rightMenu {
+    margin-top: initial !important;
+    position: relative !important;
+    top: -18px !important;
+  }
+}
+.companyHeader {
+  button {
+    padding: 0 10px;
+    margin-right: 15px;
+    bottom: -23px !important;
+  }
+}
+.companyList .companyHeader .rightMenu {
+  margin-top: initial !important;
+  position: relative;
+  top: 9px;
+}
+@media (max-width: 1024px)  {
+  .companyDetail {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    > .flexitem:first-child {
+      width: 100%;
+    }
+    > .flexitem:last-child {
+      width: 100%;
+      padding-bottom: 40px;
+      app-active-search{
+        width: 100% !important;
+      }
+    }
+  }
+  .felxSectionB {
+    padding: 0;
+    margin-top: 15px;
+  }
+}
+@media (max-width:690px) {
+  .companyHeader div {
+    margin-bottom: 10px !important;
+  }
+  mat-select{
+    margin-top: 16px !important;
+  }
+}
+  @media (max-width:375px) {
+  .companyHeader div {
+    margin-bottom: 10px !important;
+  }
+    .companyHeader > .flex-item > mat-input-container{
+      margin-top: 10px !important;
+      width: 88% !important;
+    }
+    .companyHeader > .flex-item > mat-select{
+      width: 88% !important;
+    }
+      //.companyHeader > .flex-item > mat-select
+      //{
+      //  width: 88% !important;
+      //  margin-top: 16px !important;
+      //  margin:auto !important;
+      //  margin-bottom: 10px !important;
+      //}
+  .company-buy-btn-sec{
+    margin-right: 10px;
+  }
+}
+/*
+@media (max-width:960px)  {
+  .mat-tab-header {
+    position: fixed !important;
+    top: 72px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 2;
+    background: #fff;
+  }
+  .mat-tab-body-wrapper {
+    top: 42px;
+  }
+}*/
+
+.srcInput{
+  width: 70%;
+  position: relative;
+  bottom: 34px;
+}
+.searchIcon{
+  font-size: 22px !important;
+  position: relative;
+  bottom: 18px;
+}
+::ng-deep  .mat-form-field-label {
+  /*change color of label*/
+  opacity: 0.7 !important;
+ }
+ ::ng-deep .mat-form-field-underline {
+  /*change color of underline*/
+opacity: 0.4 !important;  } 
+::ng-deep .mat-focused .mat-form-field-label {
+  /*change color of label*/
+  color: #3cb54b !important;
+ }
+
+ ::ng-deep .mat-focused .mat-form-field-underline {
+  /*change color of underline*/
+  background-color: #3cb54b !important;
+  height: 1px;
+} 
+
+::ng-deep.mat-form-field-ripple {
+ /*change color of underline when focused*/
+ background-color: #3cb54b !important;
+}
+.matBusCls{
+  font-size: 45px;
+  position: relative;
+  right: 15px;
+}
+.trClss{
+  display: flex;
+}

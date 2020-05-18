@@ -1,0 +1,122 @@
+//@Fcolorlight:#cdcccc;
+//@Fcolordark:#979797;
+//@BrandClrpurple:#a181b8;
+//@BradClrgreen:#3db44a;
+//@FontFamilylight:'Roboto-light';
+//@Fontfamilydark:'Roboto-regular';
+
+mat-toolbar{
+    background: white;
+    min-height: 72px !important;
+    padding-top: 6px !important;
+    border-bottom: 2px solid #683091;
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    top:0;
+    &::after {
+      content: "";
+      position: absolute;
+      width: 282px;
+      border-bottom: 2px solid #3cb54b;
+      left: 0;
+      bottom: -2px;
+    }
+   .inner-toolbar{
+     width: 89% ;
+     margin: auto !important;
+     display: flex;
+     justify-content: space-between !important;
+   }
+  }
+  .green-bor{
+    padding:0;
+    margin: 0;
+    width: 20%;
+    height: 2px;
+    background-color: #3cb54b;
+    display: inline-block;
+  }
+  .purple-bor{
+    padding: 0;
+    margin: 0 -4px 0 -4px;
+    display: inline-block;
+    width: 80%;
+    height: 2px;
+    background-color: #683091;
+  }
+  .brand-logo{
+     display: flex;
+     justify-content: space-between;
+    align-items: center;
+    img{
+      width: 100px;
+    }
+    .d-none {
+      display: none;
+    }
+    mat-icon {
+      color: #959595;
+      margin-right: 15px;
+    }
+  }
+  .app-toolbar-filler {
+    flex: 1 1 auto;
+  }
+  
+  @media (max-width: 960px) {
+    .maxW {
+      display: block !important;
+    }
+    .brand-logo {
+      img{
+        width: 84px;
+        margin-right: 15px;
+      }
+  
+      .d-none {
+        display: block;
+      }
+    }
+    mat-toolbar-row{
+      min-height: 62px !important;
+      max-width: 100% !important;
+    }
+  }
+  @media (min-width: 961px) {
+    .minW {
+      display: none;
+    }
+  }
+  @media (max-width: 599px) {
+    .Fpassword{
+      margin-left: inherit;
+      margin-top: inherit;
+      position: absolute;
+      bottom: 6px;
+      right: 15px;
+    }
+    mat-toolbar {
+      padding: 0 12px;
+      min-height: 64px;
+    }
+    mat-toolbar-row {
+      min-height: 60px !important;
+    }
+    .brand-logo img {
+      width: 70px;
+      margin-right: 0;
+    }
+    button.deskHide {
+      font-size: 14px;
+      margin: 0;
+      min-width: 78px;
+      line-height: 28px;
+      padding: 0;
+      border-radius: 3px;
+    }
+  
+  }
+  
+  

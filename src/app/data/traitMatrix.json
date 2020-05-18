@@ -1,0 +1,62 @@
+[
+  { "dec": 1,
+    "name": "Pragmatic"
+  },
+  { "dec": 2,
+    "name": "Compossionate"
+  },
+  { "dec": 3,
+    "name": "Tech Savvy"
+  },
+  { "dec": 1,
+    "name": "Voracious Reader"
+  },
+  { "dec": 1,
+    "name": "Listener"
+  },
+  { "dec": 2,
+    "name": "Intuitive"
+  },
+  { "dec": 3,
+    "name": "Articulate"
+  },
+  { "dec": 1,
+    "name": "Tolerant"
+  },
+  { "dec": 1,
+    "name": "Ethical"
+  },
+  { "dec": 2,
+    "name": "Logical"
+  },
+  { "dec": 3,
+    "name": "Details Oriented"
+  },
+  { "dec": 1,
+    "name": "Competitive"
+  },
+  { "dec": 1,
+    "name": "Persistent"
+  },
+  { "dec": 2,
+    "name": "Decisive"
+  },
+  { "dec": 3,
+    "name": "Friendly"
+  },
+  { "dec": 1,
+    "name": "Persuasive"
+  },
+  { "dec": 1,
+    "name": "Creative"
+  },
+  { "dec": 2,
+    "name": "Energetic"
+  },
+  { "dec": 3,
+    "name": "Inquisitive"
+  },
+  { "dec": 1,
+    "name": "Innovative"
+  }
+]

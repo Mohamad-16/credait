@@ -1,0 +1,52 @@
+
+.EditTrait{
+    width: 1000px;
+    text-align: center;
+    position: relative;
+    //padding: 24px;
+    .footer-btn {
+        width: 100%;
+        display: inline-block;
+        margin-top: 18px;
+        .btn1-msg {
+            display: inline-block;
+            button{
+                width: 250px;
+            }
+        }
+        .btn2-msg {
+            display: inline-block;
+            button{
+                width: 250px;
+            }
+        }
+    }
+    .closeBtn{
+        position: absolute;
+        right: 20px;
+        top: 0px;
+        z-index: 9999999 !important;
+        cursor: pointer;
+        i{
+          color: black;
+          font-size: 40px;
+        }
+    }
+}
+@media (max-width: 959px)  {
+    .EditTrait {
+        width: 100% !important;
+    }
+    .tm-main {
+        width: 100% !important;
+    }
+}
+.posR{
+    position: relative;
+    right: 10px;
+}
+.clsImg{
+    position: relative;
+    left: 20px;
+    width: 30px;
+}

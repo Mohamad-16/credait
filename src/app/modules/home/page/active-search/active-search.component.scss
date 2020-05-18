@@ -1,0 +1,123 @@
+.act {
+  width: 100%;
+  margin: 8px 0px;
+}
+.activeSearchMain .tableMain table .lastChildTR .secondSec {
+  line-height: 2px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: center;
+  background: #fbfbfb;
+  margin-bottom: 2px;
+  border-radius: 3px;
+  text-align: left;
+  .w-50per {
+    width: 50%;
+    text-overflow: ellipsis;
+  }
+  .hyp {
+    display: inline-block;
+    width: 5px;
+  }
+  .w-30per {
+    width: 80px;
+  }
+}
+
+.inputIcon {
+  position: relative;
+  span, mat-icon {
+    position: absolute;
+    right: 4px;
+    top: -3px;
+    color: #909090;
+    font-size: 23px;
+    font-weight: 100;
+  }
+}
+
+.material-icons {
+  color: #adadad;
+  font-size: 20px;
+}
+
+.displayN{
+  display: none;
+}
+
+.activeSearchMain .tableMain table .lastChildTR .secondSec span:last-child {
+  margin-right: 0;
+}
+@media (max-width:960px)  {
+  .mat-tab-body-wrapper {
+    top: inherit !important;
+  }
+  .mat-tab-header {
+    position: relative !important;
+    top: inherit !important;
+    left: inherit !important;
+    right: inherit !important;
+    width: inherit !important;
+    z-index: inherit !important;
+  }
+}
+
+@media (max-width: 599px) {
+  .firstSec{
+    padding: 0px !important;
+  }
+  .secondSec{
+    line-height: normal !important;
+    span{
+      font-size: 13px !important;
+    }
+}
+
+}
+@media (max-width: 420px) {
+  .firstSec{
+    padding: 0px !important;
+  }
+  .secondSec{
+    line-height: normal !important;
+    span{
+      font-size: 12px !important;
+    }
+  }
+  mat-select{
+    width: 100% !important;
+  }
+}
+@media (max-width: 768px) {
+  .firstSec{
+    padding: 0px !important;
+  }
+  .secondSec{
+    line-height: normal !important;
+    span{
+      font-size: 13px !important;
+    }
+  }
+
+}
+
+@media (max-width: 375px) {
+  .firstSec{
+    padding: 0px !important;
+  }
+  .secondSec{
+    line-height: normal !important;
+    span{
+      font-size: 11px !important;
+    }
+  }
+  mat-select{
+    width: 100% !important;
+  }
+}
+.padCls{
+  padding: 7px 13px 0px 15px;
+}

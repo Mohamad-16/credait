@@ -1,0 +1,26 @@
+h3 {
+  color: #989898;
+  font-size: 16px;
+  font-weight: 100;
+  line-height: 28px;
+}
+md-radio-group {
+  display: flex;
+  flex-direction: column;
+  md-radio-button {
+    color: #a7a7a7;
+    font-size: 13px;
+    font-weight: 100 !important;
+    .md-radio-label-content {
+      top: -5px;
+      position: relative;
+    }
+  }
+}
+.colCls{
+  display: flex;
+  flex-direction: column;
+}
+.text-center{
+  text-align: center;
+}

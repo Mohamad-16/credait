@@ -1,0 +1,17 @@
+<div class="EditFlag">
+     <span class="commonCloseBtn" (click)="dialogRef.close()">
+          <i class="fa fa-times-circle" aria-hidden="true">
+            <img class='closeIcon' src="../../../../../assets/images/download.png" alt="">
+          </i>
+  </span>
+<app-available-flag (validatorEmit)="isCheckLocation($event)"  [userProfile]="cloneProfile"></app-available-flag>
+<div class="footer-btn">
+    <div class="btn2-msg padCls">
+    <button mat-raised-button class="btn-2" (click)="dialogRef.close()">Cancel</button>
+    </div>
+    <div class="btn1-msg">
+    <button mat-raised-button color="primary" [disabled]="isLocation" (click)="update()">Update</button>
+    </div>
+</div>
+    </div>
+    <app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>

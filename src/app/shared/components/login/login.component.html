@@ -1,0 +1,24 @@
+<form>
+    <div class="loginTab">
+      <mat-form-field>
+        <mat-label>Mobile</mat-label>
+        <input matInput placeholder="Mobile" name="username" (keypress)="isCheckValid($event)" (keyup)="isCheckValid($event)" [(ngModel)]="userName" OnlyNumber="true">
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Password</mat-label>
+        <input matInput  type="password" placeholder="Password" name="password" (keyup)="processKeyUp($event)" [(ngModel)]="password">
+        <a class="mobileotp">Forgot Password?</a>
+      </mat-form-field>
+      <!-- <md-input placeholder="Mobile" name="username" (keypress)="isCheckValid($event)" (keyup)="isCheckValid($event)" [(ngModel)]="userName" OnlyNumber="true">
+        <mat-hint align="start" *ngIf="errorMap.get('userName')!=null">{{errorMap.get('userName') }}</mat-hint>
+      </md-input> -->
+      <!-- <md-input-container style="position: relative"> -->
+          <!--<mat-hint align="start" *ngIf="errorMap.get('passwordLogin')!=null">{{errorMap.get('passwordLogin') }}</mat-hint>-->
+      <!-- </md-input-container> -->
+    
+      <button mat-raised-button color="primary"  type="submit" (click)="login()">Sign In</button>
+    </div>
+    </form>
+    <app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>
+    
+    

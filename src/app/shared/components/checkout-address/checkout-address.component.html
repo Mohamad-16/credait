@@ -1,0 +1,90 @@
+<form class="containerUpdate" [formGroup]="billingRegisterForm">
+    <span class="commonCloseBtn" (click)="done()">
+        <i class="fa fa-times-circle" aria-hidden="true"></i>
+    </span>
+      
+
+  <p>Billing Address</p>
+  
+  <br>
+  <div class="form-inline" >
+    <div>
+      <mat-form-field class="example-full-width">
+        <input matInput class="fill-49" placeholder="Name" [(ngModel)]="userName" name="userName"  formControlName="userName">
+      </mat-form-field>
+    <!-- <md-input class="fill-49" placeholder="Name" [(ngModel)]="userName" name="userName"  formControlName="userName">
+    </md-input> -->
+
+    <mat-form-field class="example-full-width">
+      <input matInput class="fill-49" placeholder="Mobile Number" [(ngModel)]="userMobileNumber" name="userMobileNumber"  formControlName="userMobileNumber">
+    </mat-form-field>
+    
+    <!-- <md-input class="fill-49" placeholder="Mobile Number" [(ngModel)]="userMobileNumber" name="userMobileNumber"  formControlName="userMobileNumber">
+    </md-input> -->
+  </div>
+
+  <div>
+    <mat-form-field class="example-full-width">
+      <textarea matInput class="full-width" placeholder="Address Line 1" [(ngModel)]="userAddress1" name="userAddress1"  formControlName="userAddress1"></textarea>
+    </mat-form-field>
+
+      <!-- <md-textarea   class="full-width" placeholder="Address Line 1" [(ngModel)]="userAddress1" name="userAddress1"  formControlName="userAddress1"></md-textarea> -->
+  </div>
+
+  <div>
+    <mat-form-field class="example-full-width">
+      <textarea matInput class="full-width" placeholder="Address Line 2" [(ngModel)]="userAddress2" name="userAddress2"  formControlName="userAddress2"></textarea>
+    </mat-form-field>
+      <!-- <md-textarea   class="full-width" placeholder="Address Line 2" [(ngModel)]="userAddress2" name="userAddress2"  formControlName="userAddress2"></md-textarea> -->
+  </div>
+
+  <div>
+    <!-- <md-input class="fill-49" placeholder="Country" [(ngModel)]="userCountry" name="userCountry"  formControlName="userCountry" [readonly]="true">
+      </md-input> -->
+
+      <mat-form-field class="example-full-width">
+        <input matInput class="fill-49" placeholder="Country" [(ngModel)]="userCountry" name="userCountry"  formControlName="userCountry" [readonly]="true">
+      </mat-form-field>
+
+      <mat-select mdInput ng-model="selectedState" class="fill-49" placeholder="State" formControlName="userState">
+        <mat-option [value]="user.name" *ngFor="let user of stateAry">{{ user.name }}</mat-option>
+      </mat-select>
+
+  </div>
+  <div>
+    <mat-form-field class="example-full-width">
+      <input matInput class="fill-49" placeholder="City" [(ngModel)]="userCity" name="userCity"  formControlName="userCity">
+    </mat-form-field>
+
+      <!-- <md-input class="fill-49" placeholder="City" [(ngModel)]="userCity" name="userCity"  formControlName="userCity">
+        </md-input> -->
+        <mat-form-field class="example-full-width">
+          <input matInput class="fill-49" placeholder="Pincode" [(ngModel)]="userPincode" name="userPincode"  formControlName="userPincode">
+        </mat-form-field>
+        
+        <!-- <md-input class="fill-49" placeholder="Pincode" [(ngModel)]="userPincode" name="userPincode"  formControlName="userPincode">
+      </md-input> -->
+         
+  </div>
+  <mat-form-field class="example-full-width">
+    <input matInput class="full-width" placeholder="GST Number" [(ngModel)]="userGstNumber" name="userGstNumber"  formControlName="userGstNumber">
+  </mat-form-field>
+
+  <!-- <md-input style="margin-bottom: 0px;" class="full-width" placeholder="GST Number" [(ngModel)]="userGstNumber" name="userGstNumber"  formControlName="userGstNumber">
+  </md-input> -->
+  <div class="note-msg">NOTE: Edit 'Name' field above with company name if entering GST Number.</div>
+  <div>
+     
+  </div>
+  <div class="checkbox-sec">
+      <mat-checkbox [checked]="isChecked" (change)="useProfileAddress($event)"></mat-checkbox>
+    <span class="checkbox-txt">Use your profile address as billing address</span>
+  </div>
+   
+    <div class="button-container">
+      <button  mat-raised-button color="primary"  type="submit" (click)="addBillingAddress()" class="button-register button-text">Save</button>
+    </div>
+
+
+  </div>
+</form>

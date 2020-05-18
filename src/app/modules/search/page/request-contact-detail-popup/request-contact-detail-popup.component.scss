@@ -1,0 +1,33 @@
+p {
+  color: #989898;
+  font-size: 15px;
+}
+.btn-green {
+  background: #00cb42;
+  color: #fff;
+}
+md-dialog-container {
+  overflow: inherit !important;
+}
+
+ng2-datepicker{
+  input[type=text]:disabled {
+    background: white;
+  }
+}
+
+// adding close button for popup
+.flex-container{
+  position: relative;
+  .closeBtn{
+    position: absolute;
+    right: -20px;
+    top: -20px;
+    z-index: 9999999 !important;
+    cursor: pointer;
+    i{
+      color: black;
+      font-size: 40px;
+    }
+  }
+}

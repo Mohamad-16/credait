@@ -1,0 +1,136 @@
+<div class="preciseFilterContainer">
+  <div class="preciseFilterBrand">
+    <span>Precise Filter</span>
+  </div>
+  <table>
+    <tr>
+      <td class="ageCont">
+        Age :
+
+        <mat-form-field class="ageWidth">
+          <input matInput class="age-input"  OnlyNumber="true" [maxlength]="3"  placeholder="From" name="ageFrom" [(ngModel)]="searchParams.ageRange.from">
+        </mat-form-field>
+
+        -
+
+        <mat-form-field class="ageWidth toInput">
+          <input matInput class="age-input"  OnlyNumber="true" [maxlength]="3" placeholder="To" name="ageTo" [(ngModel)]="searchParams.ageRange.to">
+        </mat-form-field>
+
+        <!-- <md-input class="age-input"  OnlyNumber="true" [maxlength]="3"  placeholder="From" name="ageFrom" [(ngModel)]="searchParams.ageRange.from"></md-input> -->
+         
+        <!-- <md-input class="age-input"  OnlyNumber="true" [maxlength]="3" placeholder="To" name="ageTo" [(ngModel)]="searchParams.ageRange.to"></md-input> -->
+      </td>
+      <td class="genderCont">
+        <div class="flex-j">
+          <div>
+            <label style="margin-right: 8px"> Gender :</label>
+          </div>
+          <div style="display: flex;justify-content: space-between;width: 62%;margin-left: 26px;">
+            <mat-checkbox value="MALE" name="gender" [checked]="false" [(ngModel)]="genderMale">Male</mat-checkbox>
+            <mat-checkbox  value="FEMALE" name="gender" [checked]="false" [(ngModel)]="genderFemale">Female</mat-checkbox>
+            <mat-checkbox style="margin-bottom:16px;" value="TRANSGENDER" name="gender" [checked]="false" [(ngModel)]="genderTrans">Transgender</mat-checkbox>
+          </div>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2">
+        Availablity Flags
+        <br>
+        <div class="flagTblGrp">
+        <div class="flagInlineTbl">
+          <span>Full Time</span>
+          <br>
+          <div class="flagCheckBox">
+            <mat-checkbox name="ftF" [(ngModel)]="fultimeImmidiate">
+              <img src="assets/flag_new/F-Green.png" alt="">
+            </mat-checkbox>
+            <mat-checkbox name="ftFL" [(ngModel)]="fultimeAvailable">
+              <img src="assets/flag_new/F-Yellow.png" alt="">
+            </mat-checkbox>
+          </div>
+        </div>
+        <div class="flagInlineTbl">
+            <span>Part Time / Internship</span>
+            <br>
+          <div class="flagCheckBox">
+            <mat-checkbox [(ngModel)]="partTimeImmidiate">
+              <img src="assets/flag_new/P-Green.png" alt="">
+            </mat-checkbox>
+            <mat-checkbox [(ngModel)]="partTimeAvailable"> 
+              <img src="assets/flag_new/P-Yellow.png" alt="">
+            </mat-checkbox>
+          </div>
+        </div>
+        <div class="flagInlineTbl">
+          <span>Freelance</span>
+          <br>
+          <div class="flagCheckBox">
+            <mat-checkbox [(ngModel)]="freelanceImmidiate">
+              <img src="assets/flag_new/FL-Green.png" alt="">
+            </mat-checkbox>
+            <mat-checkbox [(ngModel)]="freelanceAvailable">
+              <img src="assets/flag_new/FL-Yellow.png" alt="">
+            </mat-checkbox>
+          </div>
+        </div>
+        </div>
+        <br>
+        <div class="flagInti">
+          <div>
+          <img src="assets/images/flag.png" alt="">
+          <span>Available within 2 weeks</span>
+          </div>
+          <div>
+          <img src="assets/images/flag-copy.png" alt="">
+          <span>Available after 2 weeks</span></div>
+        </div>
+      </td>
+    </tr>
+    <tr class="spaceBtn">
+      <td colspan="2">
+        <div class="p-3px sortBy">
+          <div class="w-30per"><label>Level</label></div>
+          <div class="w-60per" style="margin-left: 20px">
+            <mat-radio-group name="experience" [(ngModel)]="searchParams.experienceLevel">
+              <mat-radio-button color="primary" name="experience" value="FRESHER" >Fresher<br><span class="exp-legend">(Less than 1 year work experience)</span></mat-radio-button>
+              <mat-radio-button color="primary" name="experience" value="EXPERIENCED" >Experienced<br><span  class="exp-legend">(More than 1 year work experience)</span></mat-radio-button>
+              <mat-radio-button style="margin-bottom:16px;" color="primary" name="experience" value="BOTH" >Both</mat-radio-button>
+            </mat-radio-group>
+          </div>
+        </div>
+      </td>
+    </tr>
+    <tr class="spaceBtn">
+        <td colspan="2">
+          <div class="sortBy p-3px">
+          <div class="w-30per">
+            <label>Prioritize by</label>
+          </div>
+          <div class="w-60per" style="margin-left: 20px">
+            <mat-radio-group name="prioritizeBy" [(ngModel)]="searchParams.prioritizeBy" style="display: flex;">
+              <mat-radio-button color="primary" name="prioritizeBy" value="PAST">Career Credentials</mat-radio-button>
+              <mat-radio-button color="primary" name="prioritizeBy" value="FUTURE">Alternate Career Preference</mat-radio-button>
+            </mat-radio-group>
+          </div>
+          </div>
+        </td>
+    </tr>
+    <tr class="spaceBtn">
+      <td colspan="2">
+        <div class="sortBy p-3px">
+        <div class="w-30per">
+          <label>Sort search results by</label>
+        </div>
+        <div  class="w-60per" style="margin-left: 20px">
+          <mat-radio-group name="sortResultsBy" [(ngModel)]="searchParams.sortResultsBy">
+            <mat-radio-button color="primary" name="sortResultsBy" value="CREDENTIALS">Credentials</mat-radio-button>
+            <mat-radio-button color="primary" name="sortResultsBy" value="TRAITS">Traits</mat-radio-button>
+          </mat-radio-group>
+        </div>
+        </div>
+      </td>
+    </tr>
+  </table>
+</div>

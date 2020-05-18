@@ -1,0 +1,48 @@
+<div class="mainCard">
+  <div class="panelHead editIconHome">
+    <label>Company Details</label>
+    <!-- <i class="fa fa-pencil-square-o" aria-hidden="true" *ngIf="company && company.owner"  (click)="CompanyEdit()"></i> -->
+    <mat-icon class="falg-edit pointer" (click)="CompanyEdit()">edit</mat-icon>
+  </div>
+  <div class="panelContainer" >
+    <table *ngIf="company" >
+      <tr>
+        <td class="capitalize">
+          {{company.companyName}}
+        </td>
+        <td>{{company.noOfEmployee}}</td>
+      </tr>
+      <tr>
+        <p style="color:#683091 !important ;">
+          Each Search token, when activated. is valid for 24 hours or 20 searches per day - whichever is earlier
+        </p>
+      </tr>
+      <tr>
+        <td *ngIf="company?.tokenTime" style="color: #3cb54b !important;">Your Token - Expiry Date & Time :</td>
+        <td *ngIf="company?.tokenTime" style="color: #3cb54b !important;">{{company?.tokenTime | date:'medium'}}</td>
+      </tr>
+      <tr>
+        <td>{{company.website}}</td>
+        <td style="display: block !important;text-align: right;">{{company.emailId}}</td>
+      </tr>
+      <tr>
+        <td *ngIf="company.gstnumber">GST Number: {{company?.gstnumber}}</td>
+        <td *ngIf="!company.gstnumber"></td>
+        <td *ngIf="company.mbNo && company.cntNo">{{company?.mbNo}}</td>
+      </tr>
+      <tr>
+        <td *ngIf="company.address">{{company?.address}}</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td colspan="2" class="location-col">
+          <div class="flagLocation" *ngIf="company.locations && (0 < company.locations.length)">
+            <p ><i class="fa fa-map-marker" aria-hidden="true"></i>
+              <span class="capitalize" *ngFor="let location of company.locations; let i = index" >{{location}}<span *ngIf="i < company.locations.length-1" >,&nbsp;</span></span>  
+            </p>
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>

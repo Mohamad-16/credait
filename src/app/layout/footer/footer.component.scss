@@ -1,21 +1,39 @@
 .link {
-a{
-  color: #989998;
-  font-size: 13px;
-  font-weight: 400;
-  text-decoration: none;
-}
-
-}
-.dot {
-  height: 4px;
-  width: 4px;
-  background-color: #989998;
-  border-radius: 100%;
-  margin-top: 8px;
-}
-
-.border-top {
-  border-top: 1px solid #dadada;
-  padding: 6px;
-}
+    a{
+      color: #989998;
+      font-size: 13px;
+      font-weight: 400;
+      text-decoration: none;
+    }
+    
+    }
+    .dot {
+      height: 4px;
+      width: 4px;
+      background-color: #989998;
+      border-radius: 100%;
+      margin-top: 8px;
+    }
+    
+    .border-top {
+      border-top: 1px solid #dadada;
+      padding: 6px;
+    }
+    //prem footer at the bottom always
+    footer{
+      display: flex;
+      -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+      -ms-flex-direction: row;
+      flex-direction: row;
+      -ms-flex-pack: end;
+      justify-content: flex-end;
+      width: 100%;
+      border-top: 1px solid #dadada;
+      position: fixed;
+      bottom: 0;
+      height: 6vh !important;
+      background: white;
+      z-index: 3;
+      padding: 0 15px;
+    }

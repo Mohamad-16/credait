@@ -1,0 +1,10 @@
+
+    <mat-select name="monthSelect" placeholder="Month" id="month" [(ngModel)]="selectedMonth">
+      <mat-option *ngFor="let month of months" [value]="month">{{month}}</mat-option>
+    </mat-select>
+    <mat-select name="daySelect" id="date" placeholder="Day" [(ngModel)]="selectedDay">
+      <mat-option *ngFor="let day of days" [value]="day">{{day}}</mat-option>
+    </mat-select>
+    <mat-select name="yearSelect" id="year" placeholder="Year" [(ngModel)]="selectedYear">
+      <mat-option *ngFor="let year of years" [value]="year">{{year}}</mat-option>
+    </mat-select>

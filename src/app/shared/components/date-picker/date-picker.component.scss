@@ -1,0 +1,117 @@
+.dobErrMsg{
+    position: absolute;
+    top: 66%;
+    left: 0%;
+    font-size: 12px;
+    color: red;
+}
+.dob{
+    display: inline-block;
+    padding: 4px;
+}
+.dobmonth{
+    display: inline-block;
+    color: #3d3b3b !important;
+    select{
+        background-color: white !important;
+        border: none;
+        height: 32px !important;
+        border-bottom: 1px solid #dadada;
+        width: 100%;
+        color: #989898 !important;
+        outline:none;
+        &:focus{
+            border-bottom: 2px solid #3db54a;
+        }
+    }
+    option{
+        background-color: white !important;
+        //height: 1em !important;
+        padding: 4px 4px 4px 4px;
+
+    }
+}
+.dobday{
+    display: inline-block;
+    //color: #3d3b3b !important;
+    select{
+        background-color: white !important;
+        border: none;
+        height: 32px !important;
+        border-bottom: 1px solid #dadada;
+        width: 100%;
+        color: #989898 !important;
+        outline:none;
+        &:focus{
+            border-bottom: 2px solid #3db54a;
+        }
+    }
+    option{
+        background-color: white !important;
+        //height: 1em !important;
+        padding: 4px 4px 4px 4px;
+
+    }
+}
+.dobyear{
+    display: inline-block;
+    //color: #3d3b3b !important;
+    select{
+        background-color: white !important;
+        border: none;
+        height: 32px !important;
+        border-bottom: 1px solid #dadada;
+        color: #989898 !important;
+        width: 100%;
+        outline:none;
+        &:focus{
+            border-bottom: 2px solid #3db54a;
+        }
+    }
+    option{
+        background-color: white !important;
+        //height: 1em !important;
+        padding: 4px 4px 4px 4px;
+        max-height: 100px !important;
+        overflow-y: auto;
+
+    }
+
+}
+
+.fill-30{
+    width: 30%;
+}
+.fill-49{
+    width: 49%;
+}
+.fill-100{
+    width:100%;
+}
+.fill-70{
+    width: 70%;
+}
+.fill-28{
+    width: 28% !important;
+}
+select{
+    background-color: white !important;
+    border: none;
+    height: 32px !important;
+    border-bottom: 1px solid #dadada;
+    width: 100%;
+    color: #989898 !important;
+    outline:none;
+    &:focus{
+        border-bottom: 2px solid #3db54a;
+    }
+}
+option{
+    background-color: white !important;
+    //height: 1em !important;
+    padding: 4px 4px 4px 4px;
+
+}
+mat-select{
+    width: 33% ;
+}
