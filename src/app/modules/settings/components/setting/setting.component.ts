@@ -20,6 +20,7 @@ import {CredaitInboxSerivces} from "src/app/data/service/credait-inbox-service";
 import {ErrorshowService} from "src/app/data/service/error_show.service";
 import {userInfo} from "os";
 import { DeactivateReasonPopupComponent } from '../deactivate-reason-popup/deactivate-reason-popup.component';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-setting',
@@ -53,8 +54,9 @@ export class SettingComponent{
               public vcr: ViewContainerRef,
               public dialogRef: MatDialogRef<DeactivateReasonPopupComponent>,
               private userServices : UserServices,
-              //private translate: TranslateService,
+              //private translate: TranslateService,s
               //private router: UIRouter,
+              private router:Router,
               private companyService: CompanyServices,
               private dialogsService: ConfirmDialogService,
               private credaitInboxServices : CredaitInboxSerivces,
@@ -313,7 +315,7 @@ export class SettingComponent{
 
   }
   goBack(){
-    
+    this.router.navigate(['/home']);
   }
 }
 

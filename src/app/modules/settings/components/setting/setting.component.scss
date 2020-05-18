@@ -201,8 +201,8 @@ mat-slide-toggle.mat-checked:not(.mat-disabled) .mat-slide-toggle-bar{
 .padCls{
   padding: 0px 100px 0px 100px;
 }
-posCls{
+.posCls{
   position: relative;
-  top: 50px;
-  left: 20px;
+  top: 60px !important;
+  left: 30px !important;
 }
