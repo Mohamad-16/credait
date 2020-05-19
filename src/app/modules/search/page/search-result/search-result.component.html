@@ -3,9 +3,9 @@
 
 <div class="breadCrumb" *ngIf="!isNewSearch">
     <div>
-        <a uiSref="app.CredaitHome.profilePage">Home</a>
+        <a routerLink="/home">Home</a>
         <span>/</span>
-    <a uiSref="app.SearchResultComponent">Search Results</a>
+    <a>Search Results</a>
     </div>
 </div>
 
@@ -90,11 +90,14 @@
                                 <ul class="list-inline" style="display: flex; position: relative; left: 6px;">
                                     <li  style="display: flex; align-items: flex-end;">
                                         <label style="position: relative; top: -2px; left: -5px;">From</label>
-                                        <md-input name="fromAge" OnlyNumber="true" [maxlength]="3" style="width: 30px" [(ngModel)]="searchRequestResult.searchData.ageRange.from"></md-input>
+                                        <!-- <input matInput flex="100" class="location" id="location" style="font-size: 15px;"
+          [(ngModel)]="city" placeholder="Ex : Mumbai" (keyup)="isEnter($event)"
+          (setAddress) = "getAddress($event)"> -->
+                                        <input matInput name="fromAge" OnlyNumber="true" [maxlength]="3" style="width: 30px" [(ngModel)]="searchRequestResult.searchData.ageRange.from">
                                     </li>
                                     <li  style="display: flex; align-items: flex-end;">
                                         <label style="position: relative; top: -2px; left: -5px;">To</label>
-                                        <md-input name="fromAge" OnlyNumber="true" [maxlength]="3" style="width: 30px" [(ngModel)]="searchRequestResult.searchData.ageRange.to"></md-input>
+                                        <input matInput name="fromAge" OnlyNumber="true" [maxlength]="3" style="width: 30px" [(ngModel)]="searchRequestResult.searchData.ageRange.to">
                                     </li>
                                 </ul>
                             </li>

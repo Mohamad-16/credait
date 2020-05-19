@@ -19,6 +19,7 @@ import {ifTrue} from "codelyzer/util/function";
 import { PreciseFilterComponent } from '../../components/precise-filter/precise-filter.component';
 import { StandardSearchComponent } from '../../components/standard-search/standard-search.component';
 import { AssignHRComponent } from '../assign-hr/assign-hr.component';
+import { Router } from '@angular/router';
 // import {validate} from "codelyzer/walkerFactory/walkerFn";
 declare var $:any;
 @Component({
@@ -57,6 +58,7 @@ export class SearchCandidateComponent implements OnInit,OnDestroy {
   dialogRef: MatDialogRef<AssignHRComponent>;
 
   constructor(
+    private router:Router,
     //private trans: Transition,
     public ErrorshowService:ErrorshowService,
     public dialog: MatDialog,
@@ -288,6 +290,7 @@ export class SearchCandidateComponent implements OnInit,OnDestroy {
       App.searchResultData = JSON.stringify(rootSearchRequest);
       App.isCredential=rootSearchRequest.searchData.prioritizeBy;
       App.isNewSearch=this.isNewSearchValue;
+      this.router.navigate(['/search/result'])
       //this.router.stateService.go('app.SearchResultComponent');
     }else {
       if(!this.searchParams.searchForId || this.searchParams.searchForId == ''){
@@ -308,7 +311,7 @@ export class SearchCandidateComponent implements OnInit,OnDestroy {
 
       if(this.searchParams.credentials.talents.length > 0 && this.searchParams.searchForId && this.searchParams.searchName && !this.searchParams.searchToken){
         this.snackBar.open("Please buy a search token or activate a purchased token.", null, {duration: snakBarTimeOut});
-        //this result btn click not set the search token that time call the popup fun in standard search compenent page 
+        //this result btn click not set the search token that time call the popup fun in standard search compenent page
         this.standardSearch.OnClosed()
       }
       // this.standardSearch.isCheckValidation();
@@ -319,7 +322,7 @@ export class SearchCandidateComponent implements OnInit,OnDestroy {
   }
 
   assignAndCompleteSearch(recruiter: any){
-  
+
     if(this.searchParams.searchForId && this.searchParams.searchName  ){
       if(this.searchParams.recruiterDetails ){
         this.searchParams.recruiterDetails = [];

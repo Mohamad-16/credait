@@ -19,6 +19,7 @@ import {MatProgressBarModule} from '@angular/material/progress-bar';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatRippleModule } from '@angular/material/core';
+import {  MatDialog, MatDialogConfig, MatDialogRef } from '@angular/material/dialog'
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SearchServices } from 'src/app/data/service/search.services';
 
@@ -43,10 +44,11 @@ import { SearchServices } from 'src/app/data/service/search.services';
     FlexLayoutModule,
     ApplicationCommonModule,
     AngularMaterialModule,MatFormFieldModule,
-    MatInputModule,MatRippleModule,FormsModule,ReactiveFormsModule
+    MatInputModule,MatRippleModule,FormsModule,ReactiveFormsModule,
   ],
   exports:[MatFormFieldModule,
-    MatInputModule,MatRippleModule],
-    providers:[SearchServices]
+    MatInputModule,MatRippleModule
+  ],
+  providers:[{provide: MatDialogRef, useValue: {}}]
 })
 export class SearchModule { }

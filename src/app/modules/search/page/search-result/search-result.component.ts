@@ -10,6 +10,7 @@ import { MESSAGES, snakBarTimeOut } from 'src/app/app.constants';
 import { Utils } from 'src/app/utils/Utils';
 import { App } from 'src/app/app.common'
 import { SharedNavigate} from 'src/app/data/service/sharedNavigate.service';
+// import { MatButtonModule } from '@angular/material/button'
 import { MatDialog, MatDialogConfig, MatDialogRef } from '@angular/material/dialog';
 import { AvailabilityType } from 'src/app/data/service/DTOs/common';
 import { DatePipe } from '@angular/common';
@@ -22,9 +23,7 @@ import { RequestContactDetailPopupComponent } from '../request-contact-detail-po
 @Component({
     selector: 'app-search-result',
     templateUrl: './search-result.component.html',
-    //styleUrls: ['./search-result.component.scss', '../../../assets/bootstrap/bootstrap.css', '../../../assets/base/wave3.scss']
-    styleUrls: ['./search-result.component.scss']
-
+    styleUrls: ['./search-result.component.scss', '../../../../../assets/base/bootstrap.css']
 })
 export class SearchResultComponent implements OnInit,OnDestroy {
 
@@ -109,31 +108,6 @@ export class SearchResultComponent implements OnInit,OnDestroy {
         this.setGenderFlag(v, this.searchRequestResult.searchData.searchGender, 'TRANSGENDER');
     }
 
-    ngOnInit() {
-
-        jQuery('#preciseFilter').on('click', function () {
-            jQuery('.showFilter').slideToggle();
-            // if(   jQuery('.showFilter').slideToggle())
-
-        });
-
-        document.getElementById("search-static-notifi").innerHTML+= "Do not press the browser ‘back’ button. Your search results will be lost."
-        var element = document.getElementById("search-static-notifi");
-        element.classList.add("search-static-notifi");
-        
-        // let IsScroll = $('#my_div1').hasScrollBar();
-
-
-    }
-
-
-    ngOnDestroy() {
-        document.getElementById("search-static-notifi").innerHTML = ""
-        var element = document.getElementById("search-static-notifi");
-        element.classList.remove("search-static-notifi");
-      }
-
-
     constructor(
         //private trans: Transition,
         private dialogsService: ConfirmDialogService,
@@ -153,7 +127,7 @@ export class SearchResultComponent implements OnInit,OnDestroy {
             this.searchRequestResult = JSON.parse(App.searchResultData);
             this.searchStatus = this.searchRequestResult.searchData.status;
             // this.searchRequestResult.searchData.status='';
-            if( this.searchRequestResult.searchData.dreamJob && ( 
+            if( this.searchRequestResult.searchData.dreamJob && (
                 (this.searchRequestResult.searchData.dreamJob.passionateWork && this.searchRequestResult.searchData.dreamJob.passionateWork.length > 0)
                 || (this.searchRequestResult.searchData.dreamJob.passionateSubject && this.searchRequestResult.searchData.dreamJob.passionateSubject.length > 0)
                 || (this.searchRequestResult.searchData.dreamJob.socialIssues && this.searchRequestResult.searchData.dreamJob.socialIssues.length > 0))) {
@@ -168,7 +142,7 @@ export class SearchResultComponent implements OnInit,OnDestroy {
         }else {
             this.isNewSearch = false;
         }
-       
+
         if (!App.searchId) { //New search
             this.searchRequestResult.isNewCreatedSearch = true;
             this.searchRequestResult.isAnyChangeinOldSearch = false;
@@ -203,6 +177,31 @@ export class SearchResultComponent implements OnInit,OnDestroy {
         //     }
         // })(jQuery);
     }
+
+    ngOnInit() {
+
+      jQuery('#preciseFilter').on('click', function () {
+          jQuery('.showFilter').slideToggle();
+          // if(   jQuery('.showFilter').slideToggle())
+
+      });
+
+      document.getElementById("search-static-notifi").innerHTML+= "Do not press the browser ‘back’ button. Your search results will be lost."
+      var element = document.getElementById("search-static-notifi");
+      element.classList.add("search-static-notifi");
+
+      // let IsScroll = $('#my_div1').hasScrollBar();
+
+
+  }
+
+
+  ngOnDestroy() {
+      // document.getElementById("search-static-notifi").innerHTML = ""
+      // var element = document.getElementById("search-static-notifi");
+      // element.classList.remove("search-static-notifi");
+    }
+
 
     //Update Gendet checkbox if any
   updateGenders(){
