@@ -20,9 +20,9 @@
        
             <div class="toggle-wrapper">
                 <div class="toggle" *ngIf="userProfile" id="toggle-sec">
-                  <label style="padding: 0px">Private</label>
+                  <label style="padding: 0px;font-size: 14px;">Private</label>
                   <mat-slide-toggle [(ngModel)]="profileVisibility" (change)="profileVisibilityChanged($event)" id="toggle-btn"></mat-slide-toggle>
-                  <label style="padding: 0px">Public</label>
+                  <label style="padding: 0px;font-size: 14px;">Public</label>
                 </div>
                 <small class="small-txt" md-tooltip="Private: Discloses all your profile details expect your name and contact details.     Public: Discloses all your details, including your name and contact details.">(What's this?)</small>
             </div>
@@ -39,22 +39,22 @@
         </div>
 
         <div id="content-pad" class="panel-content" *ngIf="userProfile">
-          <div class="content-txt" style="color: #673090 !important;text-decoration: none !important;">
+          <div class="content-txt" style="color: #673090 !important;text-decoration: none !important;font-size: 14px;">
             Each search token, when activated is valid for 24 hours or 10 searches per day - whichever is earlier.
           </div>
 
           <div class="candidate-btn-sec">
 
             <div class="candidate-txt-sec">
-            <div class="" style="color: #949494 !important;text-decoration: none !important;">
+            <div class="" style="color: #949494 !important;text-decoration: none !important;font-size: 1.25em;">
                 <span style="text-transform: capitalize;">{{tokenType}}</span>
                  tokens remaining:
                  <span class="grn-txt">{{tokenCount}}</span>
             </div>
             
-            <div style="color: #949494 !important;text-decoration: none !important;">
+            <div style="color: #949494 !important;text-decoration: none !important;font-size: 12px;">
                 Expiry Date & Time : 
-                <span class="grn-txt" *ngIf="expirytokenDate" style="font-size: 0.88em;">{{expirytokenDate | date:'MMM d, y h:mm a'}}</span>
+                <span class="grn-txt" *ngIf="expirytokenDate" style="font-size: 12px;">{{expirytokenDate | date:'MMM d, y h:mm a'}}</span>
                 <span class="grn-txt" *ngIf="!expirytokenDate" ></span>
                 <!-- expirytokenDate | date:'MMM d, y h:mm a'  -->
             </div>
