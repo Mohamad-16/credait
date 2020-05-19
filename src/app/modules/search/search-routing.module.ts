@@ -17,6 +17,10 @@ const routes: Routes = [
   {
     path: 'candidate-profile',
     component: SearchCandidateProfileComponent
+  },
+  {
+    path: 'candidate-profile-blank',
+    component: SearchCandidateProfileComponent
   }
 ];
 

@@ -39,7 +39,7 @@ const routes: Routes = [
       import('./modules/search/search.module').then(m => m.SearchModule)
   },
   // Fallback when no prior routes is matched
-  { path: '**', redirectTo: '/registerlogin', pathMatch: 'full' }
+  { path: '**', redirectTo: '/search', pathMatch: 'full' }
 ];
 
 @NgModule({

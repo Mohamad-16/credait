@@ -74,8 +74,8 @@ export class MoreComponent {
           //this.fillingIns(App.currentState);
           this.fillingIns(this.router.url)
       }
-     
-      
+
+
     // uiRouter.transitionService.onSuccess({ to: 'app.CredaitHome.*' }, transition => {
     //   let uiroute = transition.router.stateService;
     //   let trans= transition;
@@ -101,7 +101,8 @@ export class MoreComponent {
     }else {
       this.isShowHomeIcon=false;
     }
-    if(this.router.url=='/search'){
+    console.log(`current  url >>>>>>>>>>>>>>>>>>>>>>>>> `, this.router.url)
+    if(this.router.url === '/search' || this.router.url === '/search/result'){
       this.isShowHomeIcon=true;
       this.isShowVideoIcon=true;
     }
@@ -215,7 +216,7 @@ export class MoreComponent {
     this.router.navigate(['/setting']);
   }
   feedback(){
-    // this.uiRouter.stateService.go('app.Feedback');    
+    // this.uiRouter.stateService.go('app.Feedback');
     window.open('https://www.credait.com/contact-us/', '_blank');
   }
 }
