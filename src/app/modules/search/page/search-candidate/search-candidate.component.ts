@@ -19,6 +19,8 @@ import {ifTrue} from "codelyzer/util/function";
 import { PreciseFilterComponent } from '../../components/precise-filter/precise-filter.component';
 import { StandardSearchComponent } from '../../components/standard-search/standard-search.component';
 import { AssignHRComponent } from '../assign-hr/assign-hr.component';
+
+import { Router } from '@angular/router';
 // import {validate} from "codelyzer/walkerFactory/walkerFn";
 declare var $:any;
 @Component({
@@ -58,6 +60,7 @@ export class SearchCandidateComponent implements OnInit,OnDestroy {
 
   constructor(
     //private trans: Transition,
+    private router:Router,
     public ErrorshowService:ErrorshowService,
     public dialog: MatDialog,
     public vcr: ViewContainerRef,
@@ -268,6 +271,7 @@ export class SearchCandidateComponent implements OnInit,OnDestroy {
       this.isValidSearchId=false;
       this.isValidSearchName=false;
       this.isValidCredentials=false;
+      console.log("in to show results")
       this.isBusy = true;
       let rootSearchRequest = new SearchResultRequest();
       // this.preciseFilter.searchGender();
@@ -275,12 +279,14 @@ export class SearchCandidateComponent implements OnInit,OnDestroy {
         App.searchId = this.searchParams.id;
         rootSearchRequest.isNewCreatedSearch = false;
         rootSearchRequest.isAnyChangeinOldSearch = true;
+        console.log("in to if show results")
       }else{
         this.searchParams.id = '';
         App.searchId = '';
         this.searchParams.status='';
         rootSearchRequest.isNewCreatedSearch = true;
         rootSearchRequest.isAnyChangeinOldSearch = false;
+        console.log("in to else show results")
       }
       rootSearchRequest.searchToken = this.searchParams.searchToken;
       delete this.searchParams.searchToken;
@@ -288,7 +294,8 @@ export class SearchCandidateComponent implements OnInit,OnDestroy {
       App.searchResultData = JSON.stringify(rootSearchRequest);
       App.isCredential=rootSearchRequest.searchData.prioritizeBy;
       App.isNewSearch=this.isNewSearchValue;
-      //this.router.stateService.go('app.SearchResultComponent');
+      this.router.navigate(['/search/result'])
+      // this.router.stateService.go('app.SearchResultComponent');
     }else {
       if(!this.searchParams.searchForId || this.searchParams.searchForId == ''){
         this.isValidSearchId=true;

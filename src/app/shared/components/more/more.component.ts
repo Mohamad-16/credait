@@ -10,6 +10,7 @@ import { MatDialogRef, MatDialog } from '@angular/material/dialog';
 // import { DomSanitizer, SafeResourceUrl, SafeUrl} from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { ConfirmDialogService } from 'src/app/data/service/confirm-dialog.service';
+import { log } from 'util';
 
 declare var $:any;
 
@@ -143,10 +144,12 @@ export class MoreComponent {
       case 'app.CredaitHome.CredaitInbox':
             App.DynamicLinkId='h01XvUIZ17g';
             this.isShowVideoIcon=true;
+            console.log("iam in")
             break;
 
       case 'app.CredaitHome.CredaitInboxDetail':
             App.DynamicLinkId='h01XvUIZ17g';
+            console.log("iam in")
             this.isShowVideoIcon=true;
             break;
 
