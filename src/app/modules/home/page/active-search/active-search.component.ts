@@ -19,7 +19,7 @@ import {Filter} from "src/app/data/service/DTOs/common";
 import {ValidationHelper} from "src/app/utils/validation-helper";
 import {ErrorshowService} from "src/app/data/service/error_show.service";
 import { SearchResultRequest} from 'src/app/data/service/DTOs/search'
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 var humanizeDuration = require('humanize-duration');
 declare var $:any;
 
@@ -95,6 +95,7 @@ export class ActiveSearchComponent implements OnInit {
 
   constructor(
       //private trans: Transition,
+      private router:Router,
       private acRoute:ActivatedRoute,
       private snackBar:MatSnackBar,
       private associateService: AssociateServices,
@@ -389,9 +390,11 @@ export class ActiveSearchComponent implements OnInit {
     App.searchId = searchResult.id;
     App.isNewSearch = this.isNewSearchValue;
     App.isCredential=activeSearchItem.prioritizeBy;
+    console.log(`will navigate to this page result....`)
+    this.router.navigate(['/search/result'])
     //this.state.go('app.SearchResultComponent');
   }
-  
+
   editDraft(draftList) {
     App.searchId=draftList.id;
     if(this.isCompanyActive){
@@ -440,6 +443,7 @@ export class ActiveSearchComponent implements OnInit {
     App.searchId=searchResult.id;
     App.isNewSearch=this.isNewSearchValue;
     App.isCredential=completedList.prioritizeBy;
+    this.router.navigate(['/search/result'])
     //this.state.go('app.SearchResultComponent');
   }
 

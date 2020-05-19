@@ -2,6 +2,7 @@
  * Created by saravanan on 15/12/16.
  */
 import {Component, OnInit} from '@angular/core';
+import { Router } from '@angular/router'
 //import {UIRouter,Transition} from "ui-router-ng2";
 //in 14 <a [uiSref]="bread.route">{{bread.name }}</a>
 
@@ -12,7 +13,7 @@ declare var $:any;
 <div class="breadCrumb">
 <div>
         <div *ngFor="let bread of breadcrumb">
-        <a >{{bread.name }}</a>
+        <a (click)="navigate(bread.name)" >{{bread.name }}</a>
         <span>/</span>
         </div>
 </div>
@@ -24,6 +25,7 @@ export class BreadCrumbComponent{
     breadcrumb:Array<any>;
     // uiSrefArr:any;
     constructor(
+        private router:Router
         //private uiRouter: UIRouter,
         //private transition: Transition
         ){
@@ -33,5 +35,10 @@ export class BreadCrumbComponent{
         //     var uiroute = transition.router.stateService;
         //     this.breadcrumb = uiroute['router']['globals']['params']['breadCrumb'];
         // });
+    }
+
+    navigate(routeName){
+      console.log('routeName',routeName);
+      this.router.navigate([''])
     }
 }

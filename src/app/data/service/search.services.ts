@@ -10,7 +10,9 @@ import { environment } from 'src/environments/environment'
 
 //import { environment } from '../../environments/environment'
 
-@Injectable()
+@Injectable({
+  providedIn:'root'
+})
 export class SearchServices{
     constructor(private http: HttpClient){
 
@@ -21,7 +23,7 @@ export class SearchServices{
         // let options = new RequestOptions({headers : headers});
         // return this.http.post(Constants.baseUrl()+ '/search/save', searchRequest, options).map((res: Response) => res.json());
         return this.http.post(Constants.baseUrl()+'/search/save', searchRequest)
-        
+
 
     }
     saveSearchEdit(searchRequestEdit : SearchRequest,searchId){
@@ -73,7 +75,7 @@ export class SearchServices{
         // searchListParams.osType = environment.osType;
         // return this.http.post(Constants.baseUrl()+'/search/list',searchListParams,options).map((res : Response) => res.json());
         return this.http.post(Constants.baseUrl()+'/search/list', searchListParams)
-        
+
     }
 
     searchActiveList(activeSearchParam){
