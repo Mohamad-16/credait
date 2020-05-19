@@ -1,5 +1,5 @@
 <!--<app-go-back></app-go-back>-->
-<bread-crumb *ngIf="isNewSearch"></bread-crumb>
+<!-- <bread-crumb *ngIf="isNewSearch"></bread-crumb>
 
 <div class="breadCrumb" *ngIf="!isNewSearch">
     <div>
@@ -7,12 +7,10 @@
         <span>/</span>
     <a>Search Results</a>
     </div>
-</div>
+</div> -->
 
-<div class="flex-container"
-     fxLayout="column"
-     fxLayoutAlign="center center">
-    <div fxFlex="100%">
+<div class="flex-container" fxLayout="row" fxLayoutAlign="center center">
+    <div fxFlex>
         <div class="d-flex justify-content-end">
                 <!-- *ngIf="searchRemainingCount" -->
             <div class="txt-sec" *ngIf="isNewSearch">
@@ -179,13 +177,13 @@
             <table class="table table-bordered table-fixed-header flexTable" id="main" >
                 <thead class="text-center text-uppercase thead" style="background: #f8f8f8 !important">
                 <tr class="header">
-                    <th class="h1" style="display: flex !important;justify-content: center !important;">Availability</th>
-                    <th class="h2">Candidate</th>
-                    <th class="h3">Age</th>
-                    <th class="h4">Dream <br>Credentials</th>
-                    <th class="h5">Credentials</th>
-                    <th class="h6">Traits</th>
-                    <th class="h7">Action</th>
+                    <th class="h1" style="display: flex !important;justify-content: center !important;"><span>AVAILABILITY</span></th>
+                    <th class="h2"><span>CANDIDATE</span></th>
+                    <th class="h3"><span>AGE</span></th>
+                    <th class="h4"><span>DREAM <br>CREDENTIALS</span></th>
+                    <th class="h5"><span>CREDENTIALS</span></th>
+                    <th class="h6"><span>TRAITS</span></th>
+                    <th class="h7"><span>ACTION</span></th>
                 </tr>
                 </thead>
                 <tbody id="my_div1"
@@ -196,11 +194,11 @@
                        [scrollWindow]="false">
                 <tr [hidden]="rawSearchResultUserDetails.length <= 0"  *ngFor="let userDetail of rawSearchResultUserDetails  let i=index;"   (click)="rowSelected(userDetail)" class="tbody" >
                     <td class="t1">
-                        <ul class="list-inline text-left" style="margin: 0; padding: 0">
-                            <li *ngIf="getPartTimeFlag(userDetail.flag)"><img src="{{getPartTimeFlag(userDetail.flag)}}" style="width: 21px;"></li>
-                            <li *ngIf="getFullTimeFlag(userDetail.flag)"><img src="{{getFullTimeFlag(userDetail.flag)}}" style="width: 21px;"></li>
-                            <li *ngIf="getFreelanceFlag(userDetail.flag)"><img src="{{getFreelanceFlag(userDetail.flag)}}" style="width: 21px;"></li>
-                        </ul>
+                      <div fxLayout="row">
+                        <div fxFlex="30px" *ngIf="getPartTimeFlag(userDetail.flag)"><img src="{{getPartTimeFlag(userDetail.flag)}}" style="width: 21px;"></div>
+                        <div fxFlex="30px" *ngIf="getFullTimeFlag(userDetail.flag)"><img src="{{getFullTimeFlag(userDetail.flag)}}" style="width: 21px;"></div>
+                        <div fxFlex="30px" *ngIf="getFreelanceFlag(userDetail.flag)"><img src="{{getFreelanceFlag(userDetail.flag)}}" style="width: 21px;"></div>
+                      </div>
                     </td>
                     <td class="t2">
                         <div class="name-txt capitalize" *ngIf="userDetail.visibility == 'PUBLIC'|| userDetail.shared">
@@ -221,19 +219,17 @@
                         </span>
                         <span *ngIf="userDetail && !userDetail.isDreamMatched">---</span>
                     </td>
-                    <!--*ngIf="userDetail.visibility == 'CONFIDENTIAL'"-->
                     <td colspan="2" class="t5">
-                        <div class="d-flex align-items-center justify-content-around w-100">
-                            <span style="width: 15%;text-align: right;display: inline-block;position: relative;right: 10px;">{{getRoundNumber(userDetail.credentialsInPercentage)}}%</span>
-                            <mat-progress-bar mode="determinate"
-                                             color="primary"
-                                             value="{{userDetail.credentialsInPercentage}}"
-                                             style="width:35%; height:12px; border-bottom-right-radius: 5px; border-top-right-radius: 5px; transform: rotate(180deg);position: relative; right: -1px;">
-                            </mat-progress-bar>
-                            <mat-progress-bar mode="determinate" color="accent"  value="{{userDetail.traitsInPercentage}}" style="width:35%; height:12px; border-bottom-right-radius: 5px; border-top-right-radius: 5px; position: relative; left: -1px;">
-                            </mat-progress-bar>
-                            <span style="width: 15%;display: inline-block;position: relative;left: 10px;">{{getRoundNumber(userDetail.traitsInPercentage)}}%</span>
+                        <div fxFlex="15"><span fxLayoutAlign="space-around center">{{getRoundNumber(userDetail.credentialsInPercentage)}}%</span></div>
+                        <div fxFlex="35">
+                          <mat-progress-bar color="primary" value="{{userDetail.credentialsInPercentage}}" style="height:12px; border-bottom-right-radius: 5px; border-top-right-radius: 5px; transform: rotate(180deg);position: relative; right: -1px;">
+                          </mat-progress-bar>
                         </div>
+                        <div fxFlex="35">
+                          <mat-progress-bar color="accent"  value="30" style="height:12px; border-bottom-right-radius: 5px; border-top-right-radius: 5px; position: relative; left: -1px;">
+                          </mat-progress-bar>
+                        </div>
+                        <div fxFlex="15"><span fxLayoutAlign="space-around center">{{getRoundNumber(userDetail.traitsInPercentage)}}%</span></div>
                     </td>
                     <td class="t6 text-center " (click)="preventFunc($event)">
                         <div class="d-flex justify-content-around" style="width: 100%" *ngIf="searchStatus != 'COMPLETED'">

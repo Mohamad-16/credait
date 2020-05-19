@@ -13,6 +13,16 @@
 .table-bordered {
   border: 1px solid rgba(218, 218, 218, 0.57) !important;
 }
+
+.table-responsive {
+  th {
+    span {
+      font-size: 13px;
+      font-weight: normal;
+    }
+  }
+}
+
 mat-progress-bar[color='accent'] .mat-progress-bar-fill::after {
   background-color: #730093 !important;
 }
