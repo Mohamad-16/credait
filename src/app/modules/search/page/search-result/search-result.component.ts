@@ -19,6 +19,7 @@ import { ErrorshowService } from 'src/app/data/service/error_show.service';
 import { environment } from 'src/environments/environment';
 import { CredentialShowPopupComponent } from '../credential-show-popup/credential-show-popup.component';
 import { RequestContactDetailPopupComponent } from '../request-contact-detail-popup/request-contact-detail-popup.component';
+import { Router } from '@angular/router'
 
 @Component({
     selector: 'app-search-result',
@@ -109,6 +110,7 @@ export class SearchResultComponent implements OnInit,OnDestroy {
     }
 
     constructor(
+        private router:Router,
         //private trans: Transition,
         private dialogsService: ConfirmDialogService,
         public vcr: ViewContainerRef,
@@ -545,16 +547,22 @@ export class SearchResultComponent implements OnInit,OnDestroy {
     rowSelected(userDetail) {
         App.selectedUserData = JSON.stringify(userDetail);
         App.isRequestSent = (((this.requestSentArray.length > 0) || (this.rawSearchResultData.messageSent > 0)))? 'true': '';
+        ////// --- rajesh editing ---
         // if (userDetail.visibility == 'PUBLIC') {
            // Store
-           localStorage.setItem("targetTestPage", JSON.stringify(this.requestSentArray));
-           console.log("data recived in if")
 
-           window.open('/search/candidate-profile','_blank');
+           localStorage.setItem("targetTestPage", JSON.stringify(this.requestSentArray));
+          //  console.log("data recived in if", this.requestSentArray)
+
+
+
+           window.open('/#/search/candidate-profile','_blank');
         // } else {
         //     console.log("data recived in else")
         //     this.router.stateService.go('app.candidateProfile', { userIDArray: this.requestSentArray });
         // }
+       // console.log(`candidate profile load `)
+      //  this.router.navigate(['/search/candidate-profile'])
     }
 
     // onValidField() {

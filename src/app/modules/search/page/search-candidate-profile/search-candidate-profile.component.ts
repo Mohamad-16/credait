@@ -34,14 +34,16 @@ export class SearchCandidateProfileComponent implements OnInit {
   public isBusy = false;
 
   constructor(public dialog: MatDialog, public vcr: ViewContainerRef,
-    //private trans: Transition, 
+    //private trans: Transition,
     private searchService: SearchServices, private errorShowService: ErrorshowService) {
+      debugger;
     if(App.isNewSearch == '1'){
       this.isNewSearch=false;
     }else {
       this.isNewSearch=true;
     }
 
+    console.log(`--- selected user data `,App.selectedUserData)
     if(App.selectedUserData){
       this.userDetails = JSON.parse(App.selectedUserData);
     }
@@ -53,53 +55,21 @@ export class SearchCandidateProfileComponent implements OnInit {
   }
 
   ngOnInit() {
+    console.log(`init on profile called`, document.URL)
     if(document.URL.includes("/candidate-profile-blank")){
-      setTimeout(() => {
-        if(document.getElementById("BreadCrumbShowOne") || document.getElementById('BreadCrumbShowTwo')){
-          document.getElementById("BreadCrumbShowOne").style.pointerEvents = "none";
-          document.getElementById('BreadCrumbShowTwo').style.pointerEvents = "none";
-        }
-      },1000),
 
-    //   (function (global) { 
-
-    //     if(typeof (global) === "undefined") {
-    //         throw new Error("window is undefined");
-    //     }
-    
-    //     var _hash = "!";
-    //     var noBackPlease = function () {
-    //         global.location.href += "#";
-    
-    //         // making sure we have the fruit available for juice (^__^)
-    //         global.setTimeout(function () {
-    //             global.location.href += "!";
-    //         }, 50);
-    //     };
-    
-    //     global.onhashchange = function () {
-    //         if (global.location.hash !== _hash) {
-    //             global.location.hash = _hash;
-    //         }
-    //     };
-    
-    //     global.onload = function () {            
-    //         noBackPlease();
-    
-                  
-    //     }
-    
-    // })(window);
-    
-    // window.onbeforeunload = function() { return "Your work will be lost."; };
+      // setTimeout(() => {
+      //   if(document.getElementById("BreadCrumbShowOne") || document.getElementById('BreadCrumbShowTwo')){
+      //     document.getElementById("BreadCrumbShowOne").style.pointerEvents = "none";
+      //     document.getElementById('BreadCrumbShowTwo').style.pointerEvents = "none";
+      //   }
+      // },1000),
       history.pushState(null, document.title, location.href);
       window.addEventListener('popstate', function (event)
       {
         history.pushState(null, document.title, location.href);
       });
-      // window.location.hash="no-back-button";
-      // window.location.hash="Again-No-back-button";//again because google chrome don't insert first hash into history
-      // window.onhashchange=function(){window.location.hash="no-back-button";}
+
     }
   }
 
@@ -221,7 +191,7 @@ export class SearchCandidateProfileComponent implements OnInit {
         }
     )
   }
-  
+
 
 
 }
