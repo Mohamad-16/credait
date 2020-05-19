@@ -679,10 +679,12 @@ export class SearchResultComponent implements OnInit,OnDestroy {
           if(type == "Individual"){
             this.catId = 'profile';
            // this.state.go('app.CredaitHome.Payment');
+           this.router.navigate(['/home/myPay',{isCategory:this.catId}])
             this.serv.raiseEvent("me")
           }else{
             this.catId = 'company';
             //this.state.go('app.CredaitHome.CompanyPayment');
+            this.router.navigate(['/home/myPay',{isCategory:this.catId}])
             this.serv.raiseEvent("company")
           }
       }

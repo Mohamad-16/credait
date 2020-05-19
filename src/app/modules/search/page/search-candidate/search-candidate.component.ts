@@ -219,6 +219,7 @@ export class SearchCandidateComponent implements OnInit,OnDestroy {
             resp => {
               this.isBusy = false;
              // this.state.go("app.CredaitHome.profilePage");
+             this.router.navigate(['/home'])
             },
             error => {
               this.isBusy = false;
@@ -238,6 +239,7 @@ export class SearchCandidateComponent implements OnInit,OnDestroy {
         this.searchService.saveSearch(params).subscribe(
             resp => {
              // this.state.go("app.CredaitHome.profilePage");
+              this.router.navigate(['/home'])
               this.snackBar.open(MESSAGES.msg["ALERT33"],null,{duration : snakBarTimeOut})
               this.isBusy = false;
             },
@@ -343,6 +345,7 @@ export class SearchCandidateComponent implements OnInit,OnDestroy {
             this.isBusy = false;
             this.snackBar.open(MESSAGES.msg.ERR55, null, {duration: snakBarTimeOut});
            // this.state.go("app.CredaitHome.profilePage");
+           this.router.navigate(['/home'])
           },
           error => {
             this.isBusy = false;

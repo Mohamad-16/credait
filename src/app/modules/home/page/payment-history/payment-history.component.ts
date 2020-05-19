@@ -23,11 +23,12 @@ export class PaymentHistoryComponent implements OnInit, OnDestroy {
 
   constructor(
     //private trans: Transition,
+
     private creditSerivces: CreditSerivces,
     private dialogsService: ConfirmDialogService,
     private snackBar: MatSnackBar,
     private serv:SharedNavigate,
-    private route:Router,
+    private router:Router,
     //stateService: StateService,
     private pageservice : PagerService,private acRoute:ActivatedRoute,
     public vcr: ViewContainerRef) {
@@ -70,7 +71,7 @@ export class PaymentHistoryComponent implements OnInit, OnDestroy {
 
   list(page) {
     console.log(page);
-    
+
     var total = Math.ceil(this.count / this.limit);
     let result = this.pageservice.pageValidator(this.page, page, total);
     this.page = result['value'];
@@ -149,13 +150,13 @@ export class PaymentHistoryComponent implements OnInit, OnDestroy {
     if(localStorage.getItem('isActive') && localStorage.getItem('isActive') == 'me'){
       this.catId = 'profile';
       //this.state.go('app.CredaitHome.Payment');
-      this.route.navigate(['/home/myPay',{isCategory:this.typeId}])
       this.serv.raiseEvent("me")
     }else{
       this.catId = 'company';
       //this.state.go('app.CredaitHome.CompanyPayment');
       this.serv.raiseEvent("company")
     }
+    this.router.navigate(['/home/myPay',{isCategory:this.catId}])
   }
 
 

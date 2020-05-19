@@ -42,7 +42,7 @@ export class ProfilePageMainComponent implements OnInit,OnDestroy {
   public set selectedAssociateId(value:string) {
     this._selectedAssociateId = value;
   }
-  
+
   private _selectedCompanyId : string;
   @Input()
   public get selectedCompanyId() : string {
@@ -99,6 +99,7 @@ export class ProfilePageMainComponent implements OnInit,OnDestroy {
   routerDeciderFunction(){
     if(App.isProfileSetup == 'false'){
       // this.state.go('app.profileSelection');
+      this.router.navigate(['/profile-setup'])
     }else {
       App.notProfileView='';
       if(App.currentState && App.currentState != 'app.CredaitHome.profilePage' && App.currentState != 'app.CredaitHome.associateProfile' && App.currentState != 'app.CredaitHome.CompanyHomeComponent'){
@@ -138,7 +139,7 @@ export class ProfilePageMainComponent implements OnInit,OnDestroy {
       return;
     }
   }
-  
+
   ngOnInit() {
     jQuery('#nav').on('click', function (){
       jQuery('.mp-sidebar').toggleClass('openNav');
@@ -174,8 +175,8 @@ export class ProfilePageMainComponent implements OnInit,OnDestroy {
     $(window).off('popstate',function () {
     })
   }
-  
-  
+
+
   private static _inboxServices : CredaitInboxSerivces;
   public static  get inboxServices() : CredaitInboxSerivces {
     return this._inboxServices;
@@ -183,7 +184,7 @@ export class ProfilePageMainComponent implements OnInit,OnDestroy {
   public static set inboxServices(v : CredaitInboxSerivces) {
     this._inboxServices = v;
   }
-  
+
   public updateInboxCount(count: string){
     try{
 
@@ -196,7 +197,7 @@ export class ProfilePageMainComponent implements OnInit,OnDestroy {
       ProfilePageMainComponent.context.inboxCount = '0';
     }
   }
-  
+
   public getCount(){
     var userId;
     var context = ProfilePageMainComponent.context;

@@ -12,6 +12,7 @@ import { CreditSerivces } from 'src/app/data/service/credit.services';
 //import {UIRouter} from "ui-router-ng2";
 import {REGEX} from "src/app/data/service/regex.service";
 import {ErrorshowService} from "src/app/data/service/error_show.service";
+import { Router } from '@angular/router'
 
 @Component({
   selector: 'app-tokendialog',
@@ -28,7 +29,9 @@ export class TokenDialogComponent implements OnInit {
 
   //state: StateService;
 
-  constructor(private companyService:  CompanyServices,
+  constructor(
+    private router:Router,
+    private companyService:  CompanyServices,
               public ErrorshowService:ErrorshowService,
               public creditService:CreditSerivces,
               //stateService: StateService,
@@ -38,7 +41,7 @@ export class TokenDialogComponent implements OnInit {
               private snackBar:MatSnackBar)
   {
     //this.state = stateService;
-   
+
   }
 
   ngOnInit() {
@@ -61,6 +64,7 @@ export class TokenDialogComponent implements OnInit {
         //this.state.go('app.CredaitHome.CompanyPayment');
         this.serv.raiseEvent("company")
       }
+      this.router.navigate(['/home/myPay',{isCategory:this.catId}])
       this.dialogRef.close();
   }
 

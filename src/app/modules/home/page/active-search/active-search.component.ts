@@ -409,6 +409,7 @@ export class ActiveSearchComponent implements OnInit {
             App.searchResultData = '';
             App.isNewSearch = '';
            // this.state.go('app.SearchCandidate');
+           this.router.navigate(['/search'])
           },
           error => {
           }
@@ -423,6 +424,7 @@ export class ActiveSearchComponent implements OnInit {
       App.isNewSearch = '';
       App.searchEditParam=JSON.stringify(draftList);
       //this.state.go('app.SearchCandidate');
+      this.router.navigate(['/search'])
     }
   }
   duplicateActive(activeList){
@@ -431,6 +433,7 @@ export class ActiveSearchComponent implements OnInit {
     dupParams.userIdArr = undefined;
     App.searchEditParam=JSON.stringify(dupParams);
     //this.state.go('app.SearchCandidate');
+    this.router.navigate(['/search'])
   }
 
   completedShowResult(completedList){
@@ -445,10 +448,12 @@ export class ActiveSearchComponent implements OnInit {
     App.isCredential=completedList.prioritizeBy;
     this.router.navigate(['/search/result'])
     //this.state.go('app.SearchResultComponent');
+
   }
 
   completedDuplicate(activeList){
     App.searchEditParam=JSON.stringify(activeList);
     //this.state.go('app.SearchCandidate');
+    this.router.navigate(['/search'])
   }
 }

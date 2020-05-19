@@ -62,7 +62,7 @@ export class PaymentComponent implements OnInit, OnDestroy {
     this.readonly = false;
     this.isFreeToken = false;
     this.paymentBtnShow = false;
-    
+
     //whenever you enter the promo code next call create only new order thatswhy i consider 1
     this.i = 0;
 
@@ -98,14 +98,14 @@ export class PaymentComponent implements OnInit, OnDestroy {
   }
 
 
-  //this creditOrder function will be calculate the amont based on token number 
-  //it worked for every token chenged to UI 
+  //this creditOrder function will be calculate the amont based on token number
+  //it worked for every token chenged to UI
   creditOrder() {
 
     var data;
     this.readonly = false;
 
-    //9999//this below condition for resticted for lessthen >10000 token 
+    //9999//this below condition for resticted for lessthen >10000 token
     let value=this.token_num;
     if (value >= 10000){
       event.preventDefault()
@@ -114,7 +114,7 @@ export class PaymentComponent implements OnInit, OnDestroy {
 
     if(!this.token_num)
     return
-    
+
     //this condition checked for first time enter the payment check after same order object chenged only inner values
     if (this.i == 0) {
 
@@ -169,17 +169,17 @@ export class PaymentComponent implements OnInit, OnDestroy {
 
   //token number and amount validation added
   //checked box validation added
-  //once the completed all validation call the show add billing address form 
+  //once the completed all validation call the show add billing address form
   checkoutAddress(){
 
     if(this.token_num == null || this.token_num == 0){
-      
+
       this.snackBar.open(MESSAGES.msg.ALERT38, null, {duration: snakBarTimeOut});
 
     }else if(this.totalAmt == null){
 
       this.snackBar.open(MESSAGES.msg.ALERT38, null, {duration: snakBarTimeOut});
-    
+
     }else if(this.checkboxVal == false){
 
       const config = new MatDialogConfig();
@@ -209,7 +209,7 @@ export class PaymentComponent implements OnInit, OnDestroy {
       });
 
     }
-  
+
   }
 
   sendPaymentPage(){
@@ -244,7 +244,7 @@ export class PaymentComponent implements OnInit, OnDestroy {
 
         //submit the payment form with payment values
         form.submit();
-        
+
       },
       error => {
       }
@@ -261,9 +261,11 @@ export class PaymentComponent implements OnInit, OnDestroy {
      this.snackBar.open(resp.result.info, null, {duration: snakBarTimeOut});
      if(resp.result.isActivate){
       //this.state.go('app.SearchCandidate');
+      this.router.navigate(['/search'])
      }else{
       this.catId = 'profile';
-     // this.state.go('app.CredaitHome.profilePage'); 
+     // this.state.go('app.CredaitHome.profilePage');
+      this.router.navigate(['/home'])
       this.serv.raiseEvent("me")
      }
 
@@ -283,7 +285,7 @@ export class PaymentComponent implements OnInit, OnDestroy {
   paymentHistory(){
     this.catId = 'profile';
     //this.state.go('app.CredaitHome.PaymentHistory');
-    this.router.navigate(['/home/payHistroy',{isCategory:this.typeId}])
+    this.router.navigate(['/home/payHistroy',{isCategory:this.catId}])
     this.serv.raiseEvent("me")
   }
 
