@@ -1,5 +1,7 @@
 <form class="containerX" auto-complete="off">
+  <br>
   <p>Signup for Credait</p>
+  <br>
   <div class="form-inline">
     <mat-form-field class="fill-49 tt-Cap">
       <mat-label>First Name</mat-label>
@@ -7,24 +9,34 @@
         [(ngModel)]="user.name.firstName">
       <!-- <mat-error align="start" *ngIf="errorMap.get('fName')!=null">{{errorMap.get('fName') }}</mat-error> -->
     </mat-form-field>
+    &nbsp;
     <mat-form-field class="fill-49 tt-Cap">
       <mat-label>Last Name</mat-label>
       <input matInput id="test" name="last" placeholder="Last Name" (blur)="validateRegister(2)"
       [(ngModel)]="user.name.lastName">
       <!-- <mat-error align="start" *ngIf="errorMap.get('lName')!=null">{{errorMap.get('lName') }}</mat-error> -->
     </mat-form-field>
-
+    <!-- <section class="MblNo">
+      <input type="tel" style="width: 100% !important;" OnlyNumber="true"  (keyup)="isAlphabet($event)" id="phone" name="mobile" [(ngModel)]="user.cntNo" placeholder="Your Mobile Number" (blur)="validateRegister(4)">
+        <span align="start" style="font-size: 11px;" *ngIf="errorMap.get('cntNo')!=null">{{errorMap.get('cntNo')|translate}}</span>
+    </section> -->
     <mat-form-field class="fill-100">
-      <mat-label>Your Mobile Number</mat-label>
-      <span matPrefix>+91 &nbsp;</span>
-      <input type="tel" name="mobile" [(ngModel)]="user.cntNo" OnlyNumber="true" (keyup)="isAlphabet($event)" placeholder="Your Mobile Number" matInput (blur)="validateRegister(4)">
+        <ngx-mat-intl-tel-input
+          [cssClass]="'custom'"
+          [preferredCountries]="['in', 'us']"
+          [enablePlaceholder]="false"
+          placeholder="Your Mobile Number"
+          name="phone"
+          [(ngModel)]="user.cntNo"
+          (blur)="validateRegister(4)"
+          ></ngx-mat-intl-tel-input>
+          <mat-hint>Please specify your mobile number</mat-hint>
+
+      <!-- <mat-label>Your Mobile Number</mat-label> -->
+
+      <!-- <span matPrefix>+91 &nbsp;</span> -->
+      <!-- <input type="tel" name="mobile" [(ngModel)]="user.cntNo" OnlyNumber="true" (keyup)="isAlphabet($event)" placeholder="Your Mobile Number" matInput (blur)="validateRegister(4)"> -->
     </mat-form-field>
-     <!-- <section class="MblNo">
-      <input type="tel" style="width: 100% !important;" OnlyNumber="true" (keyup)="isAlphabet($event)" id="phone"
-        name="mobile" [(ngModel)]="user.cntNo" placeholder="Your Mobile Number" (blur)="validateRegister(4)">
-      <!-- <span align="start" style="font-size: 11px;"
-        *ngIf="errorMap.get('cntNo')!=null">{{errorMap.get('cntNo') }}</span> 
-    </section>  -->
     <mat-form-field class="fill-100">
       <mat-label>Your Email ID</mat-label>
       <input matInput name="emailId" placeholder="Your Email ID" id="emailId" max-length="100"

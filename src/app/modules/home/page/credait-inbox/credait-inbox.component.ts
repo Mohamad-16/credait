@@ -14,7 +14,7 @@ import {Company} from "src/app/data/service/DTOs/company";
 import {CompanyServices} from "src/app/data/service/company.services";
 import {ErrorshowService} from "src/app/data/service/error_show.service";
 import {observableServices} from "src/app/data/service/observables.services";
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 var humanizeDuration = require('humanize-duration');
 
 @Component({
@@ -67,7 +67,8 @@ export class CredaitInboxComponent implements OnInit {
 
 
   constructor(
-    //private trans: Transition,private 
+    //private trans: Transition,private
+    private router:Router,
               private acRoute:ActivatedRoute,
               private dialogsService: ConfirmDialogService,
               public vcr: ViewContainerRef,
@@ -80,6 +81,7 @@ export class CredaitInboxComponent implements OnInit {
                 //this.state = this.trans.router.stateService;
                // this.paramObj = trans.params();
                 //this.paramId = this.paramObj.categoryId;
+
                 this.paramId=this.acRoute.snapshot.params.categoryId;
                 //this.paramId='profile';
                 if(this.paramId == "associate"){
@@ -122,7 +124,7 @@ export class CredaitInboxComponent implements OnInit {
     }
     this.inboxParam.index=this.index;
     this.inboxParam.limit=this.limit;
-    if(this.paramId == 'profile' && App.userId){ 
+    if(this.paramId == 'profile' && App.userId){
         this.inboxParam.userId=App.userId;
     }
     else if(App.currentAssociateId && this.paramId == 'associate'){
@@ -174,7 +176,8 @@ export class CredaitInboxComponent implements OnInit {
     //         } );
     // }
 
-  threadSelected(thread) { 
+  threadSelected(thread) {
+    console.log(`inside thread selected ${JSON.stringify(thread)}`)
     let userId = thread.threadValue.values[0].ownerId;
     if(!thread.read){
       if(App.inboxCount != '0'){
@@ -185,7 +188,7 @@ export class CredaitInboxComponent implements OnInit {
           //App.onInboxCountUpdate(count);
         }
         catch(e){
-          
+
         }
       }
         this.makeUnreadThread(thread.id, userId );
@@ -203,7 +206,8 @@ export class CredaitInboxComponent implements OnInit {
         //   } );
     }
     App.inboxDetails = JSON.stringify(thread);
-    //this.state.go('app.CredaitHome.CredaitInboxDetail');
+    // this.state.go('app.CredaitHome.CredaitInboxDetail');
+    this.router.navigate(['/home/inbox-detail'])
   }
   makeUnreadThread(threadId, userId){
     this.credaitInboxServices.inboxRead(threadId,userId).subscribe(
@@ -227,7 +231,7 @@ export class CredaitInboxComponent implements OnInit {
         },
         error => {
           this.isBusy=false;
-          this.errorshowService.Showerror(error.status);          
+          this.errorshowService.Showerror(error.status);
         }
     );
   }
@@ -298,7 +302,7 @@ export class CredaitInboxComponent implements OnInit {
         },
         error => {
           this.isBusy = false;
-          this.errorshowService.Showerror(error.status);          
+          this.errorshowService.Showerror(error.status);
           // if(error.status && error.status == 401){
           //   localStorage.clear();
           //   this.state.go('login.Home');
@@ -371,10 +375,10 @@ export class CredaitInboxComponent implements OnInit {
     var currDatestr = moment().format('YYYY-MM-DDTHH:mm:ss.SSSZ');
     var currUtcStr = currDatestr.substring(0,currDatestr.lastIndexOf('.'))+'.000Z';
     var currDate:any = moment(currUtcStr);
-    
+
     var refDate = moment.duration(expDate.diff(currDate));
     var rafDateSec = refDate.asMilliseconds();
-    
+
     if(expDate != currDate && rafDateSec > 86400000){
         return true;
     }else {
@@ -429,7 +433,7 @@ export class CredaitInboxComponent implements OnInit {
                   },
                   error =>{
                     this.isBusy = false;
-                    this.errorshowService.Showerror(error.status);          
+                    this.errorshowService.Showerror(error.status);
                     // if(error.status && error.status == 401){
                     //   localStorage.clear();
                     //   this.state.go('login.Home');
