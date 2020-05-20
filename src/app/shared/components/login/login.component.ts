@@ -86,12 +86,14 @@ export class LoginComponent implements OnInit {
     let regexp = new RegExp(REGEX.allPhone);
     let regexp1 = new RegExp(REGEX.email);
     if (!regexp.test(this.userName)) {
-      this.errorMap.put("userName",MESSAGES.msg["ERR8"]);
-      console.log(MESSAGES.msg["ERR8"])
+      // this.errorMap.put("userName",MESSAGES.msg["ERR8"]);
+      // console.log(MESSAGES.msg["ERR8"])
+      event.preventDefault();
     }
     else if(!regexp1.test(this.userName)){
-      this.errorMap.put("userName",MESSAGES.msg["ERR8"]);
-      console.log(MESSAGES.msg["ERR8"])
+      // this.errorMap.put("userName",MESSAGES.msg["ERR8"]);
+      // console.log(MESSAGES.msg["ERR8"])
+      event.preventDefault();
     }
     else{
       this.errorMap.remove("userName");
