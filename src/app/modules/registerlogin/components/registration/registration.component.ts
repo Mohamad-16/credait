@@ -198,7 +198,7 @@ export class RegistrationComponent implements OnInit{
 // name: "United States"
 // placeHolder: "+12015550123"
 // priority: 0
-    console.log(event)
+    console.log(event.iso2)
     this.user.cCode = event.iso2
 
   }

@@ -9,6 +9,7 @@ import { UserServices } from 'src/app/data/service/user.services';
 import { SpinnerService } from 'src/app/data/service/spinner.service';
 import { MapService } from 'src/app/data/service/map.service';
 import { ErrorshowService } from '../../../data/service/error_show.service';
+import { REGEX } from 'src/app/data/service/regex.service';
 
 
 @Component({
@@ -79,6 +80,24 @@ export class LoginComponent implements OnInit {
       event.preventDefault();
     }
   }
+
+  isCheck(event){
+    console.log(this.userName)
+    let regexp = new RegExp(REGEX.allPhone);
+    let regexp1 = new RegExp(REGEX.email);
+    if (!regexp.test(this.userName)) {
+      this.errorMap.put("userName",MESSAGES.msg["ERR8"]);
+      console.log(MESSAGES.msg["ERR8"])
+    }
+    else if(!regexp1.test(this.userName)){
+      this.errorMap.put("userName",MESSAGES.msg["ERR8"]);
+      console.log(MESSAGES.msg["ERR8"])
+    }
+    else{
+      this.errorMap.remove("userName");
+    }
+  }
+ 
 
   login() {
     if (ValidationHelper.isNullOrEmpty(this.userName) && ValidationHelper.isNullOrEmpty(this.password)) {
