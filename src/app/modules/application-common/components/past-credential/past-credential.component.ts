@@ -64,7 +64,7 @@ import { SharedUserProfile } from 'src/app/data/service/shared-user-profile.serv
                       <!--</span>-->
                   </form>
                   <div class="card-panel">
-                      <div class="col-mat-3 col-xs-12 col-sm-4 ph-5" *ngFor="let credential of credentialsList">
+                      <div class="col-md-3 col-xs-12 col-sm-4 ph-5" *ngFor="let credential of credentialsList">
                           <button mat-button class="mat-primary" (click)="getChoosenindustry(credential)">
                               {{credential}}
                           </button> </div>
