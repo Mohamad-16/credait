@@ -50,6 +50,7 @@
 
   .age-input{
     width: 50px;
+    font-size: 13px;
     .md-input-wrapper{
       background-color: red;
     }
@@ -129,6 +130,7 @@
 ::ng-deep .age-input input{
 text-align: center !important;
 }
+
 
 .exp-legend{
   font-size: 9px;
