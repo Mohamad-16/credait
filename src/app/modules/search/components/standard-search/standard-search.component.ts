@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ViewContainerRef, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, ViewContainerRef, Output, EventEmitter, ViewChild } from '@angular/core';
 import { MatDialog, MatDialogConfig, MatDialogRef } from '@angular/material/dialog';
 
 //import { CredentialsPickerDialogComponent } from 'src/app/data/shared/credentials-picker-dialog/credentials-picker-dialog.component'
@@ -35,6 +35,7 @@ import { TimeExpiredTokenDialogComponent } from '../timeexpiredtokendialog/timee
 import { TokenfreedialogComponent } from '../tokenfreedialog/tokenfreedialog.component';
 import { ActivateTokenfreedialogComponent } from '../activatetokenfreedialog/activatetokenfreedialog.component';
 import { Router } from '@angular/router';
+import { GooglePlaceDirective } from 'ngx-google-places-autocomplete';
 
 @Component({
   selector: 'app-standard-search',
@@ -130,7 +131,7 @@ export class StandardSearchComponent implements OnInit {
   expiredDialogToken:MatDialogRef<TimeExpiredTokenDialogComponent>;
   freeTokenDialogToken:MatDialogRef<TokenfreedialogComponent>;
   ActivatefreeTokenDialog:MatDialogRef<ActivateTokenfreedialogComponent>;
-  
+  @ViewChild("placesRef") placesRef : GooglePlaceDirective;
 
   @Input()
   currentUserId = App.userId;

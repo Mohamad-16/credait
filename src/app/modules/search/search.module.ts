@@ -22,6 +22,7 @@ import { MatRippleModule } from '@angular/material/core';
 import {  MatDialog, MatDialogConfig, MatDialogRef } from '@angular/material/dialog'
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SearchServices } from 'src/app/data/service/search.services';
+import { GooglePlaceModule } from "ngx-google-places-autocomplete";
 
 
 @NgModule({
@@ -42,6 +43,7 @@ import { SearchServices } from 'src/app/data/service/search.services';
     SearchRoutingModule,
     SharedModule,
     FlexLayoutModule,
+    GooglePlaceModule,
     ApplicationCommonModule,
     AngularMaterialModule,MatFormFieldModule,
     MatInputModule,MatRippleModule,FormsModule,ReactiveFormsModule,
