@@ -5,7 +5,7 @@
   <table>
     <tr>
       <td class="ageCont">
-        Age :
+       <label style="font-size: 15px;margin-right: 7px;margin-top: 11px;margin-top: 11px;">Age :</label> 
 
         <mat-form-field class="ageWidth">
           <input matInput class="age-input"  OnlyNumber="true" [maxlength]="3"  placeholder="From" name="ageFrom" [(ngModel)]="searchParams.ageRange.from">
@@ -24,18 +24,18 @@
       <td class="genderCont">
         <div class="flex-j">
           <div>
-            <label style="margin-right: 8px"> Gender :</label>
+            <label style="margin-right: 8px;font-size: 15px"> Gender :</label>
           </div>
-          <div style="display: flex;justify-content: space-between;width: 62%;margin-left: 26px;">
-            <mat-checkbox value="MALE" name="gender" [checked]="false" [(ngModel)]="genderMale">Male</mat-checkbox>
-            <mat-checkbox  value="FEMALE" name="gender" [checked]="false" [(ngModel)]="genderFemale">Female</mat-checkbox>
-            <mat-checkbox style="margin-bottom:16px;" value="TRANSGENDER" name="gender" [checked]="false" [(ngModel)]="genderTrans">Transgender</mat-checkbox>
+          <div style="display: flex;justify-content: space-between;width: 62%;margin-left: 26px;margin-top:11px">
+            <mat-checkbox style="font-size: 14px;margin-top:10px" value="MALE" name="gender" [checked]="false"  [(ngModel)]="genderMale">Male</mat-checkbox>
+            <mat-checkbox style="font-size: 14px;margin-top:10px"  value="FEMALE" name="gender" [checked]="false" [(ngModel)]="genderFemale">Female</mat-checkbox>
+            <mat-checkbox style="margin-bottom:16px;font-size: 14px;margin-top:10px" value="TRANSGENDER" name="gender" [checked]="false" [(ngModel)]="genderTrans">Transgender</mat-checkbox>
           </div>
         </div>
       </td>
     </tr>
     <tr>
-      <td colspan="2">
+      <td colspan="2" style="font-size: 15px;">
         Availablity Flags
         <br>
         <div class="flagTblGrp">
@@ -80,23 +80,23 @@
         <div class="flagInti">
           <div>
           <img src="assets/images/flag.png" alt="">
-          <span>Available within 2 weeks</span>
+          <span style="font-size: 13px;">Available within 2 weeks</span>
           </div>
           <div>
           <img src="assets/images/flag-copy.png" alt="">
-          <span>Available after 2 weeks</span></div>
+          <span style="font-size: 13px;">Available after 2 weeks</span></div>
         </div>
       </td>
     </tr>
     <tr class="spaceBtn">
       <td colspan="2">
         <div class="p-3px sortBy">
-          <div class="w-30per"><label>Level</label></div>
-          <div class="w-60per" style="margin-left: 20px">
+          <div class="w-30per"><label style="font-size: 14px;">Level</label></div>
+          <div class="w-60per" style="margin-left: 25px">
             <mat-radio-group name="experience" [(ngModel)]="searchParams.experienceLevel">
-              <mat-radio-button color="primary" name="experience" value="FRESHER" >Fresher<br><span class="exp-legend">(Less than 1 year work experience)</span></mat-radio-button>
-              <mat-radio-button color="primary" name="experience" value="EXPERIENCED" >Experienced<br><span  class="exp-legend">(More than 1 year work experience)</span></mat-radio-button>
-              <mat-radio-button style="margin-bottom:16px;" color="primary" name="experience" value="BOTH" >Both</mat-radio-button>
+              <mat-radio-button color="primary" name="experience" value="FRESHER" style="font-size: 14x; margin-top: 15px;" >Fresher<br><span class="exp-legend">(Less than 1 year work experience)</span></mat-radio-button>
+              <mat-radio-button color="primary" name="experience" value="EXPERIENCED" style="font-size: 14px; margin-top: 15px;" >Experienced<br><span  class="exp-legend">(More than 1 year work experience)</span></mat-radio-button>
+              <mat-radio-button style="margin-bottom:14px;" color="primary" name="experience" value="BOTH" style="font-size: 16px; margin-top: 9px;">Both<br><span  class="exp-legend"></span></mat-radio-button>
             </mat-radio-group>
           </div>
         </div>
@@ -106,12 +106,12 @@
         <td colspan="2">
           <div class="sortBy p-3px">
           <div class="w-30per">
-            <label>Prioritize by</label>
+            <label style="font-size: 14px;">Prioritize by</label>
           </div>
-          <div class="w-60per" style="margin-left: 20px">
+          <div class="w-60per" style="margin-left: 25px">
             <mat-radio-group name="prioritizeBy" [(ngModel)]="searchParams.prioritizeBy" style="display: flex;">
-              <mat-radio-button color="primary" name="prioritizeBy" value="PAST">Career Credentials</mat-radio-button>
-              <mat-radio-button color="primary" name="prioritizeBy" value="FUTURE">Alternate Career Preference</mat-radio-button>
+              <mat-radio-button  style="font-size: 14px; margin-top: 15px;" color="primary" name="prioritizeBy" value="PAST">Career Credentials</mat-radio-button>
+              <mat-radio-button  style="font-size: 14px; margin-top: 15px;" color="primary" name="prioritizeBy" value="FUTURE">Alternate Career Preference</mat-radio-button>
             </mat-radio-group>
           </div>
           </div>
@@ -121,12 +121,12 @@
       <td colspan="2">
         <div class="sortBy p-3px">
         <div class="w-30per">
-          <label>Sort search results by</label>
+          <label style="font-size: 14px;">Sort search results by</label>
         </div>
-        <div  class="w-60per" style="margin-left: 20px">
+        <div  class="w-60per" style="margin-left: 25px">
           <mat-radio-group name="sortResultsBy" [(ngModel)]="searchParams.sortResultsBy">
-            <mat-radio-button color="primary" name="sortResultsBy" value="CREDENTIALS">Credentials</mat-radio-button>
-            <mat-radio-button color="primary" name="sortResultsBy" value="TRAITS">Traits</mat-radio-button>
+            <mat-radio-button  style="font-size: 14px; margin-top: 15px;" color="primary" name="sortResultsBy" value="CREDENTIALS">Credentials</mat-radio-button>
+            <mat-radio-button  style="font-size: 14px; margin-top: 15px;" color="primary" name="sortResultsBy" value="TRAITS">Traits</mat-radio-button>
           </mat-radio-group>
         </div>
         </div>
