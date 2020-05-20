@@ -11,8 +11,10 @@
         name="username"
         (keypress)="isCheck($event)" 
         (keyup)="isCheck($event)"
-        [(ngModel)]="userName"
-        ></ngx-mat-intl-tel-input>
+        [(ngModel)]="userName">
+      </ngx-mat-intl-tel-input>
+        <!-- (keyup)="isCheck($event)" -->
+        <!-- (keypress)="isCheck($event)"  -->
         <!-- <mat-hint *ngIf="errorMap.get('phone')!=null">Please specify your mobile number</mat-hint> -->
       </mat-form-field>
       &nbsp;
