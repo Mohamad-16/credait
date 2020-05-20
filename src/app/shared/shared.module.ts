@@ -17,6 +17,8 @@ import { AlertPopupComponent } from './components/alert-popup/alert-popup.compon
 import { NorefundCheckboxComponent } from './components/norefund-checkbox/norefund-checkbox.component';
 import { CheckoutAddressComponent } from './components/checkout-address/checkout-address.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input'
+
 @NgModule({
   declarations: [
     LoginComponent,NorefundCheckboxComponent,CheckoutAddressComponent,
@@ -48,7 +50,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     AngularMaterialModule,
     FontAwesomeModule,
     FlexLayoutModule,
-    FormsModule,ReactiveFormsModule
+    FormsModule,ReactiveFormsModule,
+    NgxMatIntlTelInputModule
   ]
 })
 export class SharedModule { }

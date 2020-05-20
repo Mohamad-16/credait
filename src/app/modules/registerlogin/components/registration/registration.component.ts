@@ -131,7 +131,7 @@ export class RegistrationComponent implements OnInit{
 
   onChange(value: any) {
   }
-  
+
   CCMbl() {
   }
 
@@ -163,11 +163,13 @@ export class RegistrationComponent implements OnInit{
 
       // let localCCode = JSON.parse(JSON.stringify(iniCode));
 
-      let localCCode:any = {};
-      this.user.cCode = localCCode.iso2 || 'in';
-      localCCode.dialCode  ='91';
+      // let localCCode:any = {};
+      this.user.cCode =  this.user.cCode ? this.user.cCode : 'in';
+      // localCCode.dialCode  ='91';
 
-      this.user.mbNo = '+' + localCCode.dialCode + this.user.cntNo;
+      // this.user.mbNo = '+' + localCCode.dialCode + this.user.cntNo;
+      this.user.mbNo = this.user.cntNo
+
       this.isBusy = true;
       let user: User;
       user = Utils.cleanObject<User>(JSON.parse(JSON.stringify(this.user)));
@@ -188,6 +190,19 @@ export class RegistrationComponent implements OnInit{
 
   }
 
+  onCountryChange(event:any) {
+//     areaCodes: undefined
+// dialCode: "1"
+// flagClass: "US"
+// iso2: "us"
+// name: "United States"
+// placeHolder: "+12015550123"
+// priority: 0
+    console.log(event)
+    this.user.cCode = event.iso2
+
+  }
+
   getUserProfile(response: any): UserProfile {
     const userPro = new UserProfile();
     userPro.id = response.id;
@@ -204,6 +219,7 @@ export class RegistrationComponent implements OnInit{
   }
 
   validateRegister(validateCode:number):boolean {
+
     if (validateCode == 0){
       this.errorMap = new MapService();
     }
@@ -231,6 +247,7 @@ export class RegistrationComponent implements OnInit{
     }
 
     if (validateCode == 0 || validateCode == 4) {
+      console.log(`---------- this user ------`, this.user)
       if (this.user.cntNo == undefined
           || this.user.cntNo == null
           || this.user.cntNo == "") {
@@ -368,7 +385,7 @@ export class RegistrationComponent implements OnInit{
         localStorage.setItem('libAddId',App.userId);
         // this.state.go('app.profileSelection');
         this.router.navigate(['/profile-setup'])
-        
+
       },
       (error) => {
         this.isBusy = false;

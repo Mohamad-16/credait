@@ -29,8 +29,9 @@
           name="phone"
           [(ngModel)]="user.cntNo"
           (blur)="validateRegister(4)"
+          (countryChanged)="onCountryChange($event)"
           ></ngx-mat-intl-tel-input>
-          <mat-hint>Please specify your mobile number</mat-hint>
+          <mat-hint *ngIf="errorMap.get('phone')!=null">Please specify your mobile number</mat-hint>
 
       <!-- <mat-label>Your Mobile Number</mat-label> -->
 

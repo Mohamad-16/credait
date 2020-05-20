@@ -54,59 +54,60 @@ export const snakBarTimeOut = 7000;
 export const MESSAGES = {
     //refer all the message in /assets/i18n/en.json
         msg:{
-            "ERR1":"Unauthorized access", //unauthorized
-            "ERR2":"ERROR.MSG2", //mail mandatory
-            "ERR3":"ERROR.MSG3", //valid mail
-            "ERR4":"ERROR.MSG4", //password mandatory
-            "ERR5":"ERROR.MSG5", //first name
-            "ERR6":"ERROR.MSG6", //last name
-            "ERR7":"ERROR.MSG7", //mbl no mandatory
-            "ERR8":"ERROR.MSG8", //valid mbl no
-            "ERR9":"ERROR.MSG9", //dob mandatory
-            "ERR10":"ERROR.MSG10", //gender mandatory
-            "ERR11":"ERROR.MSG11", //mbl already exits
-            "ERR12":"ERROR.MSG12", //valid email/mbl no - login
-            "ERR13":"ERROR.MSG13", //otp mandatory
-            "ERR14":"ERROR.MSG14", //invalid otp
-            "ERR15":"ERROR.MSG15", //choose relationship
-            "ERR16":"ERROR.MSG16", //company name mandatory
-            "ERR17":"ERROR.MSG17", //industry mandatory
-            "ERR18":"ERROR.MSG18", //sub industry mandaotory
-            "ERR19":"ERROR.MSG19", //location mandatory
-            "ERR21":"ERROR.MSG21", //no of emp mandatory
-            "ERR22":"ERROR.MSG22", //file name mandatory
-            "ERR24":"ERROR.MSG24", //Reason can't be empty
-            "ERR27":"ERROR.MSG27", //Only 25 active searches allowed at a time. Send message to Credait feedback to increase this
-            "ERR28":"ERROR.MSG28", //Already this user was refered by you
-            "ERR29":"ERROR.MSG29", //Fill Mandatory Proccess Step
-            "ERR30":"ERROR.MSG30", //Category is Mandatory
-            "ERR31":"ERROR.MSG31", //Subject is Mandatory
-            "ERR32":"ERROR.MSG32", //Message is Mandatory
-            "ERR33":"ERROR.MSG33", //Name is Mandatory
+            "ERR1":"Unauthorized Access", //unauthorized
+            "ERR2":"Please specify an Email ID", //mail mandatory
+            "ERR3":"Please specify a valid Email ID", //valid mail
+            "ERR4":"Please specify your Password", //password mandatory
+            "ERR5":"Please specify your First Name", //first name
+            "ERR6":"Please specify your Last Name", //last name
+            "ERR7":"Please specify your mobile number", //mbl no mandatory
+            "ERR8":"Please specify a valid mobile number", //valid mbl no
+            "ERR9":"Please specify your Date of Birth", //dob mandatory
+            "ERR10":"Please specify your Gender", //gender mandatory
+            "ERR11":"This mobile number is already registered. If you suspect someone used it, choose 'Forgot Password' to claim it.", //mbl already exits
+            "ERR12":"Please specify your Email ID or Mobile Number", //valid email/mbl no - login
+            "ERR13":"OTP is mandatory", //otp mandatory
+            "ERR14":"Invalid OTP", //invalid otp
+            "ERR15":"Please choose relationship type", //choose relationship
+            "ERR16":"Company name is mandatory", //company name mandatory
+            "ERR17":"Industry is mandatory", //industry mandatory
+            "ERR18":"Sub Industry is mandatory", //sub industry mandaotory
+            "ERR19":"Location is mandatory", //location mandatory
+            "ERR21":"No. of employees is mandatory.", //no of emp mandatory
+            "ERR22":"Search file name is mandatory.", //file name mandatory
+            "ERR23":"The credentials you added is subjected to review. Please check your inbox for updates.", //Reason can't be empty,
+            "ERR24":"Reason can't be empty",
+            "ERR27":"Only 25 active searches allowed at a time. Please delete older active searches to continue.", //Only 25 active searches allowed at a time. Send message to Credait feedback to increase this
+            "ERR28":"This user or mobile number is already added by you (or someone)", //Already this user was refered by you
+            "ERR29":"Fill all mandatory field", //Fill Mandatory Proccess Step
+            "ERR30":"Category is mandatory", //Category is Mandatory
+            "ERR31":"Subject is mandatory", //Subject is Mandatory
+            "ERR32":"Message is mandatory", //Message is Mandatory
+            "ERR33":"Name is mandatory", //Name is Mandatory
             "ERR34":"Your contact details have been shared. Good luck.", //Your Details Shared //snack
-            "ERR36":"ERROR.MSG36", //Please type your old Password
-            "ERR37":"ERROR.MSG37", //Please type your new password
-            "ERR38":"ERROR.MSG38", //Please re-type your new password twice for validation
-            "ERR39":"ERROR.MSG39", //New password entries do not match
-            "ERR40":"ERROR.MSG40", //Already your have added 10 Company. You can't add anymore. Move to paid version
-            "ERR41":"ERROR.MSG41", //OTP sent
-            "ERR42":"ERROR.MSG42", //Search assigned to recruiter/manager.
+            "ERR36":"Please type your old password", //Please type your old Password
+            "ERR37":"Please type your new password", //Please type your new password
+            "ERR38":"Please re-type your new password again", //Please re-type your new password twice for validation
+            "ERR39":"New password entries did not match", //New password entries do not match
+            "ERR40":"You can add only 10 companies", //Already your have added 10 Company. You can't add anymore. Move to paid version
+            "ERR41":"OTP sent.", //OTP sent
+            "ERR42":"Search assigned to selected recruiter/manager.", //Search assigned to recruiter/manager.
             "ERR43":"This company has been blocked", //Company successfully blocked. //snack
-            "ERR44":"ERROR.MSG44", //Please check the agreement.
+            "ERR44":"Please mark the checkbox with a tick", //Please check the agreement.
             "ERR45":"This user has been detached", //detach request sent. // snack
             "ERR46":"This user has been deleted", //associate deleted. //snack
             "ERR47":"Unable to complete the action", //unable to complete the action. //snack
             "ERR48":"This company has been deleted", //company deleted. //sanck
             "ERR49":"Please choose a reason for deactivation", //user already exits. //snack
-            "ERR50":"ERROR.MSG50", //user already exits. //snack
-            "ERR51":"ERROR.MSG51", //password validation
-            "ERR52":"ERROR.MSG52", //password 8 len
+            "ERR50":"Comments are mandatory", //user already exits. //snack
+            "ERR51":"Password must contain 8 characters", //password validation
+            "ERR52":"Please select the designation type", //password 8 len
             "ERR53":"Your report has been sent successfully", //report spam
-            "ERR54":"ERROR.MSG54",
+            "ERR54":"Please select the designation type",
             "ERR55":"Your recruiter / hiring manager is assigned successfully" ,
             "ERR56":"Your recruiter / hiring manager is added successfully to the list",
             "ERR57":"This action is not valid",
-            "ERR58":"ERROR.MSG58",
+            "ERR58":"Unable to send OTP for this mobile number",
             "ERR59":"Please enter valid mobile number",
             "ERR60": "Invalid OTP or mobile number",
             "ERR61":"Unable to send OTP. Please try again.",
