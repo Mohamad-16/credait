@@ -54,7 +54,7 @@ import { ErrorshowService } from '../../../../data/service/error_show.service';
     </form>
     <div class="card-panel">
         <div class="col-md-3 col-xs-12 col-sm-4 ph-5" *ngFor="let credential of credentialsList">
-            <button md-button class="md-primary" (click)="getChoosenindustry(credential)">
+            <button mat-button class="md-primary" (click)="getChoosenindustry(credential)">
                 {{credential}}
             </button> </div>
     </div>
