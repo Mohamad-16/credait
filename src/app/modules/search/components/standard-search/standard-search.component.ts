@@ -194,10 +194,10 @@ export class StandardSearchComponent implements OnInit {
   city: String;
   getAddress(event: any){
     var address = event['formatted_address'];
-    console.log(address);
-    if(address) {
-      this.city = '';
-    }
+    console.log("address>>>",address);
+    // if(address) {
+    //   this.city = '';
+    // }
     // console.log(this.searchParams);
     if(this.searchParams){
       if(this.searchParams.searchLocation && (this.searchParams.searchLocation.indexOf(address) == -1) && (this.searchParams.searchLocation.length < 10)){
@@ -233,6 +233,8 @@ export class StandardSearchComponent implements OnInit {
       this.errorMap.remove("searchID");
     }
   }
+
+  
 
   openDefaultTokenDialog(){
     const config = new MatDialogConfig();
