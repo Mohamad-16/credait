@@ -16,8 +16,8 @@ import { ViewConversationPopupComponent } from '../view-conversation-popup/view-
 @Component({
   selector: 'app-search-candidate-profile',
   templateUrl: './search-candidate-profile.component.html',
-  // styleUrls: ['./search-candidate-profile.component.scss','../../../assets/bootstrap/bootstrap.css', '../../../assets/base/wave3.scss']
-  styleUrls: ['./search-candidate-profile.component.scss']
+  styleUrls: ['./search-candidate-profile.component.scss','../../../../../assets/base/bootstrap.css']
+  // styleUrls: ['./search-candidate-profile.component.scss']
 
 })
 export class SearchCandidateProfileComponent implements OnInit {
