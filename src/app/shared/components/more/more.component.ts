@@ -102,10 +102,14 @@ export class MoreComponent {
       this.isShowHomeIcon=false;
     }
     console.log(`current  url >>>>>>>>>>>>>>>>>>>>>>>>> `, this.router.url)
-    if(this.router.url === '/search' || this.router.url === '/search/result'){
+    if(this.router.url === '/search' || this.router.url === '/search/result'||this.router.url === '/search/candidate-profile'){
       this.isShowHomeIcon=true;
+    }
+    if(this.router.url === '/search' || this.router.url === '/search/result'||this.router.url === '/search/candidate-profile'
+    ||this.router.url ==='/home/inbox;categoryId=profile'||this.router.url === '/home/company'||this.router.url ==='/home/associate'){
       this.isShowVideoIcon=true;
     }
+
   }
 
   gotoMainProfile(){
