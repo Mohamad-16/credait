@@ -27,6 +27,7 @@ mat-toolbar{
      width: 95% ;
      margin: auto !important;
      display: flex;
+     align-items: center !important;
      justify-content: space-between !important;
    }
   }
@@ -49,7 +50,7 @@ mat-toolbar{
   .brand-logo{
      display: flex;
      justify-content: space-between;
-    align-items: center;
+     align-items: center;
     img{
       width: 100px;
     }
@@ -60,6 +61,12 @@ mat-toolbar{
       color: #959595;
       margin-right: 15px;
     }
+  }
+  .right{
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     flex-basis: 25%;
   }
   .app-toolbar-filler {
     flex: 1 1 auto;

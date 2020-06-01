@@ -5,13 +5,9 @@
         <a href="https://www.credait.com/" target="_blank"><img src="assets/images/logo.png" alt="Logo"></a><!--uiSref="login.Home.profilePage"-->
       </div>
     <!--<span class="-toolbar-filler"></span>-->
-    <div >
-      <div *ngIf="isShowLogin"  >
-        <app-login class="mobileHide"></app-login>
-      </div>
-      <div *ngIf="!isShowLogin"  >
-        <app-more></app-more>
-      </div>
+    <div class="right">
+        <app-login *ngIf="isShowLogin" class="mobileHide"></app-login>
+        <app-more *ngIf="!isShowLogin" style="display:flex;flex-basis:100%;" ></app-more>
     </div>
     
   </div>

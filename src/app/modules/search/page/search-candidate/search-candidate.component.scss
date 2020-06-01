@@ -41,7 +41,7 @@ app-go-back {
 @media (max-width: 767px) {
    .btnflex {
      display: flex;
-     flex-direction: column;
+     justify-content: center;
      width: 100%;
      .btn {
        margin-top: 8px;

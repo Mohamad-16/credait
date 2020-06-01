@@ -16,14 +16,12 @@ import { ErrorshowService } from '../../../../data/service/error_show.service';
       </i>
 </span>
 <app-dream-credential [userProfile]="cloneProfile"></app-dream-credential>
- <div class="footer-btn">
-    <div class="btn2-msg btn-2 posRel">
-    <button mat-raised-button (click)="dialogRef.close()">Cancel</button>
-    </div>
-    <div class="btn1-msg">
-    <button mat-raised-button color="primary" (click)="update()">Update</button>
-    </div>
+<div class="footer-btn">
+    <button  class="btn-2" mat-raised-button (click)="dialogRef.close()">Cancel</button>
+        <button mat-raised-button color="primary" (click)="update()">Update</button>
+   
 </div>
+ 
     </div>
     <app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>
 

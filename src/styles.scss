@@ -1596,21 +1596,44 @@ md-dialog-container{
   // top: 2px;
   // z-index: 9999999 !important;
   // cursor: pointer;
-  // >i{
-  //   font-size: 40px;
-  //   color: #000000;
-  // }
-  display: flex;
-  justify-content: flex-end;
-  position: relative;
-  bottom: 15px;
-  left: 15px;
+  
+  
+  position: absolute;
+  top: 2px;
+  right: 8px;
   cursor: pointer;
   img{
-    width: 25px;
+    width: 40px;
   }
+ 
 }
 
 .mat-progress-spinner circle, .mat-spinner circle {
   stroke: #3cb54b !important;
+}
+
+.mat-dialog-container{
+  position: relative;
+}
+
+.mat-standard-chip.mat-chip-with-trailing-icon{
+  margin: 0 4px !important;
+}
+.mat-chip.mat-standard-chip{
+  background: #efefef !important;
+}
+.mat-chip.mat-standard-chip:not(.mat-chip-disabled):active,
+.mat-chip.mat-standard-chip:not(.mat-chip-disabled):focus{
+  box-shadow: none !important;
+}
+
+.mat-standard-chip{
+  min-height: 20px !important;
+}
+.mat-standard-chip .mat-chip-remove.mat-icon{
+  top: 2px !important;
+}
+.mat-standard-chip.mat-chip-with-trailing-icon{
+  padding-top: 4px !important;
+  padding-bottom: 4px !important
 }

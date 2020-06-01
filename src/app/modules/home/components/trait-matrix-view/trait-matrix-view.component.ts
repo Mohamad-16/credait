@@ -11,19 +11,17 @@ import { MESSAGES, snakBarTimeOut } from 'src/app/app.constants';
 <div class="EditTrait">
   <span class="commonCloseBtn" (click)="dialogRef.close()">
 
-  <i class="fa fa-times-circle" aria-hidden="true" style="position:fixed">
+  <i class="fa fa-times-circle" aria-hidden="true" >
             <img class='closeIcon' src="../../../../../assets/images/download.png" alt="">
           </i>
 </span>
 <app-trait-matrix [userProfile]="cloneProfile"></app-trait-matrix>
-  <div class="footer-btn padCls">
-    <div class="btn2-msg btn-2 rButton">
-    <button mat-raised-button (click)="dialogRef.close()">Cancel</button>
-    </div>
-        <div class="btn1-msg">
-    <button mat-raised-button color="primary" (click)="update()">Update</button>
-    </div>
+<div class="footer-btn">
+    <button  class="btn-2" mat-raised-button (click)="dialogRef.close()">Cancel</button>
+        <button mat-raised-button color="primary" (click)="update()">Update</button>
+   
 </div>
+ 
     </div>
     <app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>
 `,

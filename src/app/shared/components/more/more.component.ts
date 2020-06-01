@@ -3,6 +3,7 @@ import { PlatformLocation } from '@angular/common'
 import { DomSanitizer } from '@angular/platform-browser';
 import { App } from 'src/app/app.common';
 import { MatDialogRef, MatDialog } from '@angular/material/dialog';
+import { NavigationStart, NavigationError, NavigationEnd } from '@angular/router';
 // import { StateService,TransitionService,UIRouter} from "ui-router-ng2"
 // import { App } from '../../app.common'
 // import {ConfirmDialogService} from "../../services/confirm-dialog.service";
@@ -106,10 +107,21 @@ export class MoreComponent {
       this.isShowHomeIcon=true;
     }
     if(this.router.url === '/search' || this.router.url === '/search/result'||this.router.url === '/search/candidate-profile'
-    ||this.router.url ==='/home/inbox;categoryId=profile'||this.router.url === '/home/company'||this.router.url ==='/home/associate'){
+    || this.router.url === '/home/company'||this.router.url ==='/home/associate'){
       this.isShowVideoIcon=true;
     }
-
+    this.router.events.subscribe((val) => {
+      // see also 
+      if(val instanceof NavigationEnd){
+        if(val.url === '/home/inbox;categoryId=profile' || val.url === '/home/associate' || val.url === '/home/company' 
+         || val.url === '/home/inbox;categoryId=company' || val.url === '/home/inbox;categoryId=associate'){
+           this.isShowVideoIcon = true;
+        }
+        else{
+          this.isShowVideoIcon = false;
+        }
+      }
+  });
   }
 
   gotoMainProfile(){

@@ -23,13 +23,10 @@ import { ErrorshowService } from '../../../../data/service/error_show.service';
           </div>
         </div>
         <div class="footer-btn">
-            <div class="btn2-msg btn-2 posRel">
-               <button mat-raised-button (click)="dialogRef.close()" class="btn2">Cancel</button>
-            </div>
-                <div class="btn1-msg">
-               <button mat-raised-button color="primary" (click)="update()" [disabled]="!isValid">Update</button>
-            </div>
-        </div>
+           <button  class="btn-2" mat-raised-button (click)="dialogRef.close()">Cancel</button>
+            <button mat-raised-button color="primary" (click)="update()">Update</button>
+   
+</div>
 </div>
     <app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>
 

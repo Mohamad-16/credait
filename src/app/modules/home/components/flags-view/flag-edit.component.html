@@ -6,12 +6,15 @@
   </span>
 <app-available-flag (validatorEmit)="isCheckLocation($event)"  [userProfile]="cloneProfile"></app-available-flag>
 <div class="footer-btn">
-    <div class="btn2-msg padCls">
-    <button mat-raised-button class="btn-2" (click)="dialogRef.close()">Cancel</button>
+    <button  class="btn-2" mat-raised-button (click)="dialogRef.close()">Cancel</button>
+        <button mat-raised-button color="primary" [disabled]="isLocation" (click)="update()">Update</button>
+    <!-- <div class="btn2-msg padCls">
+        
+    <button  class="btn-2" (click)="dialogRef.close()">Cancel</button>
     </div>
     <div class="btn1-msg">
-    <button mat-raised-button color="primary" [disabled]="isLocation" (click)="update()">Update</button>
-    </div>
+    <button  color="primary" [disabled]="isLocation" (click)="update()">Update</button>
+    </div> -->
 </div>
-    </div>
+ </div>
     <app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>
