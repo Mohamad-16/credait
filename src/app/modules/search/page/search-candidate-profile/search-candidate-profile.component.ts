@@ -39,11 +39,12 @@ export class SearchCandidateProfileComponent implements OnInit {
     //private trans: Transition,
     private searchService: SearchServices, private errorShowService: ErrorshowService,
     private router:Router) {
-      router.events.pipe(
-        filter((e) => e instanceof RouterEvent)
-     ).subscribe((e: RouterEvent) => {
-       console.log(this.router.url, e.url);
-     });
+      if(localStorage.getItem("targetTestPage")){
+         this.router.navigateByUrl('/search/candidate-profile');
+         localStorage.removeItem("targetTestPage");
+       }else{
+        this.router.navigateByUrl('/home');       }
+      
 
     if(App.isNewSearch == '1'){
       this.isNewSearch=false;
