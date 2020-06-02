@@ -34,10 +34,9 @@ import { TokenDialogComponent } from 'src/app/modules/home/components/tokendialo
 import { TimeExpiredTokenDialogComponent } from '../timeexpiredtokendialog/timeexpiredtokendialog.component';
 import { TokenfreedialogComponent } from '../tokenfreedialog/tokenfreedialog.component';
 import { ActivateTokenfreedialogComponent } from '../activatetokenfreedialog/activatetokenfreedialog.component';
-import { Router, RouterEvent, ActivatedRoute, RouterState } from '@angular/router';
+import { Router, RouterEvent } from '@angular/router';
 import { GooglePlaceDirective } from 'ngx-google-places-autocomplete';
 import { filter } from 'rxjs/operators';
-import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-standard-search',
@@ -147,7 +146,7 @@ export class StandardSearchComponent implements OnInit {
     //private translate: TranslateService,
      public viewContainerRef: ViewContainerRef, 
      private router:Router,
-     private aRoute:ActivatedRoute,
+     //private router: UIRouter,
      private snackBar:MatSnackBar, private companyService: CompanyServices, private accountService: AccountServices) {
     // App.userId;
     //translate.use('en');
@@ -168,7 +167,16 @@ export class StandardSearchComponent implements OnInit {
       }
     );
     this.getAutoCompleteLists();
-    
+    router.events.pipe(
+      filter((e) => e instanceof RouterEvent)
+   ).subscribe((e: RouterEvent) => {
+     if(this.router.url === '/search'){
+        if(e.url === '/home/myPay;isCategory=profile'){
+         // this.router.navigateByUrl('/home/myPay;isCategory=profile')
+        }
+     }
+     console.log(this.router.url, e.url);
+   });
   }
 
   ngOnInit() {
@@ -633,8 +641,9 @@ export class StandardSearchComponent implements OnInit {
       if(type == "Individual"){
         this.catId = 'profile';
        // this.state.go('app.CredaitHome.Payment');
-       this.router.navigate(['../home/myPay',{isCategory:this.catId}],{ relativeTo: this.aRoute })
-        // this.serv.raiseEvent("me")
+       this.router.navigate(['/home'])
+       localStorage.setItem('fromSearch',this.catId);
+        this.serv.raiseEvent("me")
       }else{
         this.catId = 'company';
        // this.state.go('app.CredaitHome.CompanyPayment');
