@@ -4,7 +4,9 @@
     <div class="brand-logo">
         <a href="https://www.credait.com/" target="_blank"><img src="assets/images/logo.png" alt="Logo"></a><!--uiSref="login.Home.profilePage"-->
       </div>
-    <!--<span class="-toolbar-filler"></span>-->
+    <div class="search-alert" *ngIf="isShowAlert">
+        Do not press the browser ‘back’ button. Your search results will be lost.
+    </div>  
     <div class="right">
         <app-login *ngIf="isShowLogin" class="mobileHide"></app-login>
         <app-more *ngIf="!isShowLogin" style="display:flex;flex-basis:100%;" ></app-more>

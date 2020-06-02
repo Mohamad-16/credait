@@ -12,7 +12,8 @@ import { NgForm } from '@angular/forms';
 import { CreditSerivces } from 'src/app/data/service/credit.services';
 import { NorefundCheckboxComponent } from 'src/app/shared/components/norefund-checkbox/norefund-checkbox.component';
 import { CheckoutAddressComponent } from 'src/app/shared/components/checkout-address/checkout-address.component';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, NavigationEnd, ChildActivationEnd, ActivationEnd, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
+import {filter} from 'rxjs/operators';
 
 @Component({
   selector: 'app-payment',
@@ -47,7 +48,7 @@ export class PaymentComponent implements OnInit, OnDestroy {
     private serv:SharedNavigate,private router:Router,
     private snackBar: MatSnackBar,private acRoute:ActivatedRoute,
     public vcr: ViewContainerRef,public dialog: MatDialog) {
-      //this.state = stateService;
+      
   }
 
   // @ViewChild('frm') public userFrm: NgForm;

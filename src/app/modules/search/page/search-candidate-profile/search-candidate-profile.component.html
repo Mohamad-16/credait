@@ -9,7 +9,7 @@
     <a uiSref="app.candidateProfile">Candidate Profile</a>
     </div>
 </div> -->
-<div class="container-fluid alignCenter" style="position: relative; top: 50px;  padding-bottom: 20px" >
+<div class="container-fluid alignCenter" style="position: relative; top: 50px;  padding-bottom: 20px ; margin: 0 10%;" >
     <!--<app-go-back style="position: absolute; left: 0;"></app-go-back>-->
     <div class="col-xs-5 wfull mb-3 plr0">
         <div class="row">
@@ -25,8 +25,9 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xs-12 text-center" style="margin-top: 32px; margin-bottom: 15px;">
-                <div class="d-inline-flex align-items-center justify-content-center w-80per mb-2">
+            <div class="col-xs-12 text-center" style="margin-top: 32px; margin-bottom: 15px;display: flex;
+            justify-content: center;">
+                <div class="w-80per mb-2" style="display:flex;justify-content:center">
                     <mat-progress-bar mode="determinate"
                                      color="primary"
                                      value="{{userDetails.credentialsInPercentage}}"
@@ -46,7 +47,6 @@
                               border-top-right-radius: 15px;
                               position: relative;
                               left: -1px;
-                              margin-left: 50%;
                               width: 50%;">
                     </mat-progress-bar>
                 </div>
@@ -57,22 +57,37 @@
                 User Details
             </div>
             <div class="panel-body" style="padding: 7px 15px;">
-                <div class="d-flex justify-content-between">
-                    <div>
-                        <ul class="list-unstyled text-left">
-                            <li class="capitalize" *ngIf="userDetails.name && userDetails.name.firstName && userDetails.name.lastName">{{userDetails.name.firstName}} {{userDetails.name.lastName}}</li>
-                            <li *ngIf="userDetails.location">{{userDetails.location}}</li>
-                            <li *ngIf="userDetails.gender">{{userDetails.gender}}</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <ul class="list-unstyled text-right">
-                            <li *ngIf="userDetails.emailId">{{userDetails.emailId}}</li>
-                            <li *ngIf="userDetails.mbNo">{{userDetails.mbNo}}</li>
-                            <li *ngIf="userDetails.mbNo">{{getAge(userDetails.dob | date :  'yyyy MM dd')}}</li>
-                        </ul>
-                    </div>
+                <div class="user-info">
+                        <div class="first">
+                                <span *ngIf="userDetails.name && userDetails.name.firstName && userDetails.name.lastName">
+                                        {{userDetails.name.firstName}} {{userDetails.name.lastName}}
+                                </span>
+                                <span *ngIf="userDetails.emailId">
+                                        {{userDetails.emailId}}
+                                </span>
+                               
+                                
+                            </div>
+                            <div class="second">
+                                    <span *ngIf="userDetails.location">
+                                            {{userDetails.location}}
+                                    </span>
+                                    <span *ngIf="userDetails.mbNo">
+                                            {{userDetails.mbNo}}
+                                    </span>
+                                   
+                                </div>
+                                <div class="third">
+                                        <span *ngIf="userDetails.gender">
+                                                {{userDetails.gender}}
+                                        </span>
+                                        <span *ngIf="userDetails.mbNo">
+                                                {{getAge(userDetails.dob | date :  'yyyy MM dd')}}
+                                        </span>
+                                </div>
+                           
                 </div>
+                   
             </div>
         </div><!--Panel Ends-->
         <div class="panel panel-default flagComp mt-1">
@@ -120,7 +135,7 @@
         </div><!--Panel Ends-->
         <div class="row">
             <div class="col-xs-12 d-flex justify-content-between">
-                <button *ngIf="userDetails.shared == true && userDetails.visibility == 'CONFIDENTIAL'" class="btn btn-green"
+                <button style="padding:6px 12px;" *ngIf="userDetails.shared == true && userDetails.visibility == 'CONFIDENTIAL'" class="btn btn-green"
                         mat-raised-button style="width: 49%">
                     Contact Shared
                 </button>
@@ -128,7 +143,8 @@
                         *ngIf="userDetails.shared == false"
                         (click)="sendRequest(userDetails)"
                         mat-raised-button
-                        [ngClass]="userDetails.isRequested ? 'w-49' : 'w-100 btn btn-gray btn-gray-border-only'"
+                        style="padding:6px 12px;"
+                        [ngClass]="userDetails.isRequested ? 'w-49per' : 'w-100per btn btn-gray btn-gray-border-only'"
                         [disabled] = "userDetails.isRequested || isShowPublic">
                         {{userDetails.isRequested || isShowPublic ? 'Request Sent' : 'Request Contact Details'}}
                 </button>
@@ -146,8 +162,8 @@
                 Credentials
             </div>
             <div class="panel-body pb-0">
-                <table class="table table-bordered" *ngIf="isCredFuture" style="min-height: 72vh;">
-                    <thead class="bg-none" style="background: transparent !important;">
+                <table class="table table-bordered dreamtable" *ngIf="isCredFuture" style="min-height: 72vh;">
+                    <thead class="bg-none">
                     <th class="w-110px">Metrics</th>
                     <th class="w-145px">Alternate Career Credentials</th>
                     </thead>
@@ -232,7 +248,7 @@
                     </tr>
                     </tbody>
                 </table>
-                <table class="table table-bordered" *ngIf="!isCredFuture" style="min-height: 72vh;">
+                <table class="table table-bordered dreamtable" *ngIf="!isCredFuture" style="min-height: 72vh;">
                     <thead class="bg-none" style="background: transparent !important;">
                     <th class="w-110px">Metrics</th>
                     <th class="w-145px">Career Credentials</th>
@@ -321,7 +337,7 @@
             </div>
         </div>
     </div>
-    <div class="col-xs-3 wfull">
+    <div class="col-xs-3 wfull dreamc">
         <div class="panel panel-default flagComp  fullheight">
             <div class="panel-heading">
                 Dream Credentials

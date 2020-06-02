@@ -24,7 +24,11 @@
       <mat-hint style="position: absolute;top: 30px;" align="start" *ngIf="validSearchId">This field is required</mat-hint>
     </mat-form-field>
 
-    <div class="full-wid"><div *ngIf="popupTokenType" class="inline-block"><span class="remaining-token-txt">{{popupTokenType}} tokens remaining: </span><span class="gren-txt">{{token}}</span></div> <div class="buymore-btn-sec"><button (click)="buyMoreBtn(btnPurchaseType)" class="buymore-btn" >Buy More</button></div></div>
+    <div class="full-wid"><div *ngIf="popupTokenType" class="inline-block">
+      <span class="remaining-token-txt">{{popupTokenType}} tokens remaining: </span>
+      <span class="gren-txt">{{token}}</span></div> <div class="buymore-btn-sec">
+      <button (click)="buyMoreBtn(btnPurchaseType)" class="buymore-btn" >Buy More</button>
+    </div></div>
     <!-- <md-input style="margin-top:10px;margin-bottom:0px;" [disabled]="isRecruiter || isHiringManager" name="fileName" placeholder="Search Name (for later reference from Draft / Active / Completed Search)" [(ngModel)]="searchParams.searchName"  (keyup)="isValidField()">
       <md-hint align="start" *ngIf="validSearchName">Search name is mandatory</md-hint>
     </md-input> -->
@@ -35,36 +39,24 @@
     <!-- <md-input [disabled]="isRecruiter || isHiringManager" name="candidateLocation" placeholder="Search Candidate from (City, State, or Country)" [(ngModel)]="searchParams.searchLocation"></md-input> -->
 
     <div class="ngTagInput">
-        <!-- <div class="cred-label loc_label"> 
-          <span>City</span>
-        </div> -->
-        <!-- <tag-input flex="100" [(ngModel)]="searchParams.searchLocation"
-        [disabled]="true"
-                 [placeholder]="''"
-                 [secondaryPlaceholder]="''"
-                 [onlyFromAutocomplete]="true"
-                 [editable]="false"
-                 [maxItems]="10"
-                 [removable]="true"
-                 [modelAsStrings]="true"
-                 [displayBy]="'value'">
-      </tag-input> -->
-        <!-- <input flex="100" class="location" id="location" style="font-size: 15px;" 
-        [(ngModel)]="city" placeholder="Ex : Mumbai" (keyup.enter)="isEnter($event)"
-        (setAddress) = "getAddress($event)" ng2-google-place-autocomplete/> -->
-<!-- 
-        <input flex="100" class="location" id="location" style="font-size: 15px;" 
-        [(ngModel)]="city" placeholder="Ex : Mumbai" (keyup)="isEnter($event)"
-        (setAddress) = "getAddress($event)" ngx-google-places-autocomplete/> -->
-
-        <!-- <input flex="100" class="location" id="location" style="font-size: 15px;" 
-        [(ngModel)]="city" placeholder="Ex : Mumbai"  #placesRef="ngx-places" (onAddressChange)="getAddress($event)" ngx-google-places-autocomplete/> -->
-
         <mat-form-field class="nameCls">
-          <mat-label>City</mat-label>
-          <input matInput flex="100" class="location" id="location" style="font-size: 15px;" 
-          [(ngModel)]="city" placeholder="Ex : Mumbai" #placesRef="ngx-places" (onAddressChange)="getAddress($event)" ngx-google-places-autocomplete/>
-        </mat-form-field>
+            <mat-label>City</mat-label>
+
+            <mat-chip-list #location >
+              <mat-chip *ngFor="let location of searchParams.searchLocation" [selectable]="true"
+                       [removable]="true" (removed)="searchParams.searchLocation.splice(searchParams.searchLocation.indexOf(location),1)">
+                {{location}}
+                <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
+              </mat-chip>
+              <input matInput flex="100" class="location" id="location" style="font-size: 15px;" 
+          [(ngModel)]="city" [matChipInputFor]="location" placeholder="Ex : Mumbai" #placesRef="ngx-places" (onAddressChange)="getAddress($event)" ngx-google-places-autocomplete/>
+            </mat-chip-list>
+          </mat-form-field>
+
+        <!-- <mat-form-field >
+          
+          
+        </mat-form-field> -->
 
       <!-- <div class="cred-label" *ngIf="searchParams.searchLocation && searchParams.searchLocation.length != 0" > City </div>
       <tag-input [(ngModel)]="searchParams.searchLocation"

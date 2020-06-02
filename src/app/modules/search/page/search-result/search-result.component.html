@@ -230,26 +230,27 @@
                         <div fxFlex="15"><span fxLayoutAlign="space-around center">{{getRoundNumber(userDetail.traitsInPercentage)}}%</span></div>
                     </td>
                     <td class="t6 text-center " (click)="preventFunc($event)">
-                        <div class="d-flex justify-content-around" style="width: 100%" *ngIf="searchStatus != 'COMPLETED'">
-                            <div style="width: 280px;">
+                        <div class="d-flex justify-content-around" style="width: 100%;display: flex; align-items: center" *ngIf="searchStatus != 'COMPLETED'">
                             <div *ngIf="userDetail.shared == false">
-                                <button md-button *ngIf="userDetail.isRequested"  [style.color]="userDetail.isRequested ? 'orange' : ''" color="primary" (click)="requestContactPopup(userDetail.id)" [ngClass]="userDetail.isRequested ? 'btn' : 'btn btn-gray btn-gray-border-only'"  [disabled]="userDetail.isRequested" >
+                                <button mat-raised-button class="w-100per btn btn-gray btn-gray-border-only"
+                        style="padding:6px 12px;" *ngIf="userDetail.isRequested"  [style.color]="userDetail.isRequested ? 'orange' : ''" color="primary" (click)="requestContactPopup(userDetail.id)" [ngClass]="userDetail.isRequested ? 'btn' : 'btn btn-gray btn-gray-border-only'"  [disabled]="userDetail.isRequested" >
                                     {{userDetail.isRequested ? 'Request Sent' : 'Request Contact Details'}}
                                 </button>
-                                <button md-button *ngIf="!userDetail.isRequested" [style.color]="userDetail.isRequested ? 'orange' : ''" color="primary" (click)="requestContactPopup(userDetail.id)" [ngClass]="userDetail.isRequested ? 'btn' : 'btn btn-gray btn-gray-border-only'"  [disabled]="userDetail.isRequested" md-tooltip="Click here to message this candidate">
+                                <button mat-raised-button class="w-100per btn btn-gray btn-gray-border-only"
+                        style="padding:6px 12px;" *ngIf="!userDetail.isRequested" [style.color]="userDetail.isRequested ? 'orange' : ''" color="primary" (click)="requestContactPopup(userDetail.id)" [ngClass]="userDetail.isRequested ? 'btn' : 'btn btn-gray btn-gray-border-only'"  [disabled]="userDetail.isRequested" md-tooltip="Click here to message this candidate">
                                     {{userDetail.isRequested ? 'Request Sent' : 'Request Contact Details'}}
                                 </button>
                             </div>
-                            </div>
-                            <div style="width: 280px">
-                                <div *ngIf="userDetail.visibility == 'CONFIDENTIAL' && userDetail.shared == true">
-                                    <button md-button color="primary" class="btn btn-gray btn-gray-border-only" [disabled]="userDetail.shared">
+                            <div *ngIf="userDetail.visibility == 'CONFIDENTIAL' && userDetail.shared == true">
+                                <div >
+                                    <button mat-raised-button class="w-100per btn btn-gray btn-gray-border-only"
+                        style="padding:6px 12px;" color="primary" class="btn btn-gray btn-gray-border-only" [disabled]="userDetail.shared">
                                         Contact Shared
                                     </button>
                                 </div>
                             </div>
                             <div style="width: 120px;text-align: center" class="delIcon">
-                                <a href="javascript:void(0);" style="margin-left: 20px;" (click)="delResultList(userDetail.id,i)"><i class="material-icons">delete</i></a>
+                                <a href="javascript:void(0);" style="margin-left: 10px;" (click)="delResultList(userDetail.id,i)"><i class="material-icons">delete</i></a>
                             </div>
                         </div>
                     </td>

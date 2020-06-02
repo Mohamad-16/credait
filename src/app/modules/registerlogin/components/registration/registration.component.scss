@@ -6,6 +6,7 @@
     border: 1px solid #e3e4e3;
     border-radius: 12px;
     color: #989898 !important;
+    margin-top: 60px;
     p{
             color: #34da6d;
             font-weight: bold;
@@ -724,7 +725,12 @@ input::-webkit-input-placeholder {
 
 
 
-
+.flex-l-f{
+    display: flex;
+    .f-name{
+        margin-right: 5px
+    }
+}
 
 
 // change 
@@ -819,5 +825,6 @@ input::-webkit-input-placeholder {
 .containerX
 {
     padding-top: 0px;
-    margin-top: 24px;
+    margin-top: 200px;
+    margin-bottom: 60px;
 }

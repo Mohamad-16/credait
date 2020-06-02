@@ -1637,3 +1637,13 @@ md-dialog-container{
   padding-top: 4px !important;
   padding-bottom: 4px !important
 }
+.ngx-mat-tel-input-container{
+  button{
+    display: flex;
+  }
+}
+
+.mat-progress-bar.mat-accent .mat-progress-bar-buffer,
+.mat-progress-bar.mat-accent .mat-progress-bar-fill::after{
+  background-color: #f8bbd0 !important;
+}

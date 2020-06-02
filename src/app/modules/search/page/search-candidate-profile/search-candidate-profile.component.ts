@@ -11,6 +11,8 @@ import {Utils} from "src/app/utils/Utils";
 import {SearchServices} from 'src/app/data/service/search.services'
 import {ErrorshowService} from "src/app/data/service/error_show.service";
 import { ViewConversationPopupComponent } from '../view-conversation-popup/view-conversation-popup.component';
+import { ActivatedRoute, Router, NavigationEnd, RouterEvent } from '@angular/router';
+import { filter } from 'rxjs/operators';
 
 
 @Component({
@@ -35,8 +37,14 @@ export class SearchCandidateProfileComponent implements OnInit {
 
   constructor(public dialog: MatDialog, public vcr: ViewContainerRef,
     //private trans: Transition,
-    private searchService: SearchServices, private errorShowService: ErrorshowService) {
-      debugger;
+    private searchService: SearchServices, private errorShowService: ErrorshowService,
+    private router:Router) {
+      router.events.pipe(
+        filter((e) => e instanceof RouterEvent)
+     ).subscribe((e: RouterEvent) => {
+       console.log(this.router.url, e.url);
+     });
+
     if(App.isNewSearch == '1'){
       this.isNewSearch=false;
     }else {

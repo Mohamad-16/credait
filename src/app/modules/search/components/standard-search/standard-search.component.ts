@@ -191,13 +191,13 @@ export class StandardSearchComponent implements OnInit {
 
   }
 
-  city: String;
+  city: any;
   getAddress(event: any){
     var address = event['formatted_address'];
     console.log("address>>>",address);
-    // if(address) {
-    //   this.city = '';
-    // }
+    if(address) {
+      this.city = '';
+    }
     // console.log(this.searchParams);
     if(this.searchParams){
       if(this.searchParams.searchLocation && (this.searchParams.searchLocation.indexOf(address) == -1) && (this.searchParams.searchLocation.length < 10)){
@@ -631,12 +631,11 @@ export class StandardSearchComponent implements OnInit {
         this.catId = 'profile';
        // this.state.go('app.CredaitHome.Payment');
        this.router.navigate(['/home/myPay',{isCategory:this.catId}])
-        this.serv.raiseEvent("me")
+        // this.serv.raiseEvent("me")
       }else{
         this.catId = 'company';
        // this.state.go('app.CredaitHome.CompanyPayment');
        this.router.navigate(['/home/myPay',{isCategory:this.catId}])
-
         this.serv.raiseEvent("company")
       }
   }

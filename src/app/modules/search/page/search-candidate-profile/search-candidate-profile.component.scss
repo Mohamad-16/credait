@@ -115,6 +115,49 @@ md-card {
   pointer-events: none;
   cursor: default;
 }
+
+
+.user-info{
+  display: flex;
+  flex-direction: column;
+  >div{
+    display: flex;
+    justify-content: space-between;
+    span{
+      margin-bottom: 10px;
+    }
+   
+  }
+}
+.traitMat{
+  display: flex;
+  justify-content: space-around;
+
+  >div{
+    margin-right: 5px;
+  }
+}
+.dreamtable{
+   th{
+    position: relative;
+    color: #6a6a6a;
+    font-size: 13px;
+    font-weight: normal;
+    padding: 6px 8px !important;
+    vertical-align: middle !important;
+    background: #f8f8f8 !important;  }
+}
+
+table{
+  ul{
+    list-style: none;
+  }
+}
+div{
+  ul{
+    list-style: none;
+  }
+}
 @media (max-width: 1024px) {
   .wfull {
     width: 100% !important;
