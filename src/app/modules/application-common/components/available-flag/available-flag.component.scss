@@ -55,6 +55,8 @@
   color: #999;
   font-size: 18px;
   font-weight: 400;
+  display: flex;
+  align-items: center;
   .fresher{
     margin: 0px;
     width: 180px !important;
@@ -119,7 +121,7 @@
 
 #availFlagsComp {
   // background: #FCFCFC;
-  // border-radius: 12px;
+  
   .pad {
     padding: 6px 0px;
   }
@@ -151,7 +153,7 @@
       display: -ms-flexbox;
       display: flex;
       height: 10px;
-      border: 1px solid #efefef;
+      border: 2px solid #efefef;
       padding-bottom: 32px;
       -ms-flex-align: center;
       align-items: center;
@@ -191,6 +193,7 @@
   }
   .text-left {
     text-align: left;
+    flex-basis: 50%;
   }
   .pl-0 {
     padding-left: 0;
@@ -201,8 +204,7 @@
 
 }
 .flagTitle {
-  display: inline-block;
-  width: 130px;
+  
 }
 
 

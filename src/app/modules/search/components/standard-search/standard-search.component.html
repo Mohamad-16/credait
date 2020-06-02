@@ -114,7 +114,7 @@
             {{industry}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
-          <input placeholder="Industry" [style.max-width]="searchParams.credentials.industry.length == '3' || searchParams.credentials.industry.length == '2'? '1px': ''" 
+          <input placeholder="Industry" [style.max-width]="searchParams.credentials.industry.length === 3 || searchParams.credentials.industry.length === 2? '1px': ''" 
           
                  [matChipInputFor]="industry">
         </mat-chip-list>
@@ -156,7 +156,7 @@
             {{subIn}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
-          <input placeholder="Sub Industry" [style.max-width]="searchParams.credentials.subIndustry.length == '3' || searchParams.credentials.subIndustry.length == '2'? '1px': ''" 
+          <input placeholder="Sub Industry" [style.max-width]="searchParams.credentials.subIndustry.length === 3 || searchParams.credentials.subIndustry.length === 2 ? '1px': ''" 
                  [matChipInputFor]="subindustry">
         </mat-chip-list>
       </mat-form-field>
@@ -197,7 +197,7 @@
             {{subIn}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
-          <input placeholder="Subject Expertise" [style.max-width]="searchParams.credentials.subjectExpertise && (searchParams.credentials.subjectExpertise.length == '3' || searchParams.credentials.subjectExpertise.length == '2')? '1px': ''" 
+          <input placeholder="Subject Expertise" [style.max-width]="searchParams.credentials.subjectExpertise && (searchParams.credentials.subjectExpertise.length === 3 || searchParams.credentials.subjectExpertise.length === 2)? '1px': ''" 
                  [matChipInputFor]="subexperties">
         </mat-chip-list>
       </mat-form-field>
@@ -237,7 +237,7 @@
             {{talent}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
-          <input placeholder="Super Skills" [style.max-width]="searchParams.credentials.talents.length == '3' || searchParams.credentials.talents.length == '2'? '1px': ''"
+          <input placeholder="Super Skills" [style.max-width]="searchParams.credentials.talents.length === 3 || searchParams.credentials.talents.length === 2 ? '1px': ''"
                  [matChipInputFor]="talentVal">
         </mat-chip-list>
       </mat-form-field>
@@ -276,7 +276,7 @@
             {{sftools}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
-          <input placeholder="Tools / Software" [style.max-width]="searchParams.credentials.tools.length == '3' || searchParams.credentials.tools.length == '2'? '1px': ''"
+          <input placeholder="Tools / Software" [style.max-width]="searchParams.credentials.tools.length === 3 || searchParams.credentials.tools.length === 2 ? '1px': ''"
                  [matChipInputFor]="toolsSoft">
         </mat-chip-list>
       </mat-form-field>
@@ -316,7 +316,7 @@
             {{lan}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
-          <input placeholder="Spoken Languages" [style.max-width]="searchParams.credentials.spokenLanguages.length == '3' || searchParams.credentials.spokenLanguages.length == '2'? '1px': ''"
+          <input placeholder="Spoken Languages" [style.max-width]="searchParams.credentials.spokenLanguages.length === 3 || searchParams.credentials.spokenLanguages.length === 2 ? '1px': ''"
                  [matChipInputFor]="spLanguage">
         </mat-chip-list>
       </mat-form-field>
