@@ -63,14 +63,11 @@ mat-toolbar{
     }
   }
   .search-alert{
-    display: flex;
-    align-items: center;
-    border: 1px solid #ffbbbb;
+    border: 1px solid #837e7e;
     padding: 10px;
-    font-size: 0.6em;
     color: #f91b1b;
+    font-size: 0.65em;
     background-color: #ffe4e4;
-    overflow-wrap: break-word;
   }
   .right{
      display: flex;
@@ -135,8 +132,8 @@ mat-toolbar{
     }
 
     .search-alert{
-      width: 50%;
-      font-size: 16px;
+      width: 100%;
+      font-size: 0.5em;
     }
   
   }
