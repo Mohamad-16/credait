@@ -52,13 +52,13 @@ export class ActivateTokenfreedialogComponent implements OnInit {
     //redirect the payment page when user dont have tokenCreditSerivces
       if(type == "Individual"){
         this.catId = 'profile';
-        this.router.navigate(['/home/myPay',{isCategory:this.catId}])
         this.serv.raiseEvent("me")
       }else{
         this.catId = 'company';
-        this.router.navigate(['/home/myPay',{isCategory:this.catId}])
         this.serv.raiseEvent("company")
       }
+      this.router.navigate(['/home/myPay',{isCategory:this.catId}])
+       localStorage.setItem('fromSearch',this.catId);
       this.dialogRef.close();
   }
 

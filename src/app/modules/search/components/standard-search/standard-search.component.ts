@@ -167,16 +167,7 @@ export class StandardSearchComponent implements OnInit {
       }
     );
     this.getAutoCompleteLists();
-    router.events.pipe(
-      filter((e) => e instanceof RouterEvent)
-   ).subscribe((e: RouterEvent) => {
-     if(this.router.url === '/search'){
-        if(e.url === '/home/myPay;isCategory=profile'){
-         // this.router.navigateByUrl('/home/myPay;isCategory=profile')
-        }
-     }
-     console.log(this.router.url, e.url);
-   });
+    
   }
 
   ngOnInit() {
@@ -641,13 +632,14 @@ export class StandardSearchComponent implements OnInit {
       if(type == "Individual"){
         this.catId = 'profile';
        // this.state.go('app.CredaitHome.Payment');
-       this.router.navigate(['/home'])
+       this.router.navigate(['/home/myPay',{isCategory:this.catId}])
        localStorage.setItem('fromSearch',this.catId);
         this.serv.raiseEvent("me")
       }else{
         this.catId = 'company';
        // this.state.go('app.CredaitHome.CompanyPayment');
        this.router.navigate(['/home/myPay',{isCategory:this.catId}])
+       localStorage.setItem('fromSearch',this.catId);
         this.serv.raiseEvent("company")
       }
   }

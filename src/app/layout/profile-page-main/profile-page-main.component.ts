@@ -340,6 +340,7 @@ export class ProfilePageMainComponent implements OnInit,OnDestroy {
         this.catId="company";
         this.getCount();
         App.currentAssociateId = '';
+        console.log(App.currentCompanyId)
         if (App.currentCompanyId){
           this.ptrEvent=true;
         }

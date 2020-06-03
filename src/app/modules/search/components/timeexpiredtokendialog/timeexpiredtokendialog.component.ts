@@ -12,6 +12,7 @@ import { CreditSerivces } from 'src/app/data/service/credit.services';
 //import {UIRouter} from "ui-router-ng2";
 import {REGEX} from "src/app/data/service/regex.service";
 import {ErrorshowService} from "src/app/data/service/error_show.service";
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -35,7 +36,7 @@ export class TimeExpiredTokenDialogComponent implements OnInit {
               //stateService: StateService,
               private serv:SharedNavigate,
               private dialogRef: MatDialogRef<TimeExpiredTokenDialogComponent>,
-              //private router: UIRouter,
+              private router: Router,
               private snackBar:MatSnackBar)
   {
     //this.state = stateService;
@@ -51,16 +52,16 @@ export class TimeExpiredTokenDialogComponent implements OnInit {
 
   buyBtn(type){
     //redirect the payment page when user dont have tokenCreditSerivces
-      if(type == "Individual"){
-        this.catId = 'profile';
-        //this.state.go('app.CredaitHome.Payment');
-        this.serv.raiseEvent("me")
-      }else{
-        this.catId = 'company';
-        //this.state.go('app.CredaitHome.CompanyPayment');
-        this.serv.raiseEvent("company")
-      }
-      this.dialogRef.close();
+    if(type == "Individual"){
+      this.catId = 'profile';
+      this.serv.raiseEvent("me")
+    }else{
+      this.catId = 'company';
+      this.serv.raiseEvent("company")
+    }
+    this.router.navigate(['/home/myPay',{isCategory:this.catId}])
+     localStorage.setItem('fromSearch',this.catId);
+    this.dialogRef.close();
   }
 
   assigneToken(userOrCompanyId){
