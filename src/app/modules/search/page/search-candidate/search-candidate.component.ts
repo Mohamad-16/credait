@@ -293,6 +293,7 @@ export class SearchCandidateComponent implements OnInit,OnDestroy {
       App.isCredential=rootSearchRequest.searchData.prioritizeBy;
       App.isNewSearch=this.isNewSearchValue;
       this.router.navigate(['/search/result'])
+      localStorage.setItem('searchResultStarted','Done')
       //this.router.stateService.go('app.SearchResultComponent');
     }else {
       if(!this.searchParams.searchForId || this.searchParams.searchForId == ''){

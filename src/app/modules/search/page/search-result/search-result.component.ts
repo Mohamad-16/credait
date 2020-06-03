@@ -162,6 +162,12 @@ export class SearchResultComponent implements OnInit,OnDestroy {
             }
         }
 
+        if(localStorage.getItem("searchResultStarted")){
+            localStorage.removeItem("searchResultStarted");
+          }else{
+           this.router.navigateByUrl('/home');   
+        
+        }
         //
         // $(function () {
         //     if ($('#my_div1').hasScrollBar()) {
@@ -188,6 +194,7 @@ export class SearchResultComponent implements OnInit,OnDestroy {
 
       });
 
+
       document.getElementById("search-static-notifi").innerHTML+= "Do not press the browser ‘back’ button. Your search results will be lost."
       var element = document.getElementById("search-static-notifi");
       element.classList.add("search-static-notifi");
@@ -199,9 +206,7 @@ export class SearchResultComponent implements OnInit,OnDestroy {
 
 
   ngOnDestroy() {
-      // document.getElementById("search-static-notifi").innerHTML = ""
-      // var element = document.getElementById("search-static-notifi");
-      // element.classList.remove("search-static-notifi");
+       
     }
 
 
