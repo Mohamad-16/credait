@@ -55,16 +55,16 @@ export class TokenDialogComponent implements OnInit {
     //redirect the payment page when user dont have token
       if(type == "Individual"){
         this.catId = 'profile';
-        //this.state.go('app.CredaitHome.Payment');
+        this.router.navigate(['/home/myPay',{isCategory:this.catId}])
+        localStorage.setItem('fromSearch',this.catId);
         this.serv.raiseEvent("me")
-        var day =new Date()
-        console.log("day>>>",day)
       }else{
         this.catId = 'company';
-        //this.state.go('app.CredaitHome.CompanyPayment');
+        this.router.navigate(['/home/myPay',{isCategory:this.catId}])
+        localStorage.setItem('fromSearch',this.catId);
         this.serv.raiseEvent("company")
       }
-      this.router.navigate(['/home/myPay',{isCategory:this.catId}])
+     
       this.dialogRef.close();
   }
 

@@ -55,6 +55,7 @@ export class PaymentComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.typeId=this.acRoute.snapshot.params.isCategory;
+    this.isBusy = false;
     document.getElementById("tabGrpSec").style.display = "none";
 
   }
