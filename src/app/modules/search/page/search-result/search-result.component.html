@@ -10,7 +10,9 @@
 </div> -->
 
 <div class="flex-container" fxLayout="column" fxLayoutAlign="">
-        <div fxLayout ="row" fxLayoutAlign="end center"  >
+
+      
+        <div fxLayout ="row" fxLayoutAlign="end center"  class="filter" >
                 <!-- *ngIf="searchRemainingCount" -->
             <div class="txt-sec" *ngIf="isNewSearch">
                    <span class="token-txt">Searches remaining for current active token: <span class="grn-txt">{{searchRemainingCount}}</span></span>
@@ -28,7 +30,7 @@
                 </button>
             </div>
         </div>
-    <div *ngIf="!filtershow" fxFlex="100%">
+    <div *ngIf="!filtershow" fxFlex="100%" class="table-result">
         <div class="table-responsive">
             <table class="table table-bordered table-sm mb-0" id="main2" >
                 <thead class="text-center">
@@ -170,7 +172,7 @@
             </table>
         </div>
     </div>
-    <div  fxFlex="100%">
+    <div  fxFlex="100%" class="table-result">
         <div class="table-responsive" style="overflow-y: hidden">
             <table class="table table-bordered table-fixed-header flexTable" id="main" >
                 <thead class="text-center text-uppercase thead" style="background: #f8f8f8 !important">

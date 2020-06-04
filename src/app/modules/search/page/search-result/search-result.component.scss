@@ -276,6 +276,20 @@ td.t6 {
  }
 }
 
+@media screen and (max-width:584px){
+  .filter{
+    display: flex;
+    margin-top: 20px; 
+    flex-direction: column !important;
+    .left-btn{
+      margin-bottom:10px; 
+    }
+  }
+  .table-result{
+    padding: 15px !important;
+  }
+}
+
 
 .left-btn {
   margin-right: 15px;
