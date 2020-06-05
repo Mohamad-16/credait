@@ -21,7 +21,7 @@
       <mat-form-field>
         <mat-label>Password</mat-label>
         <input matInput  type="password" placeholder="Password" name="password" (keyup)="processKeyUp($event)" [(ngModel)]="password">
-        <a class="mobileotp">Forgot Password?</a>
+        <a class="mobileotp" (click)="reset()" >Forgot Password?</a>
       </mat-form-field>
       &nbsp;
       <!-- <md-input placeholder="Mobile" name="username" (keypress)="isCheckValid($event)" (keyup)="isCheckValid($event)" [(ngModel)]="userName" OnlyNumber="true">
