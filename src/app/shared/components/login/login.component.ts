@@ -156,4 +156,7 @@ export class LoginComponent implements OnInit {
     }
   }
 
+  reset(){
+    // this.router.navigate(['/search']);
+  }
 }
