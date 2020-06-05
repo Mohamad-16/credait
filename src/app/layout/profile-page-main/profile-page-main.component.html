@@ -9,44 +9,44 @@
     <!--<mat-input name="newSearch" [(ngModel)]="newSearch"></mat-input>-->
     <ul class="mainSideBar">
       <li *ngIf="isDynLink=='home'"  [routerLink]="['/home']" routerLinkActive="active" >
-        <a href="javascript:0;"style="font-size: 15px;" >
+        <a style="font-size: 15px;" >
             {{isBrandName}}
         </a>
       </li>
       <li *ngIf="isDynLink=='associate'" [routerLink]="['/home/associate']" routerLinkActive="active">
-        <a href="javascript:0;" >
+        <a  >
           {{isBrandName}}
         </a>
       </li>
       <li *ngIf="isDynLink=='company'" [routerLink]="['/home/company']" routerLinkActive="active">
-        <a href="javascript:0;" >
+        <a  >
           {{isBrandName}}
         </a>
       </li>
-        <li *ngIf="catId == 'profile'" [routerLink]="['/home/inbox',{categoryId : catId }]" routerLinkActive="active">
-            <a href="javascript:0;"style="font-size: 15px;">My Inbox <span *ngIf="inboxCount && inboxCount != '0'">({{inboxCount}})</span></a>
+        <li *ngIf="catId == 'profile'" [routerLink]="['/home/inbox',{categoryId : catId }]"  routerLinkActive="active">
+            <a style="font-size: 15px;">My Inbox <span *ngIf="inboxCount && inboxCount != '0'">({{inboxCount}})</span></a>
         </li>
-      <li *ngIf="catId == 'associate'" [routerLink]="['/home/inbox',{categoryId : catId }]" routerLinkActive="active">
-        <a href="javascript:0;">People's Inbox <span *ngIf="inboxCount && inboxCount != '0'" >({{inboxCount}})</span></a>
+      <li *ngIf="catId == 'associate'" [routerLink]="['/home/inbox',{categoryId : catId }]"  routerLinkActive="active">
+        <a >People's Inbox <span *ngIf="inboxCount && inboxCount != '0'" >({{inboxCount}})</span></a>
       </li>
-      <li *ngIf="catId == 'company'"  [routerLink]="['/home/inbox',{categoryId : catId }]" routerLinkActive="active">
-        <a href="javascript:0;">Company Inbox <span *ngIf="inboxCount && inboxCount != '0'">({{inboxCount}})</span></a>
+      <li *ngIf="catId == 'company'"  [routerLink]="['/home/inbox',{categoryId : catId }]"  routerLinkActive="active">
+        <a >Company Inbox <span *ngIf="inboxCount && inboxCount != '0'">({{inboxCount}})</span></a>
       </li>
       <!-- <li *ngIf="catId == 'company'" uiSref="app.CredaitHome.CompanyPayment" [uiParams]="{}" routerLinkActive="active">
-          <a href="javascript:0;">Company Payments</a>
+          <a >Company Payments</a>
       </li> -->
-      <li *ngIf="catId == 'company'" [routerLink]="['/home/myPay',{isCategory : catId }]" routerLinkActive="active">
-        <a href="javascript:0;">Company Payments</a>
+      <li *ngIf="catId == 'company'" [routerLink]="['/home/myPay',{isCategory : catId }]"   routerLinkActive="active">
+        <a >Company Payments</a>
     </li>
 
-        <li *ngIf="catId == 'profile'" [routerLink]="['/home/active-search',{isCategory : catId }]"  routerLinkActive="active">
-            <a href="javascript:0;" style="font-size: 15px;">My Search</a>
+        <li *ngIf="catId == 'profile'" [routerLink]="['/home/active-search',{isCategory : catId }]"   routerLinkActive="active">
+            <a  style="font-size: 15px;">My Search</a>
         </li>
-      <li *ngIf="catId == 'associate'"  [routerLink]="['/home/active-search',{isCategory : catId }]" routerLinkActive="active">
-        <a href="javascript:0;">People's Search</a>
+      <li *ngIf="catId == 'associate'"  [routerLink]="['/home/active-search',{isCategory : catId }]"  routerLinkActive="active">
+        <a >People's Search</a>
       </li>
-      <li *ngIf="catId == 'profile'" [routerLink]="['/home/myPay',{isCategory : catId }]" routerLinkActive="active">
-        <a href="javascript:0;" style="font-size: 15px;">My Payments</a>
+      <li *ngIf="catId == 'profile'" [routerLink]="['/home/myPay',{isCategory : catId }]"  routerLinkActive="active">
+        <a  style="font-size: 15px;">My Payments</a>
     </li>
     </ul>
     <button mat-raised-button color="primary" class="seachCandidateBtn" (click)="searchCandidates()" >
