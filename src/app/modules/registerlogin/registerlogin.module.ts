@@ -10,13 +10,17 @@ import { FlexLayoutModule } from '@angular/flex-layout';
 import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input'
 import { AngularMaterialModule } from '../../material.module';
 import { RegistrationMobileComponent } from './components/registration-mobile/registration-mobile.component';
+import { ForgotPasswordComponent } from './components/forgot-password/forgot-password.component';
+import { OtpChangePasswordComponent } from './components/otp-change-password/otp-change-password.component';
 
 @NgModule({
   declarations: [
     RegistrationLandingComponent,
     RegistrationComponent,
     SignMobileComponent,
-    RegistrationMobileComponent
+    RegistrationMobileComponent,
+    ForgotPasswordComponent,
+    OtpChangePasswordComponent,
   ],
   imports: [
     CommonModule,
@@ -26,6 +30,6 @@ import { RegistrationMobileComponent } from './components/registration-mobile/re
     SharedModule,
     FormsModule,
     NgxMatIntlTelInputModule
-  ]
+  ],
 })
 export class RegisterloginModule { }

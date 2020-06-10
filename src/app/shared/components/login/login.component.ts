@@ -24,6 +24,7 @@ export class LoginComponent implements OnInit {
   password: string;
   // state: StateService;
   errorMap: any;
+  passwordStatus:any=false;
   loginStatusCode: any;
   isBusy: boolean;
   capsLock = true;
@@ -157,6 +158,11 @@ export class LoginComponent implements OnInit {
   }
 
   reset(){
-    // this.router.navigate(['/search']);
+    this.passwordStatus=true;
+     this.router.navigate(['registerlogin/forgot']);
+  }
+  backTologin(){
+    this.passwordStatus=false;
+    this.router.navigate(['registerlogin']);
   }
 }

@@ -1,5 +1,5 @@
 <form>
-    <div class="loginTab">
+    <div class="loginTab" *ngIf="!passwordStatus">
       <mat-form-field>
         <mat-label>Mobile</mat-label>
         <!-- <input matInput placeholder="Mobile" name="username" (keypress)="isCheckValid($event)" (keyup)="isCheckValid($event)" [(ngModel)]="userName" OnlyNumber="true"> -->
@@ -32,6 +32,9 @@
       <!-- </md-input-container> -->
 
       <button mat-raised-button color="primary"  type="submit" (click)="login()">Sign In</button>
+    </div>
+    <div *ngIf="passwordStatus">
+      <span class="backCls" (click)="backTologin()" > Back to Sign in </span>
     </div>
     </form>
     <app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>

@@ -113,7 +113,7 @@ export class UserServices {
         return this.http.post(Constants.baseUrl() + '/user/change_password', {currentPassword : CPassword, newPassword : newPassword,osType: environment.osType});
     }
     OTPchangePassword(userId : string, newPassword : string){
-        return this.http.post( '/user/change_password_for_OTP', {userId : userId, newPassword : newPassword});
+        return this.http.post(Constants.baseUrl() + '/user/change_password_for_OTP', {userId : userId, newPassword : newPassword});
     }
 
     deactiveAccount(deactiveAccountReason : string){
@@ -134,10 +134,11 @@ export class UserServices {
     }
 
     otpSignIn(userKey: string, osType: string){
-        let forgotPasswordRequest = new ForgotPasswordRequest();
+        // let forgotPasswordRequest = new ForgotPasswordRequest();
 
-        forgotPasswordRequest.userName = userKey;
-        forgotPasswordRequest.osType = osType;
-        return this.http.post( '/user/otp_signin', forgotPasswordRequest);
+        // forgotPasswordRequest.userName = userKey;
+        // forgotPasswordRequest.osType = osType;
+        // return this.http.post( '/user/otp_signin', forgotPasswordRequest);
+        return this.http.post( Constants.baseUrl() +'/user/otp_signin',{userName:userKey,osType:osType});
     }
 } 
