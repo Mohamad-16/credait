@@ -123,7 +123,7 @@ export class PaymentHistoryComponent implements OnInit, OnDestroy {
           document.body.removeChild(a);
 
         }, err => {
-      this.snackBar.open("Download invoice faield", null, {duration: snakBarTimeOut});
+      this.snackBar.open("Download invoice failed", null, {duration: snakBarTimeOut});
     });
   }
 
