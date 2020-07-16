@@ -543,15 +543,15 @@ export class CompanyRegistrationComponent implements OnInit {
         this.errorMap.remove("compSubIndustry");
       }
     }
-    // if (validateCode == 0 || validateCode == 5) {
-    //   if (this.locations == undefined
-    //       || this.locations == null
-    //       || this.locations.length == 0) {
-    //     this.errorMap.put("cLocation",MESSAGES.msg["ERR19"]);
-    //   }else{
-    //     this.errorMap.remove("cLocation");
-    //   }
-    // }
+    if (validateCode == 0 || validateCode == 5) {
+      if (this.locations == undefined
+          || this.locations == null
+          || this.locations.length == 0) {
+        this.errorMap.put("cLocation",MESSAGES.msg["ERR19"]);
+      }else{
+        this.errorMap.remove("cLocation");
+      }
+    }
     // if (validateCode == 0 || validateCode == 6) {
     //   if (this.company.website== undefined
     //       || this.company.website == null

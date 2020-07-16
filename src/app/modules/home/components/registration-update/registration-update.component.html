@@ -18,7 +18,7 @@
     </md-input> -->
     <section class="MblNoUpdate">
       <input type="tel" class="inputField" OnlyNumber="true" [disabled]="isMobileNumDisable" id="phone" (input)="onMobileChanged()" name="mobile" placeholder="Mobile Number" [(ngModel)]="cloneProfile.cntNo" max-length="15" >
-      <button mat-raised-button class="disableBtn" color="primary" name="changeMbNo" (click)="updatePhoneNumber()" [disabled]="mobileNotChanged">Change</button>
+      <button mat-raised-button class="disableBtn" color="primary" name="changeMbNo" (click)="updatePhoneNumber(cloneProfile.cntNo)" [disabled]="mobileNotChanged">Change</button>
     </section>
      <!--  style="display: flex;justify-content: flex-end;height: 40px;"-->
     <section style="display: flex;justify-content: flex-end;height: 40px;" *ngIf="canShowVerificationCode">

@@ -55,6 +55,7 @@ export class MoreComponent {
   dialogRef : MatDialogRef<any>;
   dynamicLink:any;
   isShowVideoIcon:boolean=false;
+  currentUrl: string;
 
 
     constructor(
@@ -67,6 +68,7 @@ export class MoreComponent {
           if(this.dialogRef){
               this.dialogRef.close();
           }
+          this.currentUrl=this.router.url;
       });
       if(App.notProfileView){
           //this.fillingIns(App.notProfileView);

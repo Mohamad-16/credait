@@ -26,7 +26,7 @@
         <mat-label>Name of Company</mat-label>
         <input matInput name="companyName" [(ngModel)]="company.companyName" placeholder="Name of Company"
           (blur)="validateCompany(2)" [disabled]="isDisable">
-        <!-- <mat-hint align="start" *ngIf="errorMap.get('cName')!=null">{{errorMap.get('cName') }}</mat-hint> -->
+        <mat-hint align="start" *ngIf="errorMap.get('cName')!=null">{{errorMap.get('cName') }}</mat-hint>
       </mat-form-field>
       <div class="ngTag">
         <!-- <tag-input [placeholder]="''" [secondaryPlaceholder]="'Industry'" [(ngModel)]="company.industry"
@@ -39,7 +39,7 @@
                 {{industry}}
                 <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
               </mat-chip>
-              <input placeholder="Industry"
+              <input placeholder="Industry" (blur)="validateCompany(3)"
                      [matChipInputFor]="Industry">
             </mat-chip-list>
           </mat-form-field>
@@ -48,8 +48,8 @@
         <button mat-raised-button color="primary" class="btn btn-2" (click)="companyCredential('INDUSTRY')">
           <!--<i class="material-icons">more_vert</i>--> Pick
         </button>
-        <!-- <mat-hint class="errMsgIndustry" align="start" *ngIf="errorMap.get('compIndustry')!=null">
-          {{errorMap.get('compIndustry') }}</mat-hint> -->
+        <mat-hint class="errMsgIndustry" align="start" *ngIf="errorMap.get('compIndustry')!=null">
+          {{errorMap.get('compIndustry') }}</mat-hint>
       </div>
 
       <div class="ngTag">
@@ -65,12 +65,12 @@
               {{industry}}
               <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
             </mat-chip>
-            <input placeholder="Sub Industry"
+            <input placeholder="Sub Industry" (blur)="validateCompany(4)"
                    [matChipInputFor]="subIndustry">
           </mat-chip-list>
         </mat-form-field>
-        <!-- <mat-hint align="start" class="errMsgSubIndustry" *ngIf="errorMap.get('compSubIndustry')!=null">
-          {{errorMap.get('compSubIndustry') }}</mat-hint> -->
+        <mat-hint align="start" class="errMsgSubIndustry" *ngIf="errorMap.get('compSubIndustry')!=null">
+          {{errorMap.get('compSubIndustry') }}</mat-hint>
         <button mat-raised-button color="primary" class="btn btn-2" (click)="companyCredential('SUBINDUSTRY')">
           <!--<i class="material-icons">more_vert</i>--> Pick
         </button>
@@ -149,9 +149,11 @@
           (keyup)="isCheckValue()" 
           [(ngModel)]="city"
            (keyup.enter)="isEnter($event)" 
-           #placesRef="ngx-places"
+           #placesRef="ngx-places" (blur)="validateCompany(5)"
            placeholder="Ex : Mumbai" (onAddressChange) = "getAddress($event)" ngx-google-places-autocomplete/>
       </div>
+      <mat-hint align="start" *ngIf="errorMap.get('cLocation')!=null">{{errorMap.get('cLocation') }}</mat-hint>
+
       <!-- <div style="width: 100%;">
         <mat-form-field class="wper-100">
           <mat-label>Company GST Number (For Billing)</mat-label>
@@ -159,7 +161,7 @@
             placeholder="Company GST Number (For Billing)" [disabled]="isDisable">
         </mat-form-field>
       </div> -->
-      <div style="width: 100%;">
+      <div style="width: 100%;" class="posTop">
         <mat-form-field class="wper-100">
           <mat-label>Company Website (URL)</mat-label>
           <input matInput name="companysite" type="text" [(ngModel)]="company.website"
@@ -173,7 +175,7 @@
             <mat-label>Company Email ID </mat-label>
             <input matInput name="companymail" [(ngModel)]="company.emailId" placeholder="Company Email ID"
               (blur)="validateCompany(7)" [disabled]="isDisable">
-            <!-- <mat-hint align="start" *ngIf="errorMap.get('cMail')!=null">{{errorMap.get('cMail') }}</mat-hint> -->
+            <mat-hint align="start" *ngIf="errorMap.get('cMail')!=null">{{errorMap.get('cMail') }}</mat-hint>
           </mat-form-field>
         </div>
         <div class="wper-50 d-IB">
@@ -198,8 +200,8 @@
           <mat-option class="selectLabel" value="500+">500+</mat-option>
         </mat-select>
         </mat-form-field>
-        <!-- <mat-hint align="start" class="errMsgEmp" *ngIf="errorMap.get('empNo')!=null">{{errorMap.get('empNo') }}
-        </mat-hint> -->
+        <mat-hint align="start" class="errMsgEmp" *ngIf="errorMap.get('empNo')!=null">{{errorMap.get('empNo') }}
+        </mat-hint>
       </section>
       <div class="agreementCheckBox" *ngIf="!isUpdateCompany">
         
@@ -210,12 +212,12 @@
           my company in the creation of this page
         </div>
       </mat-checkbox>
-        <!-- <mat-hint align="start" class="errMsgCheckBox" *ngIf="errorMap.get('agreement')!=null">
-          {{errorMap.get('agreement') }}</mat-hint> -->
+        <mat-hint align="start" class="errMsgCheckBox" *ngIf="errorMap.get('agreement')!=null">
+          {{errorMap.get('agreement') }}</mat-hint>
       </div>
-      <button mat-raised-button color="primary" (click)="companyRegistration()" *ngIf="!isUpdateCompany">Register Your
+      <button mat-raised-button color="primary" (click)="companyRegistration()" [disabled]="!isAgreed" *ngIf="!isUpdateCompany">Register Your
         Company</button>
-      <button class="updBtn" mat-raised-button color="primary" *ngIf="isUpdateCompany" (click)="updateCompany()"
+      <button class="updBtn" mat-raised-button color="primary"  [disabled]="!isAgreed" *ngIf="isUpdateCompany" (click)="updateCompany()"
         [disabled]="isDisable">Update Company</button>
     </div>
   </div>

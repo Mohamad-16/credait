@@ -3,9 +3,9 @@
         <!-- <i class="material-icons app-toolbar-menu" >home</i> -->
         <mat-icon style="opacity:1;">home</mat-icon>
     </span>
-    <span  *ngIf="isShowVideoIcon"  (click)="fillingInstructions()" >
+    <span  *ngIf="isShowVideoIcon && !isShowHomeIcon"  (click)="fillingInstructions()" >
         <!-- <i mat-tooltip="Filling Instructions" class="material-icons app-toolbar-menu">play_circle_outline</i> -->
-        <mat-icon matTooltip="Filling Instructions" style="opacity:1;">play_circle_outline</mat-icon>
+        <mat-icon matTooltip="Filling Instructions" style="opacity:1;">play_circle_outline</mat-icon> 
     </span>
     <span (click)="faqLink()" ><i 
         matTooltip="FAQ" class="material-icons app-toolbar-menu">help_outline</i></span>

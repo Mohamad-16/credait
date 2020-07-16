@@ -143,17 +143,17 @@ export class RegistrationUpdateComponent implements OnInit {
     cntNo :''
   };
 
-  updatePhoneNumber(){
+  updatePhoneNumber(mblNo){
     if(this.phoneValid()){
       this.isBusy = true;
-      var input = $("#phone");
-      let cCodeVal=JSON.parse(JSON.stringify(input.intlTelInput("getSelectedCountryData")));
+      // var input = $("#phone");
+      // let cCodeVal=JSON.parse(JSON.stringify(input.intlTelInput("getSelectedCountryData")));
 
       //update the mobile number and cnt number and country code in below part
-      this.tempNumberValues.cCode=cCodeVal.iso2;
-      this.tempNumberValues.cntNo = this.cloneProfile.cntNo;
-      this.tempNumberValues.mbNo = "+" + cCodeVal.dialCode + this.cloneProfile.cntNo;
-      this.userService.changeMobileNumber(this.tempNumberValues.mbNo).subscribe(
+      // this.tempNumberValues.cCode=cCodeVal.iso2;
+      // this.tempNumberValues.cntNo = this.cloneProfile.cntNo;
+      // this.tempNumberValues.mbNo = "+" + cCodeVal.dialCode + this.cloneProfile.cntNo;
+      this.userService.changeMobileNumber(mblNo).subscribe(
         resp => {
           this.canShowVerificationCode = true;
           this.isDisable = true;

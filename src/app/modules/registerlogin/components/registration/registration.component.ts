@@ -384,7 +384,7 @@ export class RegistrationComponent implements OnInit{
         App.userId = result.userId;
         localStorage.setItem('libAddId',App.userId);
         // this.state.go('app.profileSelection');
-        this.router.navigate(['/profile-setup'])
+        this.router.navigate(['/profile-setup/profile-register'])
 
       },
       (error) => {

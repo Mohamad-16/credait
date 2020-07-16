@@ -72,7 +72,7 @@ export const MESSAGES = {
             "ERR16":"Company name is mandatory", //company name mandatory
             "ERR17":"Industry is mandatory", //industry mandatory
             "ERR18":"Sub Industry is mandatory", //sub industry mandaotory
-            "ERR19":"Location is mandatory", //location mandatory
+            "ERR19":"City is mandatory", //location mandatory
             "ERR21":"No. of employees is mandatory.", //no of emp mandatory
             "ERR22":"Search file name is mandatory.", //file name mandatory
             "ERR23":"The credentials you added is subjected to review. Please check your inbox for updates.", //Reason can't be empty,
