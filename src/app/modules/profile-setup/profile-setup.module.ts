@@ -8,7 +8,7 @@ import { ProfileSetupComponent } from './page/profile-setup/profile-setup.compon
 import { ApplicationCommonModule } from '../application-common/application-common.module';
 import { AngularMaterialModule } from '../../material.module';
 import { MatDialogModule ,MatDialogRef} from '@angular/material/dialog';
-
+import {MatCheckboxModule} from '@angular/material/checkbox';
 
 
 @NgModule({
@@ -20,7 +20,8 @@ import { MatDialogModule ,MatDialogRef} from '@angular/material/dialog';
     SharedModule,
     ApplicationCommonModule,
     ProfileSetupRoutingModule,
-    AngularMaterialModule
+    AngularMaterialModule,
+    MatCheckboxModule
   ],
   providers:[ {
     provide: MatDialogRef,

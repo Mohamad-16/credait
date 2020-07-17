@@ -76,7 +76,7 @@ export class AvailableFlagComponent implements OnInit {
   getAddress(event: any){
     var address = event['formatted_address'];
     this.userProfile.location = address;
-    this.validatorEmit.emit(false);
+    //this.validatorEmit.emit(false);
     setTimeout(() =>{
       var fileUpload = $(this.element.nativeElement).find("input[type='text']");
       this.flag=true;
@@ -91,9 +91,9 @@ export class AvailableFlagComponent implements OnInit {
   triggerClick(){
     // alert('click')
     if(this.flag){
-      this.validatorEmit.emit(false);
+     // this.validatorEmit.emit(false);
     }else{
-      this.validatorEmit.emit(true); 
+     // this.validatorEmit.emit(true); 
     }
     
   }
@@ -108,6 +108,16 @@ export class AvailableFlagComponent implements OnInit {
     if(this.userProfile.location){
       // this.validatorEmit.emit(false);
     }else {
+      //this.validatorEmit.emit(true);
+    }
+  }
+
+  isAllChecked(){
+    if(this.userProfile.flag.full && this.userProfile.flag.part && this.userProfile.flag.freelance && this.userProfile.experienceLevel && this.userProfile.location){
+      this.validatorEmit.emit(false);
+     // alert("FFF")
+    }
+    else{
       this.validatorEmit.emit(true);
     }
   }

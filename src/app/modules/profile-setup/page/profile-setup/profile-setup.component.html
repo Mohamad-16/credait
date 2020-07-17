@@ -16,16 +16,26 @@
   </section>
   <section>
     <div class="parentCredential">
-      <div class="flex-container"
-           fxLayout="row"
+      <div class="flex-container alignCntr"
+           fxLayout="column"
            fxLayout.xs="column"
            fxLayout.sm="column"
-           fxLayoutAlign="start start">
-        <div class="flex-item" fxFlex="50%" fxFlex.xs="100%" fxFlex.sm="100%" class="block">
+           >
+        <div class="flex-item " fxFlex="100%" fxFlex.xs="100%" fxFlex.sm="100%" class="block wtCls">
           <app-past-credential [userProfile]="userProfile" (isOtherField)="isOtherField($event)" (isSuperSkill)="isSuperSkill($event)"  (isPastAvail)="isPastAvailable($event)" (onValidChange)="canGoNext($event)"></app-past-credential>
         </div>
-        <div class="flex-item" fxFlex="50%" fxFlex.xs="100%" fxFlex.sm="100%" class="block">
-          <app-future-credential [userProfile]="userProfile" [isPast]="isPastAvail"></app-future-credential>
+
+        <div>
+          <!-- <mat-checkbox [checked]="false" [(ngModel)]="alterCareer" (change)="alternateCareer($event)">
+            Do you have alternate career preference ?
+          </mat-checkbox> -->
+          <section class="example-section">
+            <mat-checkbox   (change)="alternateCareer($event)">Do you have alternate career preference ? </mat-checkbox>
+          </section>
+        </div>
+
+        <div class="flex-item" fxFlex="100%" fxFlex.xs="100%" fxFlex.sm="100%" class="block" *ngIf="alterCareer">
+          <app-future-credential  [userProfile]="userProfile" [isPast]="isPastAvail"></app-future-credential>
         </div>
       </div>
     </div>

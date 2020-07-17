@@ -369,6 +369,9 @@ export class PastCredentialComponent implements OnInit {
     );
   }
 
+  enableEve(data){
+    this.isSuperSkill.emit(data);
+  }
 
   onInputBlurred(catagory: string) {
     switch (catagory) {

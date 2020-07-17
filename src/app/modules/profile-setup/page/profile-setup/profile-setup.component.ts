@@ -40,6 +40,7 @@ export class ProfileSetupComponent implements OnInit {
   public next_fs : any ;
   public previous_fs : any; //sections
   isBusy:boolean;
+  alterCareer:any;
   canEnableNext:boolean=false;
   isPastAvail:boolean=false;
   public availableArrow:boolean=true;
@@ -162,6 +163,9 @@ export class ProfileSetupComponent implements OnInit {
     })
   }
 
+  CheckEve(){
+    alert("FF")
+  }
   submitProfile(){
     if (this.userProfile.sameCred) {
       this.userProfile.future = this.userProfile.past;
@@ -257,8 +261,16 @@ export class ProfileSetupComponent implements OnInit {
     this.isOtherFieldValid=isOtherField;
   }
 
-  isSuperSkill(isSuperSkill : boolean){
+  isSuperSkill(isSuperSkill ){
+    if(isSuperSkill.length){
+      this.canEnableNext=true;
+    }
+    else this.canEnableNext=false;
     this.isSuperSkillValid = isSuperSkill;
+  }
+  alternateCareer(eve){
+    console.log("show the log",eve.checked)
+    this.alterCareer=eve.checked;
   }
   //jQuery time
 }
