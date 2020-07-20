@@ -8,7 +8,8 @@ import { CompanyRegistrationComponent } from '../application-common/components/c
 const routes: Routes = [
   {
     path: '',
-    component: ProfileSelectionComponent
+    redirectTo: '/profile-setup/profile-register'
+    // component: ProfileSelectionComponent
   },
   {
     path: 'profile-register',
