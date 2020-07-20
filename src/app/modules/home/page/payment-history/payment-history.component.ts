@@ -7,7 +7,7 @@ import { MESSAGES , snakBarTimeOut} from 'src/app/app.constants';
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { SharedNavigate} from 'src/app/data/service/sharedNavigate.service';
 import { Router, ActivatedRoute } from '@angular/router';
-
+import { saveAs } from 'file-saver';
 
 @Component({
   selector: 'app-payment-history',
@@ -112,20 +112,25 @@ export class PaymentHistoryComponent implements OnInit, OnDestroy {
     let data = {
       orderId : orderIdVal
     }
-    this.creditSerivces.getDownloadinvoice(data).subscribe(result => {
-          const url = window.URL.createObjectURL(result);
-          const a = document.createElement('a');
-          a.setAttribute('hidden','');
-          a.setAttribute('href',url);
-          a.setAttribute('download',orderIdVal+'.pdf');
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
+    // this.creditSerivces.getDownloadinvoice(data).subscribe(result => {
+    //       const url = window.URL.createObjectURL(result);
+    //       const a = document.createElement('a');
+    //       a.setAttribute('hidden','');
+    //       a.setAttribute('href',url);
+    //       a.setAttribute('download',orderIdVal+'.pdf');
+    //       document.body.appendChild(a);
+    //       a.click();
+    //       document.body.removeChild(a);
 
-        }, err => {
-      this.snackBar.open("Download invoice failed", null, {duration: snakBarTimeOut});
-    });
+    //     }, err => {
+    //   this.snackBar.open("Download invoice failed", null, {duration: snakBarTimeOut});
+    // });
+    this.creditSerivces.getDownloadinvoice(data).subscribe(result => saveAs(result, `invoice-${orderIdVal}.pdf`), err => {
+  this.snackBar.open("Download invoice failed", null, {duration: snakBarTimeOut});
+});
   }
+
+
 
   filterInvoiceList(){
     this.offset = 0;

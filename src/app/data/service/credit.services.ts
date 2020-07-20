@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { App } from 'src/app/app.common';
 import { Constants } from 'src/app/app.constants';
@@ -14,7 +14,7 @@ export class CreditSerivces{
     }
 
     creditAmountCalculation(calculationData){
-        
+
         // let headers = new Headers();
         // headers.append('authorization', App.authToken);
         // let requestOptions = new RequestOptions({headers : headers});
@@ -22,7 +22,7 @@ export class CreditSerivces{
     }
 
     creditAmountCalculationEdit(calculationData){
-        
+
         // let headers = new Headers();
         // headers.append('authorization', App.authToken);
         // let requestOptions = new RequestOptions({headers : headers});
@@ -37,7 +37,7 @@ export class CreditSerivces{
     }
 
     getPaymentDatas(data){
-        
+
         // let headers = new Headers();
         // headers.append('authorization', App.authToken);
         // let requestOptions = new RequestOptions({headers : headers});
@@ -52,7 +52,7 @@ export class CreditSerivces{
     }
 
     getSearchToken(data){
-        
+
         // let headers = new Headers();
         // headers.append('authorization', App.authToken);
         // let requestOptions = new RequestOptions({headers : headers});
@@ -60,7 +60,7 @@ export class CreditSerivces{
     }
 
     assigneToken(data){
-        
+
         // let headers = new Headers();
         // headers.append('authorization',App.authToken);
         // let requestOptions = new RequestOptions({headers : headers});
@@ -78,7 +78,7 @@ export class CreditSerivces{
         // header.set('Accept','application/pdf')
         // header.append('authorization', App.authToken);
         // let options = new RequestOptions({headers: header,responseType:ResponseContentType.Blob});
-        return this.http.post(Constants.baseUrl()+'/credit/invoice/download',data)
+        return this.http.post(Constants.baseUrl()+'/credit/invoice/download',data, {responseType: 'blob'})
     }
 
     userActivateFreeToken(data){
@@ -87,5 +87,5 @@ export class CreditSerivces{
         // let options = new RequestOptions({headers: header});
         return this.http.post(Constants.baseUrl()+'/credit/freetoken/activate',data)
     }
-  
+
 }
