@@ -40,7 +40,7 @@
         <span matPrefix>+91 &nbsp;</span>
         <input type="tel" matInput  (keyup)="isAlphabet($event)" placeholder="Their Mobile Number" class="inputField"  (input)="changeNo()" max-length="15" [(ngModel)]="associate.cntNo" OnlyNumber="true"  id="phone" name="mobile">
       </mat-form-field>
-      <span align="start">You can add only 5 associates without mobile numbers under your responsibility.</span>
+      <span align="start" class="des">You can add only 5 associates without mobile numbers under your responsibility.</span>
 
       <!--<section class="w-20per mobileNo" >-->
         <button mat-raised-button class="disableBtn" color="primary" *ngIf="isEdit" [disabled]="!isChangeMobileNo" (click)="changeMobileNum()">Change</button>

@@ -83,6 +83,7 @@
       <span matPrefix>+91 &nbsp;</span>
       <input type="tel" id="phone" name="mobile" [(ngModel)]="company.cntNo" OnlyNumber="true" (input)="onMobileChanged()" (keyup)="isAlphabet($event)"  placeholder="Your Mobile Number" matInput >
     </mat-form-field>
+     <span align="start" class ="des">you can add only 3 companies without dedicated company mobiles</span>
     <!-- </section>
       </section> -->
       <section class="MblNoCompany" style="display: none;">
@@ -97,7 +98,7 @@
           <!-- only 3 companies without dedicated company mobiles</mat-hint> -->
      <!-- </mat-form-field> -->
         </section>
-
+  
         <button mat-raised-button color="primary" class="disableBtn" *ngIf="isUpdateCompany"
           [disabled]="mobileNotChanged" (click)="changeCntNo()">Change</button>
       </section>
@@ -122,6 +123,14 @@
             [disabled]="isDisable">
         </mat-form-field>
       </div> -->
+       <div style="width: 100%;" class="posTop">
+        <mat-form-field class="wper-100">
+          <mat-label>Address</mat-label>
+          <input matInput name="address" type="text" [(ngModel)]="company.address"
+            placeholder="Address" [disabled]="isDisable">
+        </mat-form-field>
+        <!--<mat-hint align="start" *ngIf="errorMap.get('cSite')!=null">{{errorMap.get('cSite') }}</mat-hint>-->
+      </div>
       <div class="credentialTagInput city_loc">
         <div class="cred-label loc_label">
           <span>City</span>
