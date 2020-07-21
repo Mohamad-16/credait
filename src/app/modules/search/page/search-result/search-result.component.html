@@ -1,11 +1,15 @@
 <!--<app-go-back></app-go-back>-->
-<bread-crumb *ngIf="isNewSearch"></bread-crumb>
+<!--<bread-crumb *ngIf="isNewSearch"></bread-crumb>-->
 
-<div class="breadCrumb" *ngIf="!isNewSearch">
+<div class="breadCrumb1"  id="BreadCrumbShowTwo">
     <div>
-        <a routerLink="/home">Home</a>
-        <span>/</span>
-    <a>Search Results</a>
+    <a href="/#/home">Home </a>
+    <span>/</span>
+    <a href="/#/search"> Search Candidates </a>
+    <span>/</span>
+    <a href="/#/search/result"> Search Results </a>
+    <span>/</span>
+    <!-- <a uiSref="app.candidateProfile">Candidate Profile</a> -->
     </div>
 </div>
 
