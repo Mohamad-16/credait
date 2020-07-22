@@ -58,7 +58,7 @@ export class CompanyHomeComponent implements OnInit,OnDestroy {
     this.getCompanyList();
   }
 
-  //Active search box height Set below 
+  //Active search box height Set below
  @ViewChild('Activesearch') set content(x) {
      if(document.getElementById('tableMain')){
       document.getElementById('tableMain').style.height = "190px";
@@ -123,7 +123,7 @@ export class CompanyHomeComponent implements OnInit,OnDestroy {
         filterResult = this.rawCompanyList.filter(company => company.owner == false);
       }
     }
-    
+
     if(this.searchText){
       if(this.filterText){
         filterResult = filterResult.filter( company => company.companyName.toLowerCase().includes(this.searchText.toLowerCase()));
@@ -216,12 +216,12 @@ export class CompanyHomeComponent implements OnInit,OnDestroy {
                     context.onBackPressed();
                     context.snackBar.open(MESSAGES.msg.ERR48, null, { duration: snakBarTimeOut});
                   // },2000);
-                  
+
                 },
                 error => {
                   this.isBusy = false;
                   this.snackBar.open(MESSAGES.msg.ERR47, null, { duration: snakBarTimeOut});
-                  
+
                 }
               )
             }
@@ -233,6 +233,7 @@ export class CompanyHomeComponent implements OnInit,OnDestroy {
     // this.state.go('app.CredaitHome.CompanyRegistrationComponent');
     //this.route.navigate(['/profile-setup/company-register']);
     this.isReg=!this.isReg;
+    // alert('1')
   }
   onCompanyUpdate(result){
     console.log("on receive..!",result);

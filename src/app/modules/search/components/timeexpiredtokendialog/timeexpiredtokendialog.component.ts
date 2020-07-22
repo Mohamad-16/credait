@@ -40,7 +40,7 @@ export class TimeExpiredTokenDialogComponent implements OnInit {
               private snackBar:MatSnackBar)
   {
     //this.state = stateService;
-   
+
   }
 
   ngOnInit() {
@@ -51,17 +51,31 @@ export class TimeExpiredTokenDialogComponent implements OnInit {
   }
 
   buyBtn(type){
+
     //redirect the payment page when user dont have tokenCreditSerivces
-    if(type == "Individual"){
-      this.catId = 'profile';
-      this.serv.raiseEvent("me")
-    }else{
-      this.catId = 'company';
-      this.serv.raiseEvent("company")
-    }
-    this.router.navigate(['/home/myPay',{isCategory:this.catId}])
-     localStorage.setItem('fromSearch',this.catId);
-    this.dialogRef.close();
+    // if(type == "Individual"){
+    //   this.catId = 'profile';
+    //   this.serv.raiseEvent("me")
+    // }else{
+    //   this.catId = 'company';
+    //   this.serv.raiseEvent("company")
+    // }
+    // this.router.navigate(['/home/myPay',{isCategory:this.catId}])
+    //  localStorage.setItem('fromSearch',this.catId);
+    //  this.dialogRef.close(true);
+
+    this.dialogRef.afterClosed().subscribe(result => {
+      if(type == "Individual"){
+        this.catId = 'profile';
+        this.serv.raiseEvent("me")
+      }else{
+        this.catId = 'company';
+        this.serv.raiseEvent("company")
+      }
+      this.router.navigate(['/home/myPay',{isCategory:this.catId}])
+       localStorage.setItem('fromSearch',this.catId);
+    });
+      this.dialogRef.close();
   }
 
   assigneToken(userOrCompanyId){

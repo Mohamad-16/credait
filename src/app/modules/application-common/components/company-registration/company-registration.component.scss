@@ -131,3 +131,30 @@ input::-webkit-input-placeholder {
   position: relative;
   top: 7px;
 }
+
+.mobTag {
+  width: 100% !important;
+  /*
+  display: flex;
+  position: relative;
+  flex-direction: row;
+  margin-bottom: 20px; */
+  .ngx-mat-tel-input-container {
+    button {
+      width: 86px !important;
+    }
+  }
+}
+
+
+
+.fill-100 {
+  width: 100%;
+}
+
+
+.mytelinput {
+  button {
+    width: 86px !important;
+  }
+}

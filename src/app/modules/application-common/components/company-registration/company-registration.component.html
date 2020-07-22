@@ -69,7 +69,7 @@
                    [matChipInputFor]="subIndustry">
           </mat-chip-list>
         </mat-form-field>
-        <mat-hint align="start" class="errMsgSubIndustry" *ngIf="errorMap.get('compSubIndustry')!=null">
+        <mat-hint class="errMsgSubIndustry" *ngIf="errorMap.get('compSubIndustry')!=null">
           {{errorMap.get('compSubIndustry') }}</mat-hint>
         <button mat-raised-button color="primary" class="btn btn-2" (click)="companyCredential('SUBINDUSTRY')">
           <!--<i class="material-icons">more_vert</i>--> Pick
@@ -78,30 +78,32 @@
       <!-- <section class="MblNoCompany" >
         <section style="width: 100% !important;" [ngClass]="isUpdateCompany ? 'w-400px' : 'inputField' ">
            -->
-      <mat-form-field class="fill-100" [ngClass]="isUpdateCompany ? 'w-400px' : 'inputField' ">
+      <!-- <mat-form-field class="fill-100" [ngClass]="isUpdateCompany ? 'w-400px' : 'inputField' ">
       <mat-label>Your Mobile Number</mat-label>
       <span matPrefix>+91 &nbsp;</span>
       <input type="tel" id="phone" name="mobile" [(ngModel)]="company.cntNo" OnlyNumber="true" (input)="onMobileChanged()" (keyup)="isAlphabet($event)"  placeholder="Your Mobile Number" matInput >
-    </mat-form-field>
-     <span align="start" class ="des">you can add only 3 companies without dedicated company mobiles</span>
-    <!-- </section>
-      </section> -->
-      <section class="MblNoCompany" style="display: none;">
-        <section style="width: 100% !important;" [ngClass]="isUpdateCompany ? 'w-400px' : 'inputField' ">
-          <!-- <mat-form-field> -->
-          <mat-label>Your Mobile Number</mat-label>
-          <span matPrefix>+91 &nbsp;</span>
-          <input type="tel" (keyup)="isAlphabet($event)" OnlyNumber="true" (input)="onMobileChanged()"
-            placeholder="Company Mobile Number" [(ngModel)]="company.cntNo" id="phone" name="mobile">
-          <!-- <mat-hint align="start" *ngIf="errorMap.get('cMobile')!= null">{{errorMap.get('cMobile') }}</mat-hint> -->
-          <!-- <mat-hint align="start" *ngIf="errorMap.get('cMobile')== null" style="color:#683091 !important;">You can add -->
-          <!-- only 3 companies without dedicated company mobiles</mat-hint> -->
-     <!-- </mat-form-field> -->
-        </section>
-  
-        <button mat-raised-button color="primary" class="disableBtn" *ngIf="isUpdateCompany"
-          [disabled]="mobileNotChanged" (click)="changeCntNo()">Change</button>
-      </section>
+    </mat-form-field> -->
+    <div class="mobTag">
+    <mat-form-field style="width: 100%;">
+      <ngx-mat-intl-tel-input
+      [cssClass]="'mytelinput'"
+      [preferredCountries]="['in', 'us']"
+      [enablePlaceholder]="false"
+      placeholder="Your Mobile Number"
+      name="cPhone"
+        [(ngModel)]="company.cntNo"
+        (countryChanged)="onCountryChange($event)"
+        ></ngx-mat-intl-tel-input>
+        <!-- <mat-hint *ngIf="errorMap.get('phone')!=null">Please specify your mobile number</mat-hint> -->
+
+    <!-- <mat-label>Your Mobile Number</mat-label> -->
+
+    <!-- <span matPrefix>+91 &nbsp;</span> -->
+    <!-- <input type="tel" name="mobile" [(ngModel)]="user.cntNo" OnlyNumber="true" (keyup)="isAlphabet($event)" placeholder="Your Mobile Number" matInput (blur)="validateRegister(4)"> -->
+  </mat-form-field>
+</div>
+     <span class ="des">you can add only 3 companies without dedicated company mobiles</span>
+
       <section class="verify-digits" *ngIf="canShowVerificationCode">
         <mat-form-field>
           <mat-label>verification Code</mat-label>
@@ -135,29 +137,10 @@
         <div class="cred-label loc_label">
           <span>City</span>
         </div>
-        <!-- <tag-input flex="100" [(ngModel)]="companyLocationArr" [disabled]="true" [placeholder]="''"
-          [secondaryPlaceholder]="''" [onlyFromAutocomplete]="true" [editable]="false" [maxItems]="10"
-          [removable]="true" [modelAsStrings]="true" [displayBy]="'value'">
-        </tag-input> -->
-        <!-- <mat-form-field class="wper-100" >
-          <mat-chip-list #companyLocationArr >
-            <mat-chip *ngFor="let industry of companyLocationArr" [selectable]="true"
-                     [removable]="true" >
-                     <!-- (removed)=" companyLocationArr.splice(companyLocationArr.indexOf(industry),1)" 
-              {{industry}}
-              <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
-            </mat-chip>
-            <input placeholder="City"
-                   [matChipInputFor]="companyLocationArr">
-          </mat-chip-list>
-        </mat-form-field> -->
-        <!-- <input flex="100" class="location" id="location" style="font-size: 15px;" [(ngModel)]="city"
-          placeholder="Ex : Mumbai" (keyup.enter)="isEnter($event)" (setAddress)="getAddress($event)"
-          ng2-google-place-autocomplete /> -->
-          <input type="text" (click)="triggerClick()" required class="location" id="location" style="font-size: 15px;" 
-          (keyup)="isCheckValue()" 
+        <input type="text" (click)="triggerClick()" required class="location" id="location" style="font-size: 15px;"
+          (keyup)="isCheckValue()"
           [(ngModel)]="city"
-           (keyup.enter)="isEnter($event)" 
+           (keyup.enter)="isEnter($event)"
            #placesRef="ngx-places" (blur)="validateCompany(5)"
            placeholder="Ex : Mumbai" (onAddressChange) = "getAddress($event)" ngx-google-places-autocomplete/>
       </div>
@@ -213,7 +196,7 @@
         </mat-hint>
       </section>
       <div class="agreementCheckBox" *ngIf="!isUpdateCompany">
-        
+
         <mat-checkbox name="termsAndConditions" [(ngModel)]="isAgreed">
           <div class="flex flex-wrap">
           I verify that I am the official representative of this company, in line with Credait's

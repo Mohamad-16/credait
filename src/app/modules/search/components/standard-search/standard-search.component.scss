@@ -39,8 +39,6 @@
 
 .buymore-btn-sec{
   float: right;
-  cursor: pointer;
-  z-index: 9999;
 }
 
 .gren-txt{
@@ -56,6 +54,8 @@
   border-radius: 1px;
   cursor: pointer;
   padding: 4px;
+  position: relative;
+  z-index: 999;
 }
 
 .inline-block{
@@ -146,7 +146,7 @@ mat-icon{
 ::ng-deep .mat-form-field.mat-focused .mat-form-field-label {
   color: #3cb54b !important;
   }
-  
+
   /* underline border color on focused */
   ::ng-deep .mat-focused .mat-form-field-underline .mat-form-field-ripple{
   background-color: #3cb54b !important;

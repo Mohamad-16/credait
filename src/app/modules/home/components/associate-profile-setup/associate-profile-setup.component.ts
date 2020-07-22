@@ -28,11 +28,12 @@ export class AssociateProfileSetupComponent implements OnInit {
     config.viewContainerRef=this.vcr;
 
     //this.dialog.open(SucessPopup1Component, config);
-    alert("successfully added")
+    //alert("successfully added")
   }
 
   associateProfile: AssociateProfile;
   isBusy:boolean=true;
+  alterCareer:any;
   canEnableNext:boolean=false;
   isPastAvail:boolean=false;
   public availableArrow:boolean=true;
@@ -142,5 +143,10 @@ export class AssociateProfileSetupComponent implements OnInit {
 
   preventPopup(event) {
     event.preventDefault();
+  }
+
+  alternateCareer(eve){
+    console.log("show the log",eve.checked)
+    this.alterCareer=eve.checked;
   }
 }

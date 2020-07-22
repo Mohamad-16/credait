@@ -59,13 +59,13 @@ export class ProfilePageComponent implements OnInit {
 
   ngOnInit() {
     this.catId = 'profile';
-    // this.state.go('app.CredaitHome.profilePage'); 
-    
+    // this.state.go('app.CredaitHome.profilePage');
+
     if(localStorage.getItem('fromSearch')){
-      this.router.navigate(['/home/myPay',{category:localStorage.getItem('fromSearch')}]);
+      this.router.navigate(['/home/myPay',{isCategory:localStorage.getItem('fromSearch')}]);
       localStorage.removeItem('fromSearch')
     }
-    
+
     this.serv.raiseEvent("me")
   }
 

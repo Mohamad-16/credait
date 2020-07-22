@@ -127,7 +127,7 @@ export class ProfileSetupComponent implements OnInit {
     this.userLocalDetails = userPro;
     return userPro;
   }
-  
+
   checkIsValid() {
     if( this.userProfile.past &&
         (this.userProfile.past.industry && this.userProfile.past.industry.length != 0 ||
@@ -164,7 +164,7 @@ export class ProfileSetupComponent implements OnInit {
   }
 
   CheckEve(){
-    alert("FF")
+    //alert("FF")
   }
   submitProfile(){
     if (this.userProfile.sameCred) {
@@ -215,7 +215,7 @@ export class ProfileSetupComponent implements OnInit {
 
   setupCategory(category : string) {
     // var sd = {};
-    
+
     switch (category){
       case 'Avail':
         App.ProfileSetupCategory = 'Avail';
@@ -269,7 +269,7 @@ export class ProfileSetupComponent implements OnInit {
     this.isSuperSkillValid = isSuperSkill;
   }
   alternateCareer(eve){
-    console.log("show the log",eve.checked)
+    // console.log("show the log",eve.checked)
     this.alterCareer=eve.checked;
   }
   //jQuery time

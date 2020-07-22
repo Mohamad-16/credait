@@ -48,7 +48,7 @@ export class CompanyRegistrationComponent implements OnInit {
   private countryCode: string;
   private contactNumber: string;
   isReload:boolean=false;
- 
+
 
   private _company : Company;
   public get company() : Company {
@@ -62,7 +62,7 @@ export class CompanyRegistrationComponent implements OnInit {
     this.contactNumber = this._company.cntNo;
   }
 
-  private _locations : string;  
+  private _locations : string;
   public get locations() : string {
     return this._locations;
   }
@@ -167,37 +167,32 @@ export class CompanyRegistrationComponent implements OnInit {
         this.ErrorshowService.Showerror(error.status);
       }
     );
-   // $("#phone").intlTelInput("setCountry", this.company.cCode);
 
+    // this.company.cntNo=null
   }
 
   ngOnInit() {
-    
-    this.getCountryCode();
+
+    // this.getCountryCode();
 
     //on back press in browser
-    var self = this;
-    //$(window).on('popstate', self.backKeyHandler);
+    //var self = this;
 
-    var input = $("#phone");
-    // input.intlTelInput({
-    //   initialCountry: "auto",
-    //   autoHideDialCode: false,
-    //   separateDialCode: true,
-    //   formatOnDisplay: true,
-    //   nationalMode: false,
-    //   allowDropdown: true,
-    //   placeholderNumberType: "MOBILE",
-    //   geoIpLookup: function(callback) {
-    //     $.get("https://ipinfo.io", function() {}, "jsonp").always(function(resp) {
-    //       var countryCode = (resp && resp.country) ? resp.country : "";
-    //       callback(countryCode);
-    //     });
-    //   },
-    // });
+
 
   }
-  
+  onCountryChange(event:any) {
+    //     areaCodes: undefined
+    // dialCode: "1"
+    // flagClass: "US"
+    // iso2: "us"
+    // name: "United States"
+    // placeHolder: "+12015550123"
+    // priority: 0
+        console.log(event.iso2)
+        // this.user.cCode = event.iso2
+        this.countryCode = event.iso2
+      }
   onMobileChanged(){
     if(!this.isUpdateCompany)
       return;
@@ -228,14 +223,8 @@ export class CompanyRegistrationComponent implements OnInit {
   //   }
   // }
   changeCntNo(){
-    var input = $("#phone");
-    var iniCode// = input.intlTelInput("getSelectedCountryData");
-    // let localCCode = JSON.parse(JSON.stringify(iniCode));
-    // this.company.cCode=localCCode.iso2;
-    this.company.cCode = 'in';
-    let localCCode:any = {};
-     localCCode.dialCode = '91';
-    this.company.mbNo = '+' + localCCode.dialCode + this.company.cntNo;
+
+    this.company.mbNo = this.company.cntNo;
     if(this.phoneValid()) {
       this.isBusy=true;
       this.companyService.changeMobileNumber(this.company.id,this.company.mbNo).subscribe(
@@ -253,7 +242,7 @@ export class CompanyRegistrationComponent implements OnInit {
               }
           );
     } else {
-      
+
     }
   }
 
@@ -264,12 +253,12 @@ export class CompanyRegistrationComponent implements OnInit {
       this.isShowVBtn = true;
     }
   }
-  
+
   verifyOtp(){
     var otpCode;
     if(this.isUpdateCompany)
       otpCode = this.otp;
-    else 
+    else
       otpCode = this.defaultOtp;
 
     if(!ValidationHelper.isNullOrEmpty(otpCode)){
@@ -338,7 +327,7 @@ export class CompanyRegistrationComponent implements OnInit {
   //         self.canShowVerificationCode = false;
   //       });
   // }
-  
+
   phoneValid(): boolean{
     if(ValidationHelper.isNullOrEmpty(this.company.cntNo)){
       return  false;
@@ -374,29 +363,17 @@ export class CompanyRegistrationComponent implements OnInit {
   }
 
   // isEnter(eve){
-    
+
   // }
 
   companyRegistration(){
-    console.log('location', this.companyLocationArr)
-    // if(this.validateCompany(0)){
+    console.log(this.company)
+    if(this.validateCompany(0)){
       // let locationsArr = this.locations.split(',').map(location=> location.trim());
 
       // this.company.locations = this.companyLocationArr;
-
-      var input = $("#phone");
-
-      var iniCode ;//=input.intlTelInput("getSelectedCountryData");
-
-      // let localCCode=JSON.parse(JSON.stringify(iniCode));
-
-      // this.company.cCode=localCCode.iso2;
-      this.company.cCode ='in'
-      let localCCode :any ={};
-       localCCode.dialCode ="91";
-      // let dialCode = this.allCountries.find( country => country.code == this.company.cCode).dial_code;
-
-      let mobileNo = "+" + localCCode.dialCode + this.company.cntNo;
+      this.company.cCode =  this.company.cCode ? this.company.cCode : 'in';
+      let mobileNo = this.company.cntNo;
       if(this.company.cntNo == 'undefined' || this.company.cntNo == '' || this.company.cntNo == null ){
         this.company.mbNo = '';
         this.company.cCode = '';
@@ -413,7 +390,7 @@ export class CompanyRegistrationComponent implements OnInit {
 
           //This line user for after register the company landing page go to home page and profile setup value changed to true
           App.isProfileSetup = 'true';
-          
+
           if(this.company.mbNo){
             // this.openOtpDialog(resp.id);
             // this.isBusy = false;
@@ -442,13 +419,13 @@ export class CompanyRegistrationComponent implements OnInit {
           }
         }
       );
-    // }
+    }
   }
 
   updateCompany(){
     //alert("FFFFFFF");
     // console.log("update company");
-    // if(this.validateCompany(0)){
+    if(this.validateCompany(0)){
       console.log('location', this.companyLocationArr)
       // let locationsArr = this.locations.split(',').map(location => location.trim());
       this.company.locations = this.companyLocationArr;
@@ -471,7 +448,7 @@ export class CompanyRegistrationComponent implements OnInit {
           this.ErrorshowService.Showerror(error.status);
         }
       );
-    // }
+    }
   }
 
   backKeyHandler(){
@@ -738,7 +715,7 @@ export class CompanyRegistrationComponent implements OnInit {
     },500)
   }
 
-  
+
   check():void {
 
   }
@@ -748,9 +725,9 @@ export class CompanyRegistrationComponent implements OnInit {
     if(this.flag){
       this.validatorEmit.emit(false);
     }else{
-      this.validatorEmit.emit(true); 
+      this.validatorEmit.emit(true);
     }
-    
+
   }
 
   isEnter(event){

@@ -7,7 +7,7 @@
     </span>
   </div>
   <div class="standfilterForm" *ngIf="searchParams">
-    
+
     <!-- <section class="selectCategory" style="position: relative;height: 40px;">
       <md-select class="md-menu" [disabled]="isRecruiter" name="selectCategory" placeholder="Perform search as ..." [(ngModel)]="searchForName" (onClose)="OnClosed()">
           <md-option class="capitalize" [value]="'Me'">Me</md-option>
@@ -24,11 +24,15 @@
       <mat-hint style="position: absolute;top: 30px;" align="start" *ngIf="validSearchId">This field is required</mat-hint>
     </mat-form-field>
 
-    <div class="full-wid"><div *ngIf="popupTokenType" class="inline-block">
-      <span class="remaining-token-txt">{{popupTokenType}} tokens remaining: </span>
-      <span class="gren-txt">{{token}}</span></div> <div class="buymore-btn-sec">
-      <button (click)="buyMoreBtn(btnPurchaseType)" class="buymore-btn" >Buy More</button>
-    </div></div>
+    <div class="full-wid">
+      <div *ngIf="popupTokenType" class="inline-block">
+        <span class="remaining-token-txt">{{popupTokenType}} tokens remaining: </span>
+        <span class="gren-txt">{{token}}</span>
+      </div>
+      <div class="buymore-btn-sec">
+        <button (click)="buyMoreBtn(btnPurchaseType)" class="buymore-btn" >Buy More</button>
+      </div>
+    </div>
     <!-- <md-input style="margin-top:10px;margin-bottom:0px;" [disabled]="isRecruiter || isHiringManager" name="fileName" placeholder="Search Name (for later reference from Draft / Active / Completed Search)" [(ngModel)]="searchParams.searchName"  (keyup)="isValidField()">
       <md-hint align="start" *ngIf="validSearchName">Search name is mandatory</md-hint>
     </md-input> -->
@@ -48,14 +52,14 @@
                 {{location}}
                 <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
               </mat-chip>
-              <input matInput flex="100" class="location" id="location" style="font-size: 15px;" 
+              <input matInput flex="100" class="location" id="location" style="font-size: 15px;"
           [(ngModel)]="city" [matChipInputFor]="location" placeholder="Ex : Mumbai" #placesRef="ngx-places" (onAddressChange)="getAddress($event)" ngx-google-places-autocomplete/>
             </mat-chip-list>
           </mat-form-field>
 
         <!-- <mat-form-field >
-          
-          
+
+
         </mat-form-field> -->
 
       <!-- <div class="cred-label" *ngIf="searchParams.searchLocation && searchParams.searchLocation.length != 0" > City </div>
@@ -82,7 +86,7 @@
         You can add {{3 - strLength}} more City
       </small> -->
     </div>
-    
+
     <div class="ngTagInput">
       <!-- <div class="cred-label" *ngIf="searchParams.credentials.industry && searchParams.credentials.industry.length != 0" > Industry </div> -->
       <!-- <tag-input [(ngModel)]="searchParams.credentials.industry"
@@ -106,8 +110,8 @@
             {{industry}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
-          <input placeholder="Industry" [style.max-width]="searchParams.credentials.industry.length === 3 || searchParams.credentials.industry.length === 2? '1px': ''" 
-          
+          <input placeholder="Industry" [style.max-width]="searchParams.credentials.industry.length === 3 || searchParams.credentials.industry.length === 2? '1px': ''"
+
                  [matChipInputFor]="industry">
         </mat-chip-list>
       </mat-form-field>
@@ -138,7 +142,7 @@
                  (keypress)="onType($event)"
                  [displayBy]="'value'">
         <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForSubIndustory"></tag-input-dropdown>
-                 
+
       </tag-input> -->
 
       <mat-form-field>
@@ -148,7 +152,7 @@
             {{subIn}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
-          <input placeholder="Sub Industry" [style.max-width]="searchParams.credentials.subIndustry.length === 3 || searchParams.credentials.subIndustry.length === 2 ? '1px': ''" 
+          <input placeholder="Sub Industry" [style.max-width]="searchParams.credentials.subIndustry.length === 3 || searchParams.credentials.subIndustry.length === 2 ? '1px': ''"
                  [matChipInputFor]="subindustry">
         </mat-chip-list>
       </mat-form-field>
@@ -189,7 +193,7 @@
             {{subIn}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
-          <input placeholder="Subject Expertise" [style.max-width]="searchParams.credentials.subjectExpertise && (searchParams.credentials.subjectExpertise.length === 3 || searchParams.credentials.subjectExpertise.length === 2)? '1px': ''" 
+          <input placeholder="Subject Expertise" [style.max-width]="searchParams.credentials.subjectExpertise && (searchParams.credentials.subjectExpertise.length === 3 || searchParams.credentials.subjectExpertise.length === 2)? '1px': ''"
                  [matChipInputFor]="subexperties">
         </mat-chip-list>
       </mat-form-field>
@@ -219,7 +223,7 @@
                  (keypress)="onType($event)"
                  [displayBy]="'value'">
         <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForSkills"></tag-input-dropdown>
-                 
+
       </tag-input> -->
 
       <mat-form-field>

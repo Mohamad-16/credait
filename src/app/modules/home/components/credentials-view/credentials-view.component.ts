@@ -15,17 +15,26 @@ import { ErrorshowService } from '../../../../data/service/error_show.service';
            <img class='closeIcon' src="../../../../../assets/images/download.png" alt="">
            </i>
         </span>
-        <div class="pop">
-          <div>
-              <app-past-credential [userProfile]="cloneProfile"  (isPastAvail)="isPastAvailable($event)"  (onValidChange)="canUpdateChange($event)"></app-past-credential></div>
-          <div>
+        <!-- <div class="pop"> -->
+        <div class="flex-container alignCntr"
+           fxLayout="column"
+           fxLayout.xs="column"
+           fxLayout.sm="column"
+           >
+           <div class="flex-item " fxFlex="100%" fxFlex.xs="100%" fxFlex.sm="100%" class="block wtCls">
+              <app-past-credential [userProfile]="cloneProfile"  (isPastAvail)="isPastAvailable($event)"  (onValidChange)="canUpdateChange($event)"></app-past-credential>
+            </div>
+              <div  class="flex-item" fxFlex="100%" fxFlex.xs="100%" fxFlex.sm="100%" class="block wtCls checkCls">
+            <mat-checkbox   (change)="alternateCareer($event)">Do you have alternate career preference? (Optional) </mat-checkbox>
+        </div>
+        <div class="flex-item" fxFlex="100%" fxFlex.xs="100%" fxFlex.sm="100%" class="block wtCls" *ngIf="alterCareer">
               <app-future-credential [userProfile]="cloneProfile" [isPast]="isPastAvail"></app-future-credential>
           </div>
         </div>
         <div class="footer-btn">
            <button  class="btn-2" mat-raised-button (click)="dialogRef.close()">Cancel</button>
             <button mat-raised-button color="primary" (click)="update()">Update</button>
-   
+
 </div>
 </div>
     <app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>
@@ -40,6 +49,7 @@ export class CredentialsEditDialog implements OnInit {
   isValid: boolean= true;
   isBusy: boolean = false;
   isPastAvail: boolean = false;
+  alterCareer:any;
 
   constructor(public dialogRef:MatDialogRef<any>,
               public ErrorshowService:ErrorshowService,
@@ -60,6 +70,10 @@ export class CredentialsEditDialog implements OnInit {
     this.isPastAvail=isPastAvail;
   }
 
+  alternateCareer(eve){
+    // console.log("show the log",eve.checked)
+    this.alterCareer=eve.checked;
+  }
 
   update(){
     this.isBusy = true;

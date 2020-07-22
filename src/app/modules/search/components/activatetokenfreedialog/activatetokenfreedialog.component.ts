@@ -38,7 +38,7 @@ export class ActivateTokenfreedialogComponent implements OnInit {
               private snackBar:MatSnackBar)
   {
     //this.state = stateService;
-   
+
   }
 
   ngOnInit() {
@@ -50,6 +50,8 @@ export class ActivateTokenfreedialogComponent implements OnInit {
 
   buyBtn(type){
     //redirect the payment page when user dont have tokenCreditSerivces
+
+    this.dialogRef.afterClosed().subscribe(result => {
       if(type == "Individual"){
         this.catId = 'profile';
         this.serv.raiseEvent("me")
@@ -59,6 +61,7 @@ export class ActivateTokenfreedialogComponent implements OnInit {
       }
       this.router.navigate(['/home/myPay',{isCategory:this.catId}])
        localStorage.setItem('fromSearch',this.catId);
+    });
       this.dialogRef.close();
   }
 

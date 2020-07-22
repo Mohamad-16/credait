@@ -26,8 +26,7 @@ declare var $: any;
 
 @Component({
   selector: 'app-mobile-otp',
-  template:
-    ` 
+  template: `
       <div class="fp-one" >
        <form>
         <div class="fp-title">
@@ -58,8 +57,8 @@ declare var $: any;
         </div>
       </div>
       </div>
-    //   <!--digits implementation -->
-    //   <!--
+       <!--digits implementation -->
+       <!--
     //   <div class="fp-one">
     //       <form action="">
     //           <div class="fp-title">
@@ -72,9 +71,7 @@ declare var $: any;
           </form>
       </div>
     //   -->
-    <app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>
-      
-`,
+    <app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>`,
   styleUrls: ['./associate-registration.component.scss']
 
 })
@@ -282,7 +279,7 @@ export class AssociateRegistrationComponent implements OnInit {
   backupMobileNumber: string;
 
   ngOnInit() {
-    this.getCountryCode();
+   // this.getCountryCode();
 
     //on back press in browser
     // var self=this;
@@ -320,17 +317,16 @@ export class AssociateRegistrationComponent implements OnInit {
     this.onCloseAss.emit();
   }
 
+  onCountryChange(event:any) {
+
+        this.associate.cCode = event.iso2
+      }
+
   changeNo() {
     if (this.isEdit) {
-      var input = $("#phone");
 
-     // var iniCode = input.intlTelInput("getSelectedCountryData");
 
-     // let localCCode = JSON.parse(JSON.stringify(iniCode));
-
-    //  this.associate.cCode = localCCode.iso2;
-
-      if (this.backupMobileNumber == this.associate.cCode + this.associate.cntNo) {
+      if (this.backupMobileNumber ==  this.associate.cntNo) {
         this.isChangeMobileNo = false;
       } else {
         this.isChangeMobileNo = true;
@@ -339,16 +335,7 @@ export class AssociateRegistrationComponent implements OnInit {
   }
 
   changeMobileNum() {
-    // var input = $("#phone");
 
-    // var iniCode = input.intlTelInput("getSelectedCountryData");
-
-    // let localCCode = JSON.parse(JSON.stringify(iniCode));
-
-    // this.associate.cCode = localCCode.iso2;
-    // if (localCCode) {
-    //   this.associate.mbNo = '+' + localCCode.dialCode + this.associate.cntNo;
-    // }
     this.associateService.changeMobileNo(this.associate.id, this.associate.mbNo).subscribe(
       resp => {
         this.canShowVerificationCode = true;
@@ -379,23 +366,6 @@ export class AssociateRegistrationComponent implements OnInit {
     if (this.validateassociateRegister(0)) {
       this.isBusy = true;
 
-      // var input = $("#phone");
-
-      // var iniCode = input.intlTelInput("getSelectedCountryData");
-
-      // let localCCode = JSON.parse(JSON.stringify(iniCode));
-
-      // this.associate.cCode = localCCode.iso2;
-      // if (localCCode) {
-      //   let mobileNo = '+' + localCCode.dialCode + this.associate.cntNo;
-      //   if (this.associate.cntNo == 'undefined' || this.associate.cntNo == '' || this.associate.cntNo == null) {
-      //     this.associate.mbNo = '';
-      //     this.associate.cCode = '';
-      //   } else {
-      //     this.associate.mbNo = mobileNo;
-      //   }
-      // }
-
       if (this.associate.relation == "Friends") {
         this.associate.group = "FRIENDS";
       } else if (this.associate.relation == 'Others') {
@@ -404,7 +374,7 @@ export class AssociateRegistrationComponent implements OnInit {
         this.associate.group = "FAMILY";
       }
       Utils.cleanObject(this.associate);
-      this.associate.cntNo='+91'+this.associate.cntNo
+      // this.associate.cntNo='+91'+this.associate.cntNo
       this.associateService.addAssociate(this.associate).subscribe(
         (res) => {
           if (res.code == 406) {
@@ -414,7 +384,7 @@ export class AssociateRegistrationComponent implements OnInit {
             App.newAssociateId = res.id;
             if (this.associate.mbNo) {
               // this.openOtpDialog();
-              //Due to Elastic search delay we need to wait some time before go to associate profile setup.                
+              //Due to Elastic search delay we need to wait some time before go to associate profile setup.
               let context = this;
               // setTimeout(function() {
               context.verifyAssociateOtp();
@@ -425,7 +395,7 @@ export class AssociateRegistrationComponent implements OnInit {
               // setTimeout(()=>{
               context.isBusy = false;
               this.route.navigate(['/home/accProfileSet']);
-              //context.state.go('app.CredaitHome.associateprofilesetup');                  
+              //context.state.go('app.CredaitHome.associateprofilesetup');
               // }, 4000);
             }
           }
@@ -459,7 +429,7 @@ export class AssociateRegistrationComponent implements OnInit {
           this.isBusy = false;
         } else {
           this.route.navigate(['/home/accProfileSet']);
-          //this.state.go('app.CredaitHome.associateprofilesetup');   
+          //this.state.go('app.CredaitHome.associateprofilesetup');
           this.isBusy = false;
         }
       },

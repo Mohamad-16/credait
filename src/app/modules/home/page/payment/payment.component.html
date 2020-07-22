@@ -5,7 +5,7 @@
     </div>
 <div class="inline-block">
   <div>
-      <span class="promo-code-txt">Enter Promo Code: </span> 
+      <span class="promo-code-txt">Enter Promo Code: </span>
       <!-- <md-input-container>
         <input md-input ng-model="user.title" [(ngModel)]="promocode">
       </md-input-container> -->
@@ -16,7 +16,7 @@
 
      <button class="aply-btn" (click)="promocodeCreateOrder()">Apply</button>
   </div>
- 
+
    <div class="tokeninp-sec">Enter the number of individual tokens for purchase
      <input type="number" min='0' oninput="validity.valid||(value='');" [(ngModel)]="token_num" (keyup)="creditOrder()" class="ipt-box" name="token" [disabled]="readonly">
    </div>
@@ -24,7 +24,7 @@
 </div>
  <div class="box-sec inline-block">
    <ul>
-      <li *ngIf="typeId=='profile'" class="bullet">1 Individual token = INR 198</li> 
+      <li *ngIf="typeId=='profile'" class="bullet">1 Individual token = INR 198</li>
       <li *ngIf="typeId=='company'" class="bullet">1 Company token = INR 396</li>
       <li class="bullet">Click <a target="_blank" href="https://www.credait.com/pricing/" class="underline-txt">Pricing</a> for token validity and other details</li>
   </ul>
@@ -34,13 +34,13 @@
 
 <div class="refund-box">
   <span class="font-bold">Attention: </span>There will be NO REFUNDS following payment. Please buy
-  as you deem appropriate. There is no expiration for tokens purchased. However once a 
+  as you deem appropriate. There is no expiration for tokens purchased. However once a
   single token is activated, it will be valid for 24 hrs.
 </div>
 
 <div class="checkbox-sec">
     <mat-checkbox [checked]="isChecked" [(ngModel)]="checkboxVal" name="checkboxVal"></mat-checkbox>
-    <span class="checkbox-txt chkPad">I agree to the no-refund clause on token renewal / purchase 
+    <span class="checkbox-txt chkPad">I agree to the no-refund clause on token renewal / purchase
         accourding to our <span><a target="_blank" href="https://www.credait.com/credait-terms-conditions/">Terms & Conditions</a></span></span>
 </div>
 

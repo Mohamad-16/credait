@@ -139,12 +139,12 @@ export class StandardSearchComponent implements OnInit {
   //state: StateService;
 
   public filteredRawCredentials;
-  constructor(public dialog: MatDialog, 
+  constructor(public dialog: MatDialog,
     //stateService: StateService,
-    public serv:SharedNavigate, public creditService:CreditSerivces, public vcr: ViewContainerRef, 
+    public serv:SharedNavigate, public creditService:CreditSerivces, public vcr: ViewContainerRef,
     public ErrorshowService:ErrorshowService,
     //private translate: TranslateService,
-     public viewContainerRef: ViewContainerRef, 
+     public viewContainerRef: ViewContainerRef,
      private router:Router,
      //private router: UIRouter,
      private snackBar:MatSnackBar, private companyService: CompanyServices, private accountService: AccountServices) {
@@ -167,7 +167,7 @@ export class StandardSearchComponent implements OnInit {
       }
     );
     this.getAutoCompleteLists();
-    
+
   }
 
   ngOnInit() {
@@ -188,7 +188,7 @@ export class StandardSearchComponent implements OnInit {
     }
 
     //this fun called for when user from show result page to search result page back auto fill the me because
-    //get the token count and set searchname will there  
+    //get the token count and set searchname will there
     this.OnClosed();
 
   }
@@ -211,12 +211,12 @@ export class StandardSearchComponent implements OnInit {
         this.searchParams.searchLocation.push(address);
         this.searchParams.searchLocation.join('|')
       }
-    
+
     }
   }
 
   isEnter(eve){
-    
+
   }
 
     selectCity(){
@@ -236,7 +236,7 @@ export class StandardSearchComponent implements OnInit {
     }
   }
 
-  
+
 
   openDefaultTokenDialog(){
     const config = new MatDialogConfig();
@@ -269,7 +269,7 @@ export class StandardSearchComponent implements OnInit {
     this.expiredDialogToken.afterClosed().subscribe(result => {
       this.expiredDialogToken = null;
       //set the search token value
-    
+
     });
   }
 
@@ -340,11 +340,11 @@ export class StandardSearchComponent implements OnInit {
           this.token = resp.result.freeToken;
           this.userOrCompanyId = Data.companyId;
 
-          //already assinged to remaining count token no need to check below conditions 
-          //allow the search result 
+          //already assinged to remaining count token no need to check below conditions
+          //allow the search result
           if(resp.result.remaingSearchCount)
           return;
-          
+
 
           if(resp.result.recruiterTokenExpire){
             this.token = resp.result.freeToken;
@@ -362,21 +362,21 @@ export class StandardSearchComponent implements OnInit {
 
             this.openFreeTokenDialog();
             this.userOrCompanyId = Data.companyId;
-         
+
           } else if(resp.result.isBeforePurchaseToken && this.popupTokenType == 'Company'){
             this.userOrCompanyId = Data.companyId;
             this.remaingSearchCount = resp.result.remaingSearchCount;
             this.totalSearchCount = resp.result.totalSearchCount;
             this.token = resp.result.freeToken;
             this.openActivateFreeTokenDialog();
-                     
+
           } else if(resp.result.isFirstToken){
             this.userOrCompanyId = Data.companyId;
             this.remaingSearchCount = resp.result.remaingSearchCount;
             this.totalSearchCount = resp.result.totalSearchCount;
             this.token = resp.result.freeToken;
             this.openActivateFreeTokenDialog();
-              
+
           }else if(TokenExpiredKey){
             this.token = resp.result.freeToken;
             this.totalSearchCount = resp.result.totalSearchCount;
@@ -400,11 +400,11 @@ export class StandardSearchComponent implements OnInit {
         }else if(resp.result.token == "" && resp.result.freeToken == ""){
             this.activateTokenDialog = true;
             this.openDefaultTokenDialog();
-          
+
         }else if(resp.result.token && resp.result.freeToken){
             this.searchForSelected.emit(rawSearchForListItem);
         }
-       
+
       },
       error => {
 
@@ -492,7 +492,7 @@ export class StandardSearchComponent implements OnInit {
       this.rawCompanyList.forEach( comp => {
         return  this.searchForList.push( { id: comp.id, name: comp.companyName, category: 'COMPANY'});
       });
-      
+
     }
     if(this.rawAssociateList && 0 < this.rawAssociateList.length){
       this.rawAssociateList.forEach( ass => {
@@ -533,7 +533,7 @@ export class StandardSearchComponent implements OnInit {
       this.popupTokenType = 'Company';
     }
 
-    //this value set for when the navigate payment page company or not 
+    //this value set for when the navigate payment page company or not
     this.btnPurchaseType = this.popupTokenType;
 
     this.searchParams.searchForId=isValidId;
@@ -552,12 +552,12 @@ export class StandardSearchComponent implements OnInit {
           this.token = resp.result.freeToken;
           this.userOrCompanyId = Data.companyId;
 
-          //already assinged to remaining count token no need to check below conditions 
-          //allow the search result 
+          //already assinged to remaining count token no need to check below conditions
+          //allow the search result
           if(resp.result.remaingSearchCount)
           return;
 
-          
+
           if(resp.result.recruiterTokenExpire){
             this.token = resp.result.freeToken;
             this.totalSearchCount = resp.result.totalSearchCount;
@@ -574,7 +574,7 @@ export class StandardSearchComponent implements OnInit {
 
             this.openFreeTokenDialog();
             this.userOrCompanyId = Data.companyId;
-         
+
           }
           else if(TokenExpiredKey){
             this.token = resp.result.freeToken;
@@ -594,14 +594,14 @@ export class StandardSearchComponent implements OnInit {
             this.totalSearchCount = resp.result.totalSearchCount;
             this.token = resp.result.freeToken;
             this.openActivateFreeTokenDialog();
-                     
+
           } else if(resp.result.isFirstToken){
             this.userOrCompanyId = Data.companyId;
             this.remaingSearchCount = resp.result.remaingSearchCount;
             this.totalSearchCount = resp.result.totalSearchCount;
             this.token = resp.result.freeToken;
             this.openActivateFreeTokenDialog();
-              
+
           }else if(!resp.result.token && resp.result.freeToken){
             this.activateTokenDialog = false;
             this.token = resp.result.freeToken;
@@ -609,7 +609,7 @@ export class StandardSearchComponent implements OnInit {
             this.remaingSearchCount = resp.result.remaingSearchCount;
             this.userOrCompanyId = Data.companyId;
             this.openDefaultTokenDialog();
-        
+
         }else if(resp.result.token == "" && resp.result.freeToken == ""){
             this.activateTokenDialog = true;
             this.token = resp.result.freeToken;
@@ -842,7 +842,7 @@ export class StandardSearchComponent implements OnInit {
 
       case 'CITY' :
         this.canShowCityHint = true;
-        break;  
+        break;
 
       default:
         return;
@@ -924,7 +924,7 @@ export class StandardSearchComponent implements OnInit {
         else {
           this.strLength=0;
         }
-        break;  
+        break;
 
 
       default:
@@ -1014,7 +1014,7 @@ export class StandardSearchComponent implements OnInit {
   }
 
   onItemAdded(catagory: string, $event: any) {
-    
+
     let newValue = $event.value;
     let autocompleteItems: Array<string>;
     let modelArray : Array<string>;
@@ -1063,7 +1063,7 @@ export class StandardSearchComponent implements OnInit {
         autocompleteItems = this.autocompleteItemsForCity;
         modelArray = this.searchParams.searchLocation;
         this.strLength = this.searchParams.searchLocation.length;
-        this.canShowCityHint = false;  
+        this.canShowCityHint = false;
 
       default:
         return;
