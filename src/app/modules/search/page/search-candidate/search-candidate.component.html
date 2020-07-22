@@ -35,8 +35,9 @@
     <div class="buttongrp">
         <div class="btnflex">
             <button mat-raised-button color="primary" (click)="saveAsDraft()" class="btn btn-2 posR">Save as Draft</button>
+            <span> </span>
             <button mat-raised-button color="primary" (click)="assignHRList()" class="btn btn-2 posR2" *ngIf="canShowAssignRecruiter && !masterAdmin">Assign Recruiter / Hiring Manager</button>
-            <span *ngIf="canShowAssignRecruiter">OR</span>
+            <span *ngIf="canShowAssignRecruiter"> OR</span>
             <button mat-raised-button color="primary" (click)="showResults()" class="btn posL">Show Results</button>
         </div>
     </div>
