@@ -106,7 +106,7 @@ export class PaymentComponent implements OnInit, OnDestroy {
 
     var data;
     this.readonly = false;
-
+    console.log("categorie>>>>>",this.typeId)
     //9999//this below condition for resticted for lessthen >10000 token
     let value=this.token_num;
     if (value >= 10000){
@@ -119,12 +119,26 @@ export class PaymentComponent implements OnInit, OnDestroy {
 
     //this condition checked for first time enter the payment check after same order object chenged only inner values
     if (this.i == 0) {
-
-      data = {
-        "type": "INDIVIDUAL",
-        "numberOfToken": this.token_num,
-        "promoCode": this.promocode
+      console.log("<><><><>",this.typeId)
+      if(this.typeId=="profile")
+      {
+        console.log("into if>>>>")
+        data = {
+          "type": "INDIVIDUAL",
+          "numberOfToken": this.token_num,
+          "promoCode": this.promocode
+        }
       }
+      else
+      {
+        console.log("in to else>>>>")
+        data = {
+          "type": "COMPANY",
+          "numberOfToken": this.token_num,
+          "promoCode": this.promocode
+        }
+      }
+      console.log("data",data)
 
       this.creditServices.creditAmountCalculation(data).subscribe(
         (resp:any) => {
