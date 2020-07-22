@@ -521,9 +521,9 @@ export class CompanyRegistrationComponent implements OnInit {
       }
     }
     if (validateCode == 0 || validateCode == 5) {
-      if (this.locations == undefined
-          || this.locations == null
-          || this.locations.length == 0) {
+      if (this.city == undefined
+          || this.city == null
+          || this.city.length == 0) {
         this.errorMap.put("cLocation",MESSAGES.msg["ERR19"]);
       }else{
         this.errorMap.remove("cLocation");
@@ -738,7 +738,7 @@ export class CompanyRegistrationComponent implements OnInit {
   isCheckValue(){
     this.flag = false;
     if(this.companyLocationArr){
-      // this.validatorEmit.emit(false);
+      this.validatorEmit.emit(false);
     }else {
       this.validatorEmit.emit(true);
     }
