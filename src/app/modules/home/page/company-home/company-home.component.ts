@@ -238,7 +238,20 @@ export class CompanyHomeComponent implements OnInit,OnDestroy {
   dummy(event){
     console.log(event);
     this.isReg = !event
-    this.getCompanyList()
+    // this.getCompanyList()
+    this.isBusy = true;
+    this.companyService.listCompany().subscribe(
+      resp => {
+        this.rawCompanyList = resp.companyList;
+        this.companyList = JSON.parse(JSON.stringify(this.rawCompanyList));
+        // this.setCompanyProfileIfSet();
+        this.isBusy = false;
+      },
+      error => {
+        this.isBusy = false;
+        this.ErrorshowService.Showerror(error.status);
+      }
+    )
   }
   onCompanyUpdate(result){
     console.log("on receive..!",result);
