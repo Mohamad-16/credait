@@ -235,6 +235,10 @@ export class CompanyHomeComponent implements OnInit,OnDestroy {
     this.isReg=!this.isReg;
     // alert('1')
   }
+  dummy(event){
+    console.log(event);
+    this.isReg = !event
+  }
   onCompanyUpdate(result){
     console.log("on receive..!",result);
     // let comp = this.companyList.find(comp => comp.id == this.selectedCompany.id);
