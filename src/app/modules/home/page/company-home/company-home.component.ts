@@ -238,6 +238,7 @@ export class CompanyHomeComponent implements OnInit,OnDestroy {
   dummy(event){
     console.log(event);
     this.isReg = !event
+    this.getCompanyList()
   }
   onCompanyUpdate(result){
     console.log("on receive..!",result);
