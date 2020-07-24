@@ -95,6 +95,7 @@ export class CompanyRegistrationComponent implements OnInit {
   autocompleteItemsForSubIndustory: Array <string>;
 
   @Output() validatorEmit = new EventEmitter();
+  @Output() registerCompleted = new EventEmitter();
   flag=false;
   @Input() companyHome:any;
   constructor(  public dialog: MatDialog,
@@ -367,6 +368,7 @@ export class CompanyRegistrationComponent implements OnInit {
   // }
 
   companyRegistration(){
+    // this.registerCompleted.emit(true)
     console.log(this.company)
     if(this.validateCompany(0)){
       // let locationsArr = this.locations.split(',').map(location=> location.trim());
@@ -386,6 +388,7 @@ export class CompanyRegistrationComponent implements OnInit {
         resp => {
           if(this.companyHome)
           this.route.navigate(['/home/company']);
+          this.registerCompleted.emit(true)
           App.currentCompanyId=resp.id;
 
           //This line user for after register the company landing page go to home page and profile setup value changed to true
@@ -403,6 +406,7 @@ export class CompanyRegistrationComponent implements OnInit {
             // setTimeout(()=>{
               App.currentState="app.CredaitHome.CompanyHomeComponent";
               this.route.navigate(['/home/company']);
+              this.registerCompleted.emit(true)
               // context.state.go('app.CredaitHome.CompanyHomeComponent');
               context.isBusy = false;
             // },4000);
@@ -521,9 +525,9 @@ export class CompanyRegistrationComponent implements OnInit {
       }
     }
     if (validateCode == 0 || validateCode == 5) {
-      if (this.locations == undefined
-          || this.locations == null
-          || this.locations.length == 0) {
+      if (this.city == undefined
+          || this.city == null
+          || this.city.length == 0) {
         this.errorMap.put("cLocation",MESSAGES.msg["ERR19"]);
       }else{
         this.errorMap.remove("cLocation");
@@ -738,7 +742,7 @@ export class CompanyRegistrationComponent implements OnInit {
   isCheckValue(){
     this.flag = false;
     if(this.companyLocationArr){
-      // this.validatorEmit.emit(false);
+      this.validatorEmit.emit(false);
     }else {
       this.validatorEmit.emit(true);
     }

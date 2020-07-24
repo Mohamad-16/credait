@@ -118,5 +118,5 @@
 
 </div>
 
-<app-company-registration [companyHome]='true' *ngIf="isReg"></app-company-registration>
+<app-company-registration [companyHome]='true' (registerCompleted)="dummy($event)" *ngIf="isReg"></app-company-registration>
 <app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>
