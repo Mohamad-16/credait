@@ -1,7 +1,13 @@
 //Common Font
 *{
   font-family: 'Roboto', sans-serif;
+
 }
+
+*:focus {
+  outline: none !important;
+}
+
 
 //Brand Color
 $brandClr-green:#3CB54B;
@@ -140,6 +146,10 @@ $font-Rlight:'Roboto', sans-serif;
 }
 .tl-R{
   text-align: right !important;
+}
+
+[contenteditable="true"]:focus {
+  outline: none;
 }
 //******************Company List Page************************//
 

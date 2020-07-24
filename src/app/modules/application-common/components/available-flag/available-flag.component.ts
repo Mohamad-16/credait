@@ -30,26 +30,28 @@ export class AvailableFlagComponent implements OnInit {
         event.preventDefault();
       }
     });
-    
+
     //popup related code show in this function
-    if(!this.userProfile)
-    this.popupActivate();
+
+    // ------ uncomment for production ... hiding popup for testing only --------
+    // if(!this.userProfile)
+    // this.popupActivate();
 
   }
 
-  showPopUp = true;
+  showPopUp = true; // default is true
 
   //this function used for show popup in registeration page
   popupActivate(){
     // var url = window.location.href;
-    // var origin   = window.location.origin; 
+    // var origin   = window.location.origin;
 
     // if(origin.includes('localhost')){
     //   var hashes = url.split("0/")[1];
     // }else{
     //   var hashes = url.split("m/")[1];
     // }
-    
+
     // if(hashes == "profile-setup"){
     //   this.showPopUp = false;
     // }else{
@@ -66,9 +68,9 @@ export class AvailableFlagComponent implements OnInit {
     // Get the modal
     var modal = document.getElementById('myModal');
     modal.style.display = "none";
-    
+
   }
-  
+
 
   locationChanged(value : string):void{
     this.userProfile.location = value;
@@ -83,7 +85,7 @@ export class AvailableFlagComponent implements OnInit {
       fileUpload.trigger("click");
     },500)
   }
-  
+
   check():void {
 
   }
@@ -93,9 +95,9 @@ export class AvailableFlagComponent implements OnInit {
     if(this.flag){
      // this.validatorEmit.emit(false);
     }else{
-     // this.validatorEmit.emit(true); 
+     // this.validatorEmit.emit(true);
     }
-    
+
   }
 
   isEnter(event){

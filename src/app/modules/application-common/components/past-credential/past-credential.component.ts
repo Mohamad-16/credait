@@ -141,7 +141,7 @@ export class IndustryDialog implements OnInit {
       if (this.searchText != "") {
         var searchTextInLowerCase = this.searchText.toLowerCase();
 
-        if((this.catagory != "LANGUAGES")){ //(this.catagory != "INDUSTRY") && 
+        if((this.catagory != "LANGUAGES")){ //(this.catagory != "INDUSTRY") &&
           var matchingResult = this.meaningArray.filter(cred => {
             if(cred.meaning.toLowerCase().includes(searchTextInLowerCase)){
               return true;
@@ -209,8 +209,8 @@ export class IndustryDialog implements OnInit {
 
 @Component({
   selector: 'new-field-add-dialog',
-  template:
-        `<div class="Newarr">
+  template: `
+      <div class="Newarr">
           <span>{{msgIntimation}}</span>
           <div class="footer-btn">
               <div class="btn1-msg">
@@ -787,7 +787,7 @@ export class PastCredentialComponent implements OnInit {
   }
 
   updateCredentials(Key) {
-    
+
     if (this.userProfile.past) {
       if(!this.userProfile.past.industry)
         this.userProfile.past.industry = [];

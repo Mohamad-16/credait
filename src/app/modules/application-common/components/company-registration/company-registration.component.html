@@ -102,7 +102,7 @@
     <!-- <input type="tel" name="mobile" [(ngModel)]="user.cntNo" OnlyNumber="true" (keyup)="isAlphabet($event)" placeholder="Your Mobile Number" matInput (blur)="validateRegister(4)"> -->
   </mat-form-field>
 </div>
-     <span class ="des">you can add only 3 companies without dedicated company mobiles</span>
+     <span class ="des">You can add only 3 companies without dedicated company mobiles</span>
 
       <section class="verify-digits" *ngIf="canShowVerificationCode">
         <mat-form-field>
@@ -207,7 +207,7 @@
         <mat-hint align="start" class="errMsgCheckBox" *ngIf="errorMap.get('agreement')!=null">
           {{errorMap.get('agreement') }}</mat-hint>
       </div>
-      <button mat-raised-button color="primary" (click)="companyRegistration()" [disabled]="!isAgreed" *ngIf="!isUpdateCompany">Register Your
+      <button mat-raised-button color="primary" (click)="companyRegistration()" [disabled]="!isAgreed" *ngIf="!isUpdateCompany">Register your
         Company</button>
       <button class="updBtn" mat-raised-button color="primary"  [disabled]="!isAgreed" *ngIf="isUpdateCompany" (click)="updateCompany()"
         [disabled]="isDisable">Update Company</button>
