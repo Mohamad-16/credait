@@ -1643,20 +1643,6 @@ md-dialog-container{
   }
 }
 
-::ng-deep .mat-radio-container {
-  transform: scale(0.85) !important;
-}
-::ng-deep .mat-focused .mat-form-field-underline {
-  /*change color of underline*/
-  background-color: #3cb54b !important;
-  height: 1px;
-}
-
-::ng-deep.mat-form-field-ripple {
- /*change color of underline when focused*/
- background-color: #3cb54b !important;
-}
-
 // .mat-progress-bar.mat-accent .mat-progress-bar-buffer,
 // .mat-progress-bar.mat-accent .mat-progress-bar-fill::after{
 //   background-color: rgb(233, 197, 255) !important;

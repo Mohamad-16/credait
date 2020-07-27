@@ -34,147 +34,186 @@
                 </button>
             </div>
         </div>
+
+
+
     <div *ngIf="!filtershow" fxFlex="100%" class="table-result">
-        <div class="table-responsive">
-            <table class="table table-bordered table-sm mb-0" id="main2" >
-                <thead class="text-center">
-                <tr>
-                    <th class="w-220px">Availability Flags</th>
-                    <th class="w-150px">Age</th>
-                    <th class="w-88px">Gender</th>
-                    <th class="w-120px">Level</th>
-                    <th class="w-150px">Prioritize by</th>
-                    <th class="w-136px">Sort Search Results by</th>
-                    <th class="w-136px">Dream Credentials</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr class="text-center">
-                    <td class="align-middle">
-                        <ul class="list-inline text-center" style="margin-bottom: 6px;">
-                            <li>
-                                <mat-checkbox name="fullTimeImmediate" [(ngModel)]="fultimeImmidiate">
-                                    <img src="assets/icons/icon-flag-f.png" width="21px">
-                                </mat-checkbox>
-                            </li>
-                            <li>
-                                <mat-checkbox name="partTimeImmediate" [(ngModel)]="partTimeImmidiate">
-                                    <img src="assets/icons/icon-flag-p.png" width="21px">
-                                </mat-checkbox>
-                            </li>
-                            <li>
-                                <mat-checkbox name="freelanceImmediate" [(ngModel)]="freelanceImmidiate">
-                                    <img src="assets/icons/icon-flag-fl.png" width="21px">
-                                </mat-checkbox>
-                            </li>
-                        </ul>
-                        <ul class="list-inline text-center">
-                            <li>
-                                <mat-checkbox name="fullTimeAvailable" [(ngModel)]="fultimeAvailable">
-                                    <img src="assets/icons/icon-flag-f-yellow.png" width="21px">
-                                </mat-checkbox>
-                            </li>
-                            <li>
-                                <mat-checkbox  name="partTimeAvailable" [(ngModel)]="partTimeAvailable">
-                                    <img src="assets/icons/icon-flag-p-yellow.png" width="21px">
-                                </mat-checkbox>
-                            </li>
-                            <li>
-                                <mat-checkbox name="freelanceAvailable" [(ngModel)]="freelanceAvailable">
-                                    <img src="assets/icons/icon-flag-fl-yellow.png" width="21px">
-                                </mat-checkbox>
-                            </li>
-                        </ul>
-                    </td>
-                    <td class="pr-30">
-                        <ul class="list-unstyled text-left" style="position: relative; top: -11px;">
-                            <li>
-                                <ul class="list-inline" style="display: flex; position: relative; left: 6px;">
-                                    <li  style="display: flex; align-items: flex-end;">
-                                        <label style="position: relative; top: -2px; left: -5px;">From</label>
-                                        <!-- <input matInput flex="100" class="location" id="location" style="font-size: 15px;"
-          [(ngModel)]="city" placeholder="Ex : Mumbai" (keyup)="isEnter($event)"
-          (setAddress) = "getAddress($event)"> -->
-                                        <input matInput name="fromAge" OnlyNumber="true" [maxlength]="3" style="width: 30px" [(ngModel)]="searchRequestResult.searchData.ageRange.from">
-                                    </li>
-                                    <li  style="display: flex; align-items: flex-end;">
-                                        <label style="position: relative; top: -2px; left: -5px;">To</label>
-                                        <input matInput name="fromAge" OnlyNumber="true" [maxlength]="3" style="width: 30px" [(ngModel)]="searchRequestResult.searchData.ageRange.to">
-                                    </li>
-                                </ul>
-                            </li>
-                            <!--<li>
-                                <mat-radio-group [(ngModel)]="isAll" (click)="isValidAllBtn()">
-                                    <mat-radio-button value="ALL" ngDefaultControl ><label style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">All</label></mat-radio-button>
-                                </mat-radio-group>
-                            </li>-->
-                        </ul>
-                    </td>
-                    <td class="pr-30">
-                        <ul class="list-unstyled text-left">
-                            <li>
-                                    <mat-checkbox style="display: flex" value="MALE" [checked]="false"  name="male" [(ngModel)]="genderMale"><label style="position: relative; display: inline-block; margin-bottom:0px; " >Male</label></mat-checkbox>
-                                    <mat-checkbox style="display: flex" value="FEMALE" [checked]="false"  name="female" [(ngModel)]="genderFemale"><label style="position: relative; display: inline-block; margin-bottom:0px;" >Female</label></mat-checkbox>
-                                    <mat-checkbox style="display: flex" value="TRANSGENDER"  [checked]="false"  name="trans" [(ngModel)]="genderTrans"><label style="position: relative; display: inline-block; margin-bottom:0px;" >Transgender</label></mat-checkbox>
-                            </li>
-                        </ul>
-                    </td>
-                    <td class="pr-30">
-                        <ul class="list-unstyled text-left">
-                            <li>
-                                <mat-radio-group style="display: flex;flex-direction: column;" [(ngModel)]="searchRequestResult.searchData.experienceLevel" name="expRadioGrp">
-                                <mat-radio-button value="FRESHER" name="fresher"><label style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Fresher</label></mat-radio-button>
-                                <mat-radio-button value="EXPERIENCED" name="experince"><label style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Experienced</label></mat-radio-button>
-                                <mat-radio-button value="BOTH" name="both"><label style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Both</label></mat-radio-button>
-                                </mat-radio-group>
-                            </li>
-                        </ul>
-                    </td>
-                    <td class="pr-30">
-                        <ul class="list-unstyled text-left">
-                            <li>
-                                <mat-radio-group style="display: flex;flex-direction: column;" [(ngModel)]="searchRequestResult.searchData.prioritizeBy" name="prioritizeBy">
-                                    <mat-radio-button value="PAST" name="Experienced" ngDefaultControl><label style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Career Credentials</label></mat-radio-button>
-                                    <mat-radio-button value="FUTURE" name="Both" ngDefaultControl><label style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Alternate Career Preference</label></mat-radio-button>
-                                </mat-radio-group>
-                            </li>
-                        </ul>
-                    </td>
-                    <td class="pr-30">
-                        <ul class="list-unstyled text-left">
-                            <li>
-                                <mat-radio-group style="display: flex;flex-direction: column" [(ngModel)]="searchRequestResult.searchData.sortResultsBy" name="sortResultsBy" >
-                                    <mat-radio-button name="sortResultsBy" value="CREDENTIALS" ><label style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Credentials</label></mat-radio-button>
-                                    <mat-radio-button name="sortResultsBy" value="TRAITS"><label style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Traits</label></mat-radio-button>
-                                </mat-radio-group>
-                            </li>
-                        </ul>
-                    </td>
-                    <td>
-                        <ul class="list-inline text-center">
-                            <li>
-                                <mat-checkbox [style.color]="isShowDream ? '#dadada' : ''" name="isDream" [disabled]="isShowDream" [(ngModel)]="searchRequestResult.searchData.isDream">
-                                    <span>Make Priority</span>
-                                </mat-checkbox>
-                            </li>
-                        </ul>
-                    </td>
-                </tr>
-                </tbody>
-                <tfoot>
-                <tr>
-                    <td colspan="7" class="text-center">
-                        <button mat-raised-button
-                                color="primary"
-                                class="btn-md white appFilter"
-                                (click)="applyFilter()">
-                            Apply Filters
-                        </button>
-                    </td>
-                </tr>
-                </tfoot>
-            </table>
-        </div>
+      <div class="table-responsive">
+        <table class="table table-bordered table-sm mb-0" id="main2">
+          <thead class="text-center">
+            <tr>
+              <th>Availability Flags</th>
+              <th>Age</th>
+              <th>Gender</th>
+              <th>Level</th>
+              <th>Prioritize by</th>
+              <th>Sort Search Results by</th>
+              <th>Dream Credentials</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="text-center" style="height: 110px;">
+              <td >
+                <div fxLayout="column" fxLayoutAlign="center center" fxLayoutGap="10px">
+                  <div fxFlex>
+                    <div fxLayout="row" fxLayoutAlign="center center">
+                      <div fxFlex fxLayoutGap="10px">
+                        <mat-checkbox name="fullTimeImmediate" [(ngModel)]="fultimeImmidiate">
+                          &nbsp;
+                          <img src="assets/icons/icon-flag-f.png" width="21px">
+                        </mat-checkbox>
+                        <!-- </div>
+                          <div fxFlex="20"> -->
+                        <mat-checkbox name="partTimeImmediate" [(ngModel)]="partTimeImmidiate">
+                          &nbsp;
+                          <img src="assets/icons/icon-flag-p.png" width="21px">
+                        </mat-checkbox>
+                        <!-- </div>
+                          <div fxFlex="20"> -->
+                        <mat-checkbox name="freelanceImmediate" [(ngModel)]="freelanceImmidiate">
+                          &nbsp;
+                          <img src="assets/icons/icon-flag-fl.png" width="21px">
+                        </mat-checkbox>
+                      </div>
+                    </div>
+                  </div>
+                  <div fxFlex>
+                    <div fxLayout="row" fxLayoutAlign="center center">
+                      <div fxFlex fxLayoutGap="10px">
+
+                        <mat-checkbox name="fullTimeAvailable" [(ngModel)]="fultimeAvailable">
+                          &nbsp;
+                          <img src="assets/icons/icon-flag-f-yellow.png" width="21px" >
+                        </mat-checkbox>
+
+                        <mat-checkbox name="partTimeAvailable" [(ngModel)]="partTimeAvailable">
+                          &nbsp;
+                          <img src="assets/icons/icon-flag-p-yellow.png" width="21px">
+                        </mat-checkbox>
+
+                        <mat-checkbox name="freelanceAvailable"  [(ngModel)]="freelanceAvailable">
+                          &nbsp;
+                          <img src="assets/icons/icon-flag-fl-yellow.png" width="21px">
+                        </mat-checkbox>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </td>
+              <td>
+                <div fxLayout="row" fxLayoutAlign="center">
+                  <div fxFlex fxLayoutGap="4px">
+                    <label>From</label>
+
+                    <mat-form-field style="width: 30px !important;">
+                      <input matInput name="fromAge" OnlyNumber="true" [maxlength]="3" style="text-align: center !important;" [(ngModel)]="searchRequestResult.searchData.ageRange.from">
+                    </mat-form-field>
+
+                    <label>To</label>
+                    <mat-form-field style="width: 30px !important;">
+                      <input matInput name="fromAge" OnlyNumber="true" [maxlength]="3" style="text-align: center !important;" [(ngModel)]="searchRequestResult.searchData.ageRange.to">
+                    </mat-form-field>
+
+                  </div>
+                </div>
+              </td>
+              <td class="pr-30">
+
+
+                  <div fxLayout="column" fxLayoutAlign="center start">
+                    <div fxFlex>
+                    <mat-checkbox value="MALE" name="male" [checked]="false" [(ngModel)]="genderMale">
+                      <label>Male</label>
+                    </mat-checkbox>
+                  </div><div fxFlex>
+                    <mat-checkbox value="FEMALE" name="female" [checked]="false" [(ngModel)]="genderFemale">
+                      <label>Female</label>
+                    </mat-checkbox>
+                  </div><div fxFlex>
+                    <mat-checkbox value="TRANSGENDER" name="trans" [checked]="false" [(ngModel)]="genderTrans">
+                      <label>Transgender</label>
+                    </mat-checkbox>
+                 </div>
+  </div>
+
+              </td>
+              <td>
+
+                <div fxLayout="row" fxLayoutAlign="center center">
+                    <mat-radio-group name="expRadioGrp" [(ngModel)]="searchRequestResult.searchData.experienceLevel">
+                      <div fxLayout="row" fxLayoutAlign="center center" >
+                      <div fxFlex fxLayout="column" fxLayoutGap="6px">
+                      <mat-radio-button value="FRESHER" name="fresher"><label
+                          style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Fresher</label>
+                      </mat-radio-button>
+                      <mat-radio-button value="EXPERIENCED" name="experince"><label
+                          style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Experienced</label>
+                      </mat-radio-button>
+                      <mat-radio-button value="BOTH" name="both"><label
+                          style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Both</label>
+                      </mat-radio-button>
+                      </div>
+
+                  </div>
+                    </mat-radio-group>
+                </div>
+
+              </td>
+              <td>
+                <div fxLayout="row" fxLayoutAlign="center center">
+                    <mat-radio-group name="prioritizeBy" [(ngModel)]="searchRequestResult.searchData.prioritizeBy">
+                      <div fxLayout="row" fxLayoutAlign="center center" >
+                        <div fxFlex fxLayout="column" fxLayoutGap="6px">
+                      <mat-radio-button value="PAST" name="Experienced" ngDefaultControl><label
+                          style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Career
+                          Credentials</label></mat-radio-button>
+                      <mat-radio-button value="FUTURE" name="Both" ngDefaultControl><label
+                          style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Alternate
+                          Career Preference</label></mat-radio-button>
+                        </div></div>
+                    </mat-radio-group>
+                  </div>
+              </td>
+              <td>
+                <div fxLayout="row" fxLayoutAlign="center center">
+
+
+                    <mat-radio-group style="display: flex;flex-direction: column" name="sortResultsBy" [(ngModel)]="searchRequestResult.searchData.sortResultsBy">
+                      <div fxLayout="row" fxLayoutAlign="center center" >
+                        <div fxFlex fxLayout="column" fxLayoutGap="6px">
+                      <mat-radio-button name="sortResultsBy" value="CREDENTIALS"><label
+                          style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Credentials</label>
+                      </mat-radio-button>
+                      <mat-radio-button name="sortResultsBy" value="TRAITS"><label
+                          style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Traits</label>
+                      </mat-radio-button>
+                        </div></div>
+                    </mat-radio-group>
+                  </div>
+              </td>
+              <td>
+                <div fxLayout="row" fxLayoutAlign="center center" >
+                  <mat-checkbox name="isDream" [disabled]="isShowDream" [(ngModel)]="searchRequestResult.searchData.isDream">
+                    <span>Make Priority</span>
+                  </mat-checkbox>
+                </div>
+
+              </td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="7" class="text-center">
+                <button mat-raised-button color="primary" style="line-height: 2.5;" >
+                  Apply Filters
+                </button>
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
     </div>
     <div  fxFlex="100%" class="table-result">
         <div class="table-responsive" style="overflow-y: hidden">
