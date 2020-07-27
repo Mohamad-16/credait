@@ -446,7 +446,10 @@ export class ActiveSearchComponent implements OnInit {
     App.searchId=searchResult.id;
     App.isNewSearch=this.isNewSearchValue;
     App.isCredential=completedList.prioritizeBy;
-    this.router.navigate(['/search/result'])
+
+    // console.log(`--- before redirecting to search result `, searchResult, this.isNewSearchValue, completedList.prioritizeBy)
+    // this.router.navigate(['search', 'result'])
+    this.router.navigate(['./../../search/result'], { relativeTo: this.acRoute })
     //this.state.go('app.SearchResultComponent');
 
   }

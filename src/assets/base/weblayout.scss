@@ -161,6 +161,7 @@ input, .mat-input-element ,select ,mat-option, textarea {
 
 body::-webkit-scrollbar-track
 {
+  box-shadow: inset 0 0 6px rgba($color: #000000, $alpha: 0.3);
   -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
   background-color: #fff;
 }

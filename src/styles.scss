@@ -1596,8 +1596,8 @@ md-dialog-container{
   // top: 2px;
   // z-index: 9999999 !important;
   // cursor: pointer;
-  
-  
+
+
   position: absolute;
   top: 2px;
   right: 8px;
@@ -1605,7 +1605,7 @@ md-dialog-container{
   img{
     width: 40px;
   }
- 
+
 }
 
 .mat-progress-spinner circle, .mat-spinner circle {
@@ -1643,11 +1643,21 @@ md-dialog-container{
   }
 }
 
-.mat-progress-bar.mat-accent .mat-progress-bar-buffer,
-.mat-progress-bar.mat-accent .mat-progress-bar-fill::after{
-  background-color: rgb(233, 197, 255) !important;
+::ng-deep .mat-radio-container {
+  transform: scale(0.85) !important;
+}
+::ng-deep .mat-focused .mat-form-field-underline {
+  /*change color of underline*/
+  background-color: #3cb54b !important;
+  height: 1px;
 }
 
-.mat-toolbar-row, .mat-toolbar-single-row{
-  
+::ng-deep.mat-form-field-ripple {
+ /*change color of underline when focused*/
+ background-color: #3cb54b !important;
 }
+
+// .mat-progress-bar.mat-accent .mat-progress-bar-buffer,
+// .mat-progress-bar.mat-accent .mat-progress-bar-fill::after{
+//   background-color: rgb(233, 197, 255) !important;
+// }

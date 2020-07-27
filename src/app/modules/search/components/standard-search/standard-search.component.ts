@@ -224,6 +224,7 @@ export class StandardSearchComponent implements OnInit {
     }
 
   isCheckValidation(){
+    console.log(`---- inside check validation ---`, this.validSearchName, this.validSearchId)
     if(this.validSearchName == true){
       this.errorMap.put("searchFName",MESSAGES.msg["ERR74"]);
     }else {
@@ -236,6 +237,10 @@ export class StandardSearchComponent implements OnInit {
     }
   }
 
+  isCheckValidation2(searchname, searchid) {
+    this.validSearchName = searchname
+    this.validSearchId = searchid
+  }
 
 
   openDefaultTokenDialog(){

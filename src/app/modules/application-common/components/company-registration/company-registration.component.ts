@@ -276,6 +276,8 @@ export class CompanyRegistrationComponent implements OnInit {
             var context = this;
             App.currentState="app.CredaitHome.CompanyHomeComponent";
             // context.state.go('app.CredaitHome.CompanyHomeComponent');
+            this.route.navigate(['/home/company']);
+            this.registerCompleted.emit(true)
             context.isBusy = false;
           }
         },
@@ -386,9 +388,8 @@ export class CompanyRegistrationComponent implements OnInit {
       this.isBusy = true;
       this.companyService.registerCompany(this.company).subscribe(
         resp => {
-          if(this.companyHome)
-          this.route.navigate(['/home/company']);
-          this.registerCompleted.emit(true)
+
+          // this.registerCompleted.emit(true)
           App.currentCompanyId=resp.id;
 
           //This line user for after register the company landing page go to home page and profile setup value changed to true
@@ -430,7 +431,7 @@ export class CompanyRegistrationComponent implements OnInit {
     //alert("FFFFFFF");
     // console.log("update company");
     if(this.validateCompany(0)){
-      console.log('location', this.companyLocationArr)
+      // console.log('location', this.companyLocationArr)
       // let locationsArr = this.locations.split(',').map(location => location.trim());
       this.company.locations = this.companyLocationArr;
       // var input = $("#phone");
@@ -439,7 +440,7 @@ export class CompanyRegistrationComponent implements OnInit {
       // this.company.cCode=localCCode.iso2;
       // let dialCode = this.allCountries.find( country => country.code == this.company.cCode).dial_code;
       // console.log("update company");
-      let mobileNo = "+91" + this.company.cntNo;
+      let mobileNo = this.company.cntNo;
       this.company.mbNo = mobileNo;
       this.isBusy = true;
       this.companyService.editCompany(this.company).subscribe(

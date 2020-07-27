@@ -162,11 +162,14 @@ export class SearchResultComponent implements OnInit,OnDestroy {
             }
         }
 
+        console.log(`------------------- inside search result ----------------`, )
         if(localStorage.getItem("searchResultStarted")){
             localStorage.removeItem("searchResultStarted");
           }else{
-           this.router.navigateByUrl('/home');   
-        
+
+
+           // this.router.navigateByUrl('/home');
+
         }
         //
         // $(function () {
@@ -206,7 +209,7 @@ export class SearchResultComponent implements OnInit,OnDestroy {
 
 
   ngOnDestroy() {
-       
+
     }
 
 

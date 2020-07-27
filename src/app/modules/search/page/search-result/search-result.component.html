@@ -15,7 +15,7 @@
 
 <div class="flex-container" fxLayout="column" fxLayoutAlign="">
 
-      
+
         <div fxLayout ="row" fxLayoutAlign="end center"  class="filter" >
                 <!-- *ngIf="searchRemainingCount" -->
             <div class="txt-sec" *ngIf="isNewSearch">
@@ -230,7 +230,7 @@
                           </mat-progress-bar>
                         </div>
                         <div fxFlex="35">
-                          <mat-progress-bar color="accent"  value="30" style="height:12px; border-bottom-right-radius: 5px; border-top-right-radius: 5px; position: relative; left: -1px;">
+                          <mat-progress-bar color="accent"  value="{{userDetail.traitsInPercentage}}" style="height:12px; border-bottom-right-radius: 5px; border-top-right-radius: 5px; position: relative; left: -1px;">
                           </mat-progress-bar>
                         </div>
                         <div fxFlex="15"><span fxLayoutAlign="space-around center">{{getRoundNumber(userDetail.traitsInPercentage)}}%</span></div>
@@ -289,7 +289,7 @@
                 <div>
                     <img src="assets/images/flag.png"  style="width: 20px;margin-top: 4px;margin-right:8px;" alt="">
                     <span style="font-size: 13px;color: #989998;">Available within 2 weeks</span>
-                    
+
                     <img src="assets/images/flag-copy.png"  style="width: 20px;margin-top: 4px;margin-right:8px;margin-left: 10px;" alt="">
                     <span style="font-size: 13px;color: #989998;">Available after 2 weeks</span>
                 </div>

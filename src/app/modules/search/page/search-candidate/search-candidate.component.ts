@@ -152,7 +152,8 @@ export class SearchCandidateComponent implements OnInit,OnDestroy {
   }
 
   @ViewChild(PreciseFilterComponent) public preciseFilter : PreciseFilterComponent;
-  @ViewChild(StandardSearchComponent) public standardSearch : StandardSearchComponent;
+  // @ViewChild('stdsearch', {read: StandardSearchComponent, static: true}) standardSearch : StandardSearchComponent;
+  @ViewChild(StandardSearchComponent) standardSearch : StandardSearchComponent;
 
   onSearchForSelected(searchFor: any){
     if(searchFor && (searchFor.category == "COMPANY")){
@@ -260,7 +261,7 @@ export class SearchCandidateComponent implements OnInit,OnDestroy {
         }else {
           this.isValidSearchName=false;
         }
-        // this.standardSearch.isCheckValidation();
+        this.standardSearch.isCheckValidation();
         $(window).scrollTop(0);
         // this.snackBar.open("Fill Mandatory Fields", null,  { duration: snakBarTimeOut });
       }
@@ -268,6 +269,7 @@ export class SearchCandidateComponent implements OnInit,OnDestroy {
   }
 
   showResults(){
+    console.log(`-------- inside show result ------------`, this.searchParams)
     if(this.searchParams.searchForId && this.searchParams.searchName && !this.isValid && this.searchParams.searchToken) {
       this.isValidSearchId=false;
       this.isValidSearchName=false;
@@ -317,7 +319,10 @@ export class SearchCandidateComponent implements OnInit,OnDestroy {
         //this result btn click not set the search token that time call the popup fun in standard search compenent page
         this.standardSearch.OnClosed()
       }
-      // this.standardSearch.isCheckValidation();
+      // console.log(`before calling standard validation ... ${this.isValidSearchName}`)
+      this.standardSearch.isCheckValidation();
+
+      // this.standardSearch.isCheckValidation2(this.isValidSearchName, this.isValidSearchId);
       $(window).scrollTop(0);
       // this.snackBar.open("Fill Mandatory Fields", null,  { duration: snakBarTimeOut });
     }
@@ -394,7 +399,7 @@ export class SearchCandidateComponent implements OnInit,OnDestroy {
         }else {
           this.isValidCredentials=false;
         }
-        // this.standardSearch.isCheckValidation();
+        this.standardSearch.isCheckValidation();
         $(window).scrollTop(0);
         // if(!this.searchParams.searchName || this.searchParams.searchName == ''){
         //   this.isValidSearchName=true;

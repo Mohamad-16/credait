@@ -151,6 +151,59 @@ $font-Rlight:'Roboto', sans-serif;
 [contenteditable="true"]:focus {
   outline: none;
 }
+
+/*=========== || List Style || ===========*/
+ul, ol, dl{
+  margin: 0;
+  padding: 0;
+}
+ul > li, ol > li {
+  list-style: none;
+}
+.list-unstyled {
+  padding-left: 0;
+  list-style: none;
+}
+.list-no > li{
+  list-style-type: decimal;
+}
+.list-inline {
+  padding-left: 0;
+  margin-left: -5px;
+  list-style: none;
+}
+.list-inline > li {
+  display: inline-block;
+  padding-right: 5px;
+  padding-left: 5px;
+}
+
+/*Button Sttyle*/
+.btn {
+  display: inline-block;
+  padding: 6px 12px;
+  margin-bottom: 0;
+  font-size: 14px;
+  font-weight: normal;
+  line-height: 1.42857143;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  -ms-touch-action: manipulation;
+  touch-action: manipulation;
+  cursor: pointer;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  background-image: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+.btn-green {
+  background: #00c941 !important;
+  color: #fff;
+}
 //******************Company List Page************************//
 
 
@@ -2502,3 +2555,4 @@ app-trait-matrix{
 app-trait-matrix-dialog{
   height: 100%;
 }
+

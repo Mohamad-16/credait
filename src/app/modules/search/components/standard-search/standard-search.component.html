@@ -16,17 +16,19 @@
       <md-hint style="position: absolute;top: 30px;" align="start" *ngIf="validSearchId">This field is required</md-hint>
     </section> -->
 
-    <mat-form-field class="selectCategory" style="position: relative;height: 40px;">
+      <mat-form-field class="selectCategory" style="position: relative;height: 40px;">
+
       <mat-select class="md-menu" [disabled]="isRecruiter" name="selectCategory" placeholder="Perform search as ..." [(ngModel)]="searchForName" (selectionChange)="OnClosed()">
         <mat-option class="capitalize" [value]="'Me'">Me</mat-option>
         <mat-option class="capitalize" *ngFor="let item of searchForList" [value]="item.name">{{item.name}} {{ (item.category == "COMPANY")? "(Company)":"(Associate)"}}</mat-option>
       </mat-select>
-      <mat-hint style="position: absolute;top: 30px;" align="start" *ngIf="validSearchId">This field is required</mat-hint>
+      <mat-hint *ngIf="validSearchId">This field is required</mat-hint>
+
     </mat-form-field>
 
     <div class="full-wid">
       <div *ngIf="popupTokenType" class="inline-block">
-        <span class="remaining-token-txt">{{popupTokenType}} tokens remaining: </span>
+        <span class="remaining-token-txt">{{popupTokenType}} tokens remaining:&nbsp; </span>
         <span class="gren-txt">{{token}}</span>
       </div>
       <div class="buymore-btn-sec">
@@ -39,6 +41,7 @@
 
     <mat-form-field class="nameCls">
       <input matInput  [disabled]="isRecruiter || isHiringManager" name="fileName" placeholder="Search Name (for later reference from Draft / Active / Completed Search)" [(ngModel)]="searchParams.searchName"  (keyup)="isValidField()">
+      <mat-hint *ngIf="validSearchName">Search name is mandatory</mat-hint>
     </mat-form-field>
     <!-- <md-input [disabled]="isRecruiter || isHiringManager" name="candidateLocation" placeholder="Search Candidate from (City, State, or Country)" [(ngModel)]="searchParams.searchLocation"></md-input> -->
 
@@ -99,20 +102,18 @@
                  (onAdd)="onItemAdded('INDUSTRY',$event)"
                  [modelAsStrings]="true"
                  (keypress)="onType($event)"
-                 [displayBy]="'value'">
+                 [displayBy]="'value'"> -->
         <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForIndustory"></tag-input-dropdown>
       </tag-input> -->
 
       <mat-form-field>
-        <mat-chip-list #industry >
+        <mat-chip-list #industry (click)="showCredential('INDUSTRY')">
           <mat-chip *ngFor="let industry of searchParams.credentials.industry" [selectable]="true"
                    [removable]="true" (removed)="searchParams.credentials.industry.splice(searchParams.credentials.industry.indexOf(industry),1)">
             {{industry}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
-          <input placeholder="Industry" [style.max-width]="searchParams.credentials.industry.length === 3 || searchParams.credentials.industry.length === 2? '1px': ''"
-
-                 [matChipInputFor]="industry">
+          <input placeholder="Industry" [matChipInputFor]="industry" disabled>
         </mat-chip-list>
       </mat-form-field>
 
@@ -141,19 +142,18 @@
                  [modelAsStrings]="true"
                  (keypress)="onType($event)"
                  [displayBy]="'value'">
-        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForSubIndustory"></tag-input-dropdown>
+        <tag-input-dropdown [autocompleteItems]="autocompleteItemsForSubIndustory"></tag-input-dropdown>
 
       </tag-input> -->
 
       <mat-form-field>
-        <mat-chip-list #subindustry >
+        <mat-chip-list #subindustry (click)="showCredential('SUBINDUSTRY')">
           <mat-chip *ngFor="let subIn of searchParams.credentials.subIndustry" [selectable]="true"
                    [removable]="true" (removed)="searchParams.credentials.subIndustry.splice(searchParams.credentials.subIndustry.indexOf(industry),1)">
             {{subIn}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
-          <input placeholder="Sub Industry" [style.max-width]="searchParams.credentials.subIndustry.length === 3 || searchParams.credentials.subIndustry.length === 2 ? '1px': ''"
-                 [matChipInputFor]="subindustry">
+          <input placeholder="Sub Industry" [matChipInputFor]="subindustry">
         </mat-chip-list>
       </mat-form-field>
 
@@ -184,17 +184,16 @@
                  [modelAsStrings]="true"
                  (keypress)="onType($event)"
                  [displayBy]="'value'">
-        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForSubjectExperties"></tag-input-dropdown>
+        <tag-input-dropdown [autocompleteItems]="autocompleteItemsForSubjectExperties"></tag-input-dropdown>
       </tag-input> -->
       <mat-form-field>
-        <mat-chip-list #subexperties >
+        <mat-chip-list #subexperties (click)="showCredential('SUBJECTEXPERTISE')">
           <mat-chip *ngFor="let subIn of searchParams.credentials.subjectExpertise" [selectable]="true"
                    [removable]="true" (removed)="searchParams.credentials.subjectExpertise.splice(searchParams.credentials.subjectExpertise.indexOf(industry),1)">
             {{subIn}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
-          <input placeholder="Subject Expertise" [style.max-width]="searchParams.credentials.subjectExpertise && (searchParams.credentials.subjectExpertise.length === 3 || searchParams.credentials.subjectExpertise.length === 2)? '1px': ''"
-                 [matChipInputFor]="subexperties">
+          <input placeholder="Subject Expertise" [matChipInputFor]="subexperties" disabled>
         </mat-chip-list>
       </mat-form-field>
 
@@ -222,19 +221,18 @@
                  [modelAsStrings]="true"
                  (keypress)="onType($event)"
                  [displayBy]="'value'">
-        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForSkills"></tag-input-dropdown>
+        <tag-input-dropdown [autocompleteItems]="autocompleteItemsForSkills"></tag-input-dropdown>
 
       </tag-input> -->
 
       <mat-form-field>
-        <mat-chip-list #talentVal >
+        <mat-chip-list #talentVal (click)="showCredential('SKILL')" >
           <mat-chip *ngFor="let talent of searchParams.credentials.talents" [selectable]="true"
                    [removable]="true" (removed)="searchParams.credentials.talents.splice(searchParams.credentials.talents.indexOf(industry),1)">
             {{talent}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
-          <input placeholder="Super Skills" [style.max-width]="searchParams.credentials.talents.length === 3 || searchParams.credentials.talents.length === 2 ? '1px': ''"
-                 [matChipInputFor]="talentVal">
+          <input placeholder="Super Skills" [matChipInputFor]="talentVal" disabled>
         </mat-chip-list>
       </mat-form-field>
 
@@ -262,18 +260,17 @@
                  [modelAsStrings]="true"
                  (keypress)="onType($event)"
                  [displayBy]="'value'">
-        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForTools"></tag-input-dropdown>
+        <tag-input-dropdown [autocompleteItems]="autocompleteItemsForTools"></tag-input-dropdown>
       </tag-input> -->
 
       <mat-form-field>
-        <mat-chip-list #toolsSoft >
+        <mat-chip-list #toolsSoft (click)="showCredential('TOOLS')">
           <mat-chip *ngFor="let sftools of searchParams.credentials.tools" [selectable]="true"
                    [removable]="true" (removed)="searchParams.credentials.tools.splice(searchParams.credentials.tools.indexOf(sftools),1)">
             {{sftools}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
-          <input placeholder="Tools / Software" [style.max-width]="searchParams.credentials.tools.length === 3 || searchParams.credentials.tools.length === 2 ? '1px': ''"
-                 [matChipInputFor]="toolsSoft">
+          <input placeholder="Tools / Software" [matChipInputFor]="toolsSoft" disabled>
         </mat-chip-list>
       </mat-form-field>
 
@@ -301,19 +298,18 @@
                  [modelAsStrings]="true"
                  (keypress)="onType($event)"
                  [displayBy]="'value'">
-        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForLanguages"></tag-input-dropdown>
+        <tag-input-dropdown [autocompleteItems]="autocompleteItemsForLanguages"></tag-input-dropdown>
 
       </tag-input> -->
 
       <mat-form-field>
-        <mat-chip-list #spLanguage >
+        <mat-chip-list #spLanguage (click)="showCredential('LANGUAGES')">
           <mat-chip *ngFor="let lan of searchParams.credentials.spokenLanguages" [selectable]="true"
                    [removable]="true" (removed)="searchParams.credentials.spokenLanguages.splice(searchParams.credentials.spokenLanguages.indexOf(industry),1)">
             {{lan}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
-          <input placeholder="Spoken Languages" [style.max-width]="searchParams.credentials.spokenLanguages.length === 3 || searchParams.credentials.spokenLanguages.length === 2 ? '1px': ''"
-                 [matChipInputFor]="spLanguage">
+          <input placeholder="Spoken Languages" [matChipInputFor]="spLanguage" disabled>
         </mat-chip-list>
       </mat-form-field>
 

@@ -3,9 +3,8 @@ import { Routes, RouterModule } from '@angular/router';
 import { RegisterLayoutComponent } from './layout/register-layout/register-layout.component';
 import { ContentLayoutComponent } from './layout/content-layout/content-layout.component';
 import { ProfilePageMainComponent } from './layout/profile-page-main/profile-page-main.component';
-import { SettingComponent } from './modules/settings/components/setting/setting.component';
 
-
+/*
 const routes: Routes = [
   { path: '', redirectTo: '/registerlogin', pathMatch: 'full' },
   {
@@ -39,11 +38,41 @@ const routes: Routes = [
       import('./modules/search/search.module').then(m => m.SearchModule)
   },
   // Fallback when no prior routes is matched
+  // { path: '**', redirectTo: '/search', pathMatch: 'full' }
+  {path: '**', redirectTo: '/home' }
+];*/
+
+const routes: Routes = [
+  { path: '', redirectTo: '/registerlogin', pathMatch: 'full' },
+  {
+    path: '',
+    component: ContentLayoutComponent,
+    children: [
+      { path: 'profile-setup', loadChildren: () =>  import('./modules/profile-setup/profile-setup.module').then(m => m.ProfileSetupModule) },
+      { path: 'search', loadChildren: () => import('./modules/search/search.module').then(m => m.SearchModule)},
+      { path: 'setting', loadChildren: () => import('./modules/settings/settings.module').then(m => m.settingModule)},
+      { path: 'test', loadChildren: () => import('./modules/test/test.module').then(m => m.TestModule)}
+    ]
+  },
+  {
+    path: 'registerlogin',
+    component: RegisterLayoutComponent,
+    loadChildren: () =>
+      import('./modules/registerlogin/registerlogin.module').then(m => m.RegisterloginModule)
+  },
+  {
+    path: 'home',
+    component: ProfilePageMainComponent,
+    loadChildren: () =>
+      import('./modules/home/home.module').then(m => m.HomeModule)
+  },
+  // Fallback when no prior routes is matched
   { path: '**', redirectTo: '/search', pathMatch: 'full' }
+  // {path: '**', redirectTo: '/home' }
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes, { useHash: true ,enableTracing: true })],
+  imports: [RouterModule.forRoot(routes, { useHash: true ,enableTracing: false })],
   exports: [RouterModule]
 })
 export class AppRoutingModule { }

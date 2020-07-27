@@ -34,9 +34,8 @@ export class AvailableFlagComponent implements OnInit {
     //popup related code show in this function
 
     // ------ uncomment for production ... hiding popup for testing only --------
-    // if(!this.userProfile)
-    // this.popupActivate();
-
+    if(!this.userProfile)
+      this.popupActivate();
   }
 
   showPopUp = true; // default is true

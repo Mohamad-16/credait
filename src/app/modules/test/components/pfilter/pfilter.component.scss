@@ -1,0 +1,54 @@
+.table-bordered {
+  border: 1px solid rgba(218, 218, 218, 0.57) !important;
+}
+
+.text-center > tr > th {
+  text-align: center;
+}
+.text-center > tr >  td {
+  text-align: center;
+}
+.text-center {
+  text-align: center !important;
+}
+
+.table-responsive {
+
+    th {
+    // text-align: center !important;
+    color: #6a6a6a;
+      font-size: 13px;
+      font-weight: 500;
+      background-color: #f8f8f8 !important;
+      border-bottom-width: 0px !important;
+    }
+
+    td {
+      vertical-align: middle !important;
+
+      label {
+        color: #6a6a6a;
+        font-size: 13px;
+        font-weight: 400;
+        display: inline !important;
+        background-color: #f8f8f8 !important;
+      }
+
+
+    }
+}
+
+::ng-deep .mat-radio-container {
+  transform: scale(0.85) !important;
+}
+::ng-deep .mat-focused .mat-form-field-underline {
+  /*change color of underline*/
+  background-color: #3cb54b !important;
+  height: 1px;
+}
+
+::ng-deep.mat-form-field-ripple {
+ /*change color of underline when focused*/
+ background-color: #3cb54b !important;
+}
+

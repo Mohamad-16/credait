@@ -25,3 +25,4 @@ const routes: Routes = [
   exports: [RouterModule]
 })
 export class SearchRoutingModule { }
+// export const SearchRoutingModule = RouterModule.forChild(routes);

@@ -1,0 +1,235 @@
+<div fxLayoutAlign="center" class="flex-container" style="padding-top: 20px;">
+  <div fxFlex="93">
+    <div class="table-responsive">
+      <table class="table table-bordered table-sm mb-0" id="main2">
+        <thead class="text-center">
+          <tr>
+            <th>Availability Flags</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Level</th>
+            <th>Prioritize by</th>
+            <th>Sort Search Results by</th>
+            <th>Dream Credentials</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="text-center" style="height: 110px;">
+            <td >
+              <div fxLayout="column" fxLayoutAlign="center center" fxLayoutGap="10px">
+                <div fxFlex>
+                  <div fxLayout="row" fxLayoutAlign="center center">
+                    <div fxFlex fxLayoutGap="10px">
+                      <mat-checkbox name="fullTimeImmediate">
+                        &nbsp;
+                        <img src="assets/icons/icon-flag-f.png" width="21px">
+                      </mat-checkbox>
+                      <!-- </div>
+                        <div fxFlex="20"> -->
+                      <mat-checkbox name="partTimeImmediate">
+                        &nbsp;
+                        <img src="assets/icons/icon-flag-p.png" width="21px">
+                      </mat-checkbox>
+                      <!-- </div>
+                        <div fxFlex="20"> -->
+                      <mat-checkbox name="freelanceImmediate">
+                        &nbsp;
+                        <img src="assets/icons/icon-flag-fl.png" width="21px">
+                      </mat-checkbox>
+                    </div>
+                  </div>
+                </div>
+                <div fxFlex>
+                  <div fxLayout="row" fxLayoutAlign="center center">
+                    <div fxFlex fxLayoutGap="10px">
+
+                      <mat-checkbox name="fullTimeAvailable">
+                        &nbsp;
+                        <img src="assets/icons/icon-flag-f-yellow.png" width="21px">
+                      </mat-checkbox>
+
+                      <mat-checkbox name="partTimeAvailable">
+                        &nbsp;
+                        <img src="assets/icons/icon-flag-p-yellow.png" width="21px">
+                      </mat-checkbox>
+
+                      <mat-checkbox name="freelanceAvailable">
+                        &nbsp;
+                        <img src="assets/icons/icon-flag-fl-yellow.png" width="21px">
+                      </mat-checkbox>
+
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </td>
+            <td>
+              <div fxLayout="row" fxLayoutAlign="center">
+                <div fxFlex fxLayoutGap="4px">
+                  <label>From</label>
+
+                  <mat-form-field style="width: 30px !important;">
+                    <input matInput name="fromAge" OnlyNumber="true" style="text-align: center !important;">
+                  </mat-form-field>
+
+                  <label>To</label>
+                  <mat-form-field style="width: 30px !important;">
+                    <input matInput name="fromAge" OnlyNumber="true" style="text-align: center !important;">
+                  </mat-form-field>
+
+                </div>
+              </div>
+            </td>
+            <td class="pr-30">
+
+
+                <div fxLayout="column" fxLayoutAlign="center start">
+                  <div fxFlex>
+                  <mat-checkbox value="MALE" name="male">
+                    <label>Male</label>
+                  </mat-checkbox>
+                </div><div fxFlex>
+                  <mat-checkbox value="FEMALE" name="female">
+                    <label>Female</label>
+                  </mat-checkbox>
+                </div><div fxFlex>
+                  <mat-checkbox value="TRANSGENDER" name="trans"><label>Transgender</label>
+                  </mat-checkbox>
+               </div>
+</div>
+
+            </td>
+            <td>
+
+              <div fxLayout="row" fxLayoutAlign="center center">
+                  <mat-radio-group name="expRadioGrp">
+                    <div fxLayout="row" fxLayoutAlign="center center" >
+                    <div fxFlex fxLayout="column" fxLayoutGap="6px">
+                    <mat-radio-button value="FRESHER" name="fresher"><label
+                        style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Fresher</label>
+                    </mat-radio-button>
+                    <mat-radio-button value="EXPERIENCED" name="experince"><label
+                        style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Experienced</label>
+                    </mat-radio-button>
+                    <mat-radio-button value="BOTH" name="both"><label
+                        style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Both</label>
+                    </mat-radio-button>
+                    </div>
+
+                </div>
+                  </mat-radio-group>
+              </div>
+
+            </td>
+            <td>
+              <div fxLayout="row" fxLayoutAlign="center center">
+                  <mat-radio-group name="prioritizeBy">
+                    <div fxLayout="row" fxLayoutAlign="center center" >
+                      <div fxFlex fxLayout="column" fxLayoutGap="6px">
+                    <mat-radio-button value="PAST" name="Experienced" ngDefaultControl><label
+                        style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Career
+                        Credentials</label></mat-radio-button>
+                    <mat-radio-button value="FUTURE" name="Both" ngDefaultControl><label
+                        style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Alternate
+                        Career Preference</label></mat-radio-button>
+                      </div></div>
+                  </mat-radio-group>
+                </div>
+            </td>
+            <td>
+              <div fxLayout="row" fxLayoutAlign="center center">
+
+
+                  <mat-radio-group style="display: flex;flex-direction: column" name="sortResultsBy">
+                    <div fxLayout="row" fxLayoutAlign="center center" >
+                      <div fxFlex fxLayout="column" fxLayoutGap="6px">
+                    <mat-radio-button name="sortResultsBy" value="CREDENTIALS"><label
+                        style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Credentials</label>
+                    </mat-radio-button>
+                    <mat-radio-button name="sortResultsBy" value="TRAITS"><label
+                        style="position: relative; display: inline-block; top: -2px; margin-bottom:0px; ">Traits</label>
+                    </mat-radio-button>
+                      </div></div>
+                  </mat-radio-group>
+                </div>
+            </td>
+            <td>
+              <div fxLayout="row" fxLayoutAlign="center center" >
+                <mat-checkbox name="isDream">
+                  <span>Make Priority</span>
+                </mat-checkbox>
+              </div>
+
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="7" class="text-center">
+<!-- <div style="height: 100px;"> -->
+              <button mat-raised-button color="primary" style="line-height: 2.5;" >
+                Apply Filters
+              </button>
+            <!-- </div> -->
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!--
+<div class="table-container" role="table" aria-label="Destinations">
+  <div class="flex-table header" role="rowgroup">
+    <div class="flex-row first" role="columnheader">Country</div>
+    <div class="flex-row" role="columnheader">Events</div>
+    <div class="flex-row" role="columnheader">Time</div>
+    <div class="flex-row" role="columnheader">Fees</div>
+  </div>
+  <div class="flex-table row" role="rowgroup">
+    <div class="flex-row first" role="cell"><span class="flag-icon flag-icon-gb"></span> United Kingdom</div>
+    <div class="flex-row" role="cell">Stonehenge, Windsor and Bath with Pub Lunch </div>
+    <div class="flex-row" role="cell">19 Sep, 1p.m.</div>
+    <div class="flex-row" role="cell">US$500</div>
+  </div>
+  <div class="flex-table row" role="rowgroup">
+    <div class="flex-row first" role="cell"><span class="flag-icon flag-icon-ca"></span> Canada</div>
+    <div class="flex-row" role="cell">Vancouver to Victoria and Butchart Gardens Tour </div>
+    <div class="flex-row" role="cell">23 Sep, 1:30p.m.</div>
+    <div class="flex-row" role="cell">US$387</div>
+  </div>
+  <div class="flex-table row" role="rowgroup">
+    <div class="flex-row rowspan first"><span class="flag-icon flag-icon-us"></span> United States</div>
+    <div class="column">
+      <div class="flex-row">
+        <div class="flex-cell" role="cell">Napa and Sonoma Wine Country Tour</div>
+        <div class="flex-cell" role="cell">5 Sep, 9p.m.</div>
+        <div class="flex-cell" role="cell">US$600</div>
+      </div>
+      <div class="flex-row" role="rowgroup">
+        <div class="flex-cell" role="cell">Day Trip to Martha's Vineyard</div>
+        <div class="flex-cell">12 Sep, 5p.m.</div>
+        <div class="flex-cell">US$600</div>
+      </div>
+      <div class="flex-row">
+        <div class="flex-cell">Grand Canyon West Rim and Hoover Dam Tour</div>
+        <div class="flex-cell">5 Sep, 2p.m.</div>
+        <div class="flex-cell">US$550</div>
+      </div>
+    </div>
+  </div>
+  <div class="flex-table row">
+    <div class="flex-row first" role="cell"><span class="flag-icon flag-icon-au"></span> Australia</div>
+    <div class="flex-row">Blue Mountains Tours</div>
+    <div class="flex-row">9 Sep, 2p.m.</div>
+    <div class="flex-row">US$400</div>
+  </div>
+  <div class="flex-table row">
+    <div class="flex-row first"><span class="flag-icon flag-icon-nz"></span> New Zealand</div>
+    <div class="flex-row">Milford Sound Coach & Cruise</div>
+    <div class="flex-row">12 Sep, 2p.m.</div>
+    <div class="flex-row">US$400</div>
+  </div>
+</div> -->
