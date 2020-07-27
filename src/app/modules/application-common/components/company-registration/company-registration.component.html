@@ -40,7 +40,7 @@
                 <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
               </mat-chip>
               <input placeholder="Industry" (blur)="validateCompany(3)"
-                     [matChipInputFor]="Industry">
+                     [matChipInputFor]="Industry" disabled>
             </mat-chip-list>
           </mat-form-field>
           <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForIndustory"></tag-input-dropdown>-->
@@ -66,7 +66,7 @@
               <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
             </mat-chip>
             <input placeholder="Sub Industry" (blur)="validateCompany(4)"
-                   [matChipInputFor]="subIndustry">
+                   [matChipInputFor]="subIndustry" disabled>
           </mat-chip-list>
         </mat-form-field>
         <mat-hint class="errMsgSubIndustry" *ngIf="errorMap.get('compSubIndustry')!=null">
