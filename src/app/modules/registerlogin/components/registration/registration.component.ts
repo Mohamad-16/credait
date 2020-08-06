@@ -157,17 +157,8 @@ export class RegistrationComponent implements OnInit{
   }
   registerUser() {
     if(this.validateRegister(0)) {
-      // var input = $("#phone"),
-      //     output = $("#output");
-      // var iniCode = input.intlTelInput("getSelectedCountryData");
-
-      // let localCCode = JSON.parse(JSON.stringify(iniCode));
-
-      // let localCCode:any = {};
+      
       this.user.cCode =  this.user.cCode ? this.user.cCode : 'in';
-      // localCCode.dialCode  ='91';
-
-      // this.user.mbNo = '+' + localCCode.dialCode + this.user.cntNo;
       this.user.mbNo = this.user.cntNo
 
       this.isBusy = true;
@@ -191,13 +182,6 @@ export class RegistrationComponent implements OnInit{
   }
 
   onCountryChange(event:any) {
-//     areaCodes: undefined
-// dialCode: "1"
-// flagClass: "US"
-// iso2: "us"
-// name: "United States"
-// placeHolder: "+12015550123"
-// priority: 0
     console.log(event.iso2)
     this.user.cCode = event.iso2
 
@@ -245,9 +229,8 @@ export class RegistrationComponent implements OnInit{
         this.errorMap.remove("lName");
       }
     }
-
     if (validateCode == 0 || validateCode == 4) {
-      console.log(`---------- this user ------`, this.user)
+      // console.log(`---------- this user ------`, this.user)
       if (this.user.cntNo == undefined
           || this.user.cntNo == null
           || this.user.cntNo == "") {
@@ -264,9 +247,11 @@ export class RegistrationComponent implements OnInit{
     }
 
     if (validateCode == 0 || validateCode == 5) {
+      console.log(`---------- this user ------`, this.user.password,validateCode)
       if (this.user.password == undefined
           || this.user.password == null
           || this.user.password == "") {
+            console.log("in to if",MESSAGES.msg["ERR4"])
         this.errorMap.put("password",MESSAGES.msg["ERR4"]);
       }
       else{
@@ -302,15 +287,15 @@ export class RegistrationComponent implements OnInit{
       if (this.user.emailId == undefined
           || this.user.emailId == null
           || this.user.emailId == "") {
-        this.errorMap.put("email",MESSAGES.msg["ERR2"]);
+        this.errorMap.put("emailId",MESSAGES.msg["ERR2"]);
       }
       else{
         if(this.user.emailId){
           var regexp = new RegExp(REGEX.email);
           if (!regexp.test(this.user.emailId)) {
-            this.errorMap.put("email",MESSAGES.msg["ERR3"]);
+            this.errorMap.put("emailId",MESSAGES.msg["ERR3"]);
           }else{
-            this.errorMap.remove("email");
+            this.errorMap.remove("emailId");
           }
         }
         else{
