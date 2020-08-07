@@ -22,8 +22,9 @@
         <mat-option class="capitalize" [value]="'Me'">Me</mat-option>
         <mat-option class="capitalize" *ngFor="let item of searchForList" [value]="item.name">{{item.name}} {{ (item.category == "COMPANY")? "(Company)":"(Associate)"}}</mat-option>
       </mat-select>
+      <div>
       <mat-hint *ngIf="validSearchId">This field is required</mat-hint>
-
+      </div>
     </mat-form-field>
 
     <div class="full-wid">
@@ -234,6 +235,7 @@
           </mat-chip>
           <input placeholder="Super Skills" [matChipInputFor]="talentVal" disabled>
         </mat-chip-list>
+        <mat-hint *ngIf="ValidSuperSkill">Search name is mandatory</mat-hint>
       </mat-form-field>
 
       <button mat-raised-button color="primary"  class="btn btn-2" (click)="showCredential('SKILL')">

@@ -68,6 +68,7 @@ export class StandardSearchComponent implements OnInit {
 
   @Input() validSearchName:boolean;
   @Input() validSearchId:boolean;
+  @Input() ValidSuperSkill:boolean;
   @Input() isValidCredentials:boolean;
   @Input() isRecruiter:boolean;
   @Input() isHiringManager:boolean;
@@ -224,7 +225,7 @@ export class StandardSearchComponent implements OnInit {
     }
 
   isCheckValidation(){
-    console.log(`---- inside check validation ---`, this.validSearchName, this.validSearchId)
+    console.log(`---- inside check validation ---`, this.validSearchName, this.validSearchId, this.ValidSuperSkill)
     if(this.validSearchName == true){
       this.errorMap.put("searchFName",MESSAGES.msg["ERR74"]);
     }else {
@@ -235,11 +236,17 @@ export class StandardSearchComponent implements OnInit {
     }else {
       this.errorMap.remove("searchID");
     }
+    if(this.ValidSuperSkill == true){
+      this.errorMap.put("talents",MESSAGES.msg["ERR74"]);
+    }else{
+      this.errorMap.remove("talents");
+    }
   }
 
-  isCheckValidation2(searchname, searchid) {
+  isCheckValidation2(searchname, searchid, talents) {
     this.validSearchName = searchname
     this.validSearchId = searchid
+    this.ValidSuperSkill = talents
   }
 
 
@@ -1085,7 +1092,7 @@ export class StandardSearchComponent implements OnInit {
         && this.searchParams.credentials.talents && this.searchParams.credentials.talents.length != 0){
       this.isValid = false;
       this.onValidChange.emit(this.isValid);
-      // console.log(this.isValid)
+      console.log("this.is valid 1005",this.isValid)
     }else {
       this.isValid = true;
       this.onValidChange.emit(this.isValid);
