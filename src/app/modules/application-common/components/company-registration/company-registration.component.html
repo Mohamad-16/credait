@@ -33,7 +33,7 @@
           name="compIndustry" [onlyFromAutocomplete]="true" [maxItems]="1" [disabled]="isDisable"
           [modelAsStrings]="true" [displayBy]="'value'" (keypress)="onType($event)"> -->
           <mat-form-field class="wper-100">
-            <mat-chip-list #Industry >
+            <mat-chip-list #Industry (click)="companyCredential('INDUSTRY')">
               <mat-chip *ngFor="let industry of company.industry" [selectable]="true"
                        [removable]="true" (removed)="company.industry.splice(company.industry.indexOf(industry),1)">
                 {{industry}}
@@ -59,7 +59,7 @@
           <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForSubIndustory"></tag-input-dropdown>-->
         <!-- </tag-input> -->
         <mat-form-field class="wper-100">
-          <mat-chip-list #subIndustry >
+          <mat-chip-list #subIndustry (click)="companyCredential('SUBINDUSTRY')">
             <mat-chip *ngFor="let industry of company.subIndustry" [selectable]="true"
                      [removable]="true" (removed)="company.subIndustry.splice(company.subIndustry.indexOf(industry),1)">
               {{industry}}
