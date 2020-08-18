@@ -1,7 +1,7 @@
 .Cardcontainer{
   table{
     td:first-child{
-      width: 157px !important;
+      width: 287px !important;
       text-align: left;
       //padding-left: 14px;
     }
@@ -306,6 +306,10 @@
   .loca {
     width: 430px;padding-left: 6px;
   }
+  .hintlbl {
+    font-size: 8px !important;
+    color: #a0a0a0;
+  }
   .fs-title {
     font-size: 18px;
     margin-bottom: 12px;
@@ -398,6 +402,10 @@
       display: none !important;
     }
   }
+  .hintlbl {
+    font-size: 10px !important;
+    color: #a0a0a0;
+  }
   #availFlagsComp .col-xs-9 {
     position: relative;
     top: 0;
@@ -406,7 +414,7 @@
 }
 @media (max-width: 500px)  {
   .modal-content {
-    width: 75%;
+    width: 100%;
 }
 }
 
@@ -421,7 +429,11 @@
       margin-left: 0px !important;
     }
     .loca{
-      width: 50% !important;
+      width: 100% !important;
+    }
+    .hintlbl {
+      font-size: 10px !important;
+      color: #a0a0a0;
     }
   }
 }
