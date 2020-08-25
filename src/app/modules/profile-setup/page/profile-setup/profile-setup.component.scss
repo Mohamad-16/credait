@@ -760,3 +760,14 @@ mat-card{
   /*right: 170px;*/
   top: 20px;
 }
+
+
+//additional styles
+
+.mat-checkbox .mat-checkbox-frame {
+  transform: scale(2);
+}
+
+.mat-checkbox-checked .mat-checkbox-background {
+  transform: scale(2);
+}
