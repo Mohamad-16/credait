@@ -167,7 +167,7 @@
 
 }
 
-@media (max-width: 960px) {
+@media ( max-width: 960px) {
   .mp-sidebar {
     top: 72px;
     z-index: 1002;
@@ -179,7 +179,47 @@
       width: 100%;
       margin-left: auto;
       position: fixed;
-      top: 72px;
+      top: 90px;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      background: #fff;
+      a {
+        width: 32.3% !important;
+        font-size: 14px;
+        padding: 2px;
+      }
+    }
+
+  }
+  .mp-uiView {
+    position: relative;
+    top: 70px;
+  }
+}
+
+
+.active {
+  display: block !important;
+}
+
+.Active{
+  border-left: 5px solid #3DB54A;
+}
+
+
+@media (max-width: 576px) {
+  .mp-sidebar{
+    top: 72px !important;
+  }
+  .mp-landing{
+    width: 100%;
+    margin-left: inherit;
+    .tabGrp {
+      width: 100%;
+      margin-left: auto;
+      position: fixed;
+      top: 76px;
       left: 0;
       right: 0;
       z-index: 999;
@@ -199,17 +239,3 @@
 }
 
 
-.active {
-  display: block !important;
-}
-
-.Active{
-  border-left: 5px solid #3DB54A;
-}
-/*
-
-@media (max-width: 640px) {
-  .mp-sidebar{
-    top: 72px !important;
-  }
-}*/

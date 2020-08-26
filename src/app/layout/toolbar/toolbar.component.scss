@@ -95,15 +95,10 @@ mat-toolbar{
     }
     mat-toolbar-row{
       min-height: 62px !important;
-      max-width: 100% !important;
+      max-width: 25% !important;
     }
   }
-  @media (min-width: 961px) {
-    .minW {
-      display: none;
-    }
-  }
-  @media (max-width: 599px) {
+  @media (max-width: 640px) {
     .Fpassword{
       margin-left: inherit;
       margin-top: inherit;
@@ -118,9 +113,9 @@ mat-toolbar{
     mat-toolbar-row {
       min-height: 60px !important;
     }
-    .brand-logo img {
-      width: 70px;
-      margin-right: 0;
+    .brand-logo  img{
+      width: 84px;
+      margin-right: 15px;
     }
     button.deskHide {
       font-size: 14px;
