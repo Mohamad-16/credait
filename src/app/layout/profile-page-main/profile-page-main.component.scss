@@ -167,7 +167,7 @@
 
 }
 
-@media ( max-width: 960px) {
+@media (max-width: 960px) {
   .mp-sidebar {
     top: 72px;
     z-index: 1002;
@@ -179,7 +179,7 @@
       width: 100%;
       margin-left: auto;
       position: fixed;
-      top: 90px;
+      top: 78px;
       left: 0;
       right: 0;
       z-index: 999;
@@ -194,7 +194,7 @@
   }
   .mp-uiView {
     position: relative;
-    top: 70px;
+    top: 38px;
   }
 }
 
@@ -219,7 +219,7 @@
       width: 100%;
       margin-left: auto;
       position: fixed;
-      top: 76px;
+      top: 64px;
       left: 0;
       right: 0;
       z-index: 999;
