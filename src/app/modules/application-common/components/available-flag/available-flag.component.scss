@@ -415,7 +415,10 @@
 @media (max-width: 500px)  {
   .modal-content {
     width: 100%;
-}
+  }
+  ::ng-deep .mat-dialog-container{
+    height: unset;
+  }
 }
 
 @media (max-width: 375px) {
