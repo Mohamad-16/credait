@@ -13,7 +13,7 @@ import { ErrorshowService } from '../../../../data/service/error_show.service';
   template: `
     <div class="industry-main">
            <span class="closeBtn" (click)="done()">
-           <img style="width:30px" src="../../../../../assets/images/download.png" alt="">
+           <img style="width:20px" src="../../../../../assets/images/download.png" alt="">
                 </span>
     <div class="industry-select">
     <span>{{titleName}}</span>
