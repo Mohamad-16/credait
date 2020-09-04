@@ -41,3 +41,13 @@
       z-index: 3;
       padding: 0 15px;
     }
+    @media(max-width:599px){
+      .dot {
+        height: 5px;
+        width: 3px;
+        background-color: #989998;
+        border-radius: 100%;
+        margin-top: 8px;
+        margin-bottom: 17px !important;
+      }
+    }
