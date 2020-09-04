@@ -41,7 +41,7 @@ const eachSeries = require('async/eachSeries')
           
           <div class="panel-window">
           <mat-card>
-          <form action="">
+          <form>
           <mat-form-field class="mySearch">
           <input matInput name="search" placeholder="Search {{titleName}}" [(ngModel)]="searchText" (input)="search()">
 
