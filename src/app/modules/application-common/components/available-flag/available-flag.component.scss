@@ -89,6 +89,7 @@
   font-size: 16px;
   color: #a0a0a0;
   font-weight: 400;
+  margin-left:5px;
 }
 
 .hintlbl {
@@ -411,6 +412,9 @@
     top: 0;
     width: 100%;
   }
+  ::ng-deep .mat-dialog-container{
+    height: unset;
+  }
 }
 @media (max-width: 500px)  {
   .modal-content {
@@ -435,7 +439,7 @@
       width: 100% !important;
     }
     .hintlbl {
-      font-size: 10px !important;
+      font-size: 8px !important;
       color: #a0a0a0;
     }
   }
