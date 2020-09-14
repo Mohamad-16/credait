@@ -42,12 +42,12 @@ export class PaymentResultComponent implements OnInit {
 
     }else if(this.statusMsg == "TXN_FAILURE"){
 
-      this.paymentMsg = "Your payment has failed. Please try again";
+      this.paymentMsg = "Your payment has failed. Please Try Again";
      // $("#faild-box").show();
 
     }else if(this.statusMsg == "PENDING"){
 
-     this.paymentMsg = "Your payment has PENDING.";
+     this.paymentMsg = "Your payment has pending";
      // $("#pending-box").show();
       this.isSuccess = 2;
 
