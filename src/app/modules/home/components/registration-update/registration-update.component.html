@@ -18,7 +18,8 @@
     </md-input> -->
     <section class="MblNoUpdate">
       <input type="tel" class="inputField" OnlyNumber="true" [disabled]="isMobileNumDisable" id="phone" (input)="onMobileChanged()" name="mobile" placeholder="Mobile Number" [(ngModel)]="cloneProfile.cntNo" max-length="15" >
-      <button mat-raised-button class="disableBtn" color="primary" name="changeMbNo" (click)="updatePhoneNumber(cloneProfile.cntNo)" [disabled]="mobileNotChanged">Change</button>
+      <span>&nbsp; &nbsp;	</span>
+      <button mat-raised-button class="disableBtn" color="primary" name="changeMbNo" (click)="updatePhoneNumber(cloneProfile.cntNo)" [disabled]="mobileNotChanged">Change &nbsp;&nbsp;</button>
     </section>
      <!--  style="display: flex;justify-content: flex-end;height: 40px;"-->
     <section style="display: flex;justify-content: flex-end;height: 40px;" *ngIf="canShowVerificationCode">
@@ -44,7 +45,7 @@
     </md-textarea> -->
     <div></div>
     <mat-form-field class="example-full-width">
-      <textarea matInput class="fill-100" placeholder="Address Line 1" [(ngModel)]="cloneProfile.userAddress1" (blur)="validateRegisterUpdate(11)" name="userAddress1"></textarea>
+      <input matInput class="fill-100" placeholder="Address Line 1" [(ngModel)]="cloneProfile.userAddress1" (blur)="validateRegisterUpdate(11)" name="userAddress1">
     </mat-form-field>
 
     <!-- <md-textarea   class="fill-100" placeholder="Address Line 2" [(ngModel)]="cloneProfile.userAddress2" (blur)="validateRegisterUpdate(12)" name="userAddress2">
@@ -52,7 +53,7 @@
     </md-textarea> -->
     <div></div>
     <mat-form-field class="example-full-width">
-      <textarea matInput  placeholder="Address Line 2" [(ngModel)]="cloneProfile.userAddress2" (blur)="validateRegisterUpdate(12)" name="userAddress2"></textarea>
+      <input matInput  placeholder="Address Line 2" [(ngModel)]="cloneProfile.userAddress2" (blur)="validateRegisterUpdate(12)" name="userAddress2">
     </mat-form-field>
     <!--<md-input name="password" type="password"   class="fill-100" placeholder="Set a Password" max-length="20" [(ngModel)]="cloneProfile.password" [disabled]="isDisable"></md-input>-->
     <label class="label-input">Date of Birth<span>

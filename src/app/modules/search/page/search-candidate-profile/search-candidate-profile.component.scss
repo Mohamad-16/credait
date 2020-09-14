@@ -179,10 +179,12 @@ div{
   text-decoration: none !important;
   color: #8f8f8f !important;
   font-size: 14px;
+  cursor: default;
 }
 .breadCrumb1 a:hover {
   color: #3eb54a !important;
   text-decoration: none !important;
+  cursor: default;
 }
 
 @media (max-width: 1024px) {

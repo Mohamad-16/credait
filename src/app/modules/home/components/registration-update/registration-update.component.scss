@@ -386,14 +386,18 @@
 
 }
 
-// :host /deep/ textarea:focus {
-//   border-bottom: none;
-//  } 
+::ng-deep  .mat-dialog-container {
+  border-bottom: none;
+ } 
 
 @media (max-width: 599px)  {
   .containerUpdate {
     width: 100%;
     padding: 10px 12px;
+    overflow: auto;
+  }
+  ::ng-deep .mat-dialog-container{
+    height: unset;
   }
   .MblNoUpdate {
     .inputField {

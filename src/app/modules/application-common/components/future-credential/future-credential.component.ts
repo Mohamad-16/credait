@@ -16,7 +16,7 @@ const eachSeries = require('async/eachSeries')
   template: `
           <div class="industry-main">
               <span class="closeBtn" (click)="done()">
-              <img style="width:30px" src="../../../../../assets/images/download.png" alt="">
+              <img style="width:20px" src="../../../../../assets/images/download.png" alt="">
                 </span>
           <div class="industry-select">
           <span>{{titleName}}</span>
@@ -41,7 +41,7 @@ const eachSeries = require('async/eachSeries')
           
           <div class="panel-window">
           <mat-card>
-          <form action="">
+          <form>
           <mat-form-field class="mySearch">
           <input matInput name="search" placeholder="Search {{titleName}}" [(ngModel)]="searchText" (input)="search()">
 

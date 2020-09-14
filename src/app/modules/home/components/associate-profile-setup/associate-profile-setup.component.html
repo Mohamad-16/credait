@@ -26,7 +26,7 @@
           <app-past-credential style="width: 80%" [userProfile]="associateProfile" (isPastAvail)="isPastAvailable($event)"  (onValidChange)="canGoNext($event)"></app-past-credential>
         </div>
         <div  class="flex-item" fxFlex="100%" fxFlex.xs="100%" fxFlex.sm="100%" class="block wtCls checkCls">
-            <mat-checkbox   (change)="alternateCareer($event)">Do you have alternate career preference? (Optional) </mat-checkbox>
+            <mat-checkbox   (change)="alternateCareer($event)">Do you have alternate career<br> preference? (Optional) </mat-checkbox>
         </div>
         <!-- <div  fxFlex="50%" fxFlex.xs="100%" fxFlex.sm="100%"> -->
           <div class="flex-item" fxFlex="100%" fxFlex.xs="100%" fxFlex.sm="100%" class="block wtCls" *ngIf="alterCareer">

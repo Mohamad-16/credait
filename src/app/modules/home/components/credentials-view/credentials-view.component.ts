@@ -25,7 +25,7 @@ import { ErrorshowService } from '../../../../data/service/error_show.service';
               <app-past-credential [userProfile]="cloneProfile"  (isPastAvail)="isPastAvailable($event)"  (onValidChange)="canUpdateChange($event)"></app-past-credential>
             </div>
               <div  class="flex-item" fxFlex="100%" fxFlex.xs="100%" fxFlex.sm="100%" class="block wtCls checkCls">
-            <mat-checkbox   (change)="alternateCareer($event)">Do you have alternate career preference? (Optional) </mat-checkbox>
+            <mat-checkbox   (change)="alternateCareer($event)">Do you have alternate<br> career preference? (Optional) </mat-checkbox>
         </div>
         <div class="flex-item" fxFlex="100%" fxFlex.xs="100%" fxFlex.sm="100%" class="block wtCls" *ngIf="alterCareer">
               <app-future-credential [userProfile]="cloneProfile" [isPast]="isPastAvail"></app-future-credential>
