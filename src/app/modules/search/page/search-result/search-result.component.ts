@@ -564,7 +564,7 @@ export class SearchResultComponent implements OnInit,OnDestroy {
 
 
 
-           window.open('/#/search/candidate-profile','_blank');
+           window.open('/search/candidate-profile','_blank');
         // } else {
         //     console.log("data recived in else")
         //     this.router.stateService.go('app.candidateProfile', { userIDArray: this.requestSentArray });
