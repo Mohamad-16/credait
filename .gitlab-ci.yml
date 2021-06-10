@@ -8,6 +8,7 @@ build_image:
   only:
     - tags
   script:
+    - export NODE_OPTIONS=--max_old_space_size=4096
     - npm i && npm run build
     - docker build -t $IMAGE_NAME .
     - docker push $IMAGE_NAME
