@@ -1,4 +1,4 @@
-import {Component, OnInit, ViewContainerRef, Input, EventEmitter, AfterViewInit} from '@angular/core';
+import { Component, OnInit, ViewContainerRef, Input, EventEmitter, AfterViewInit } from '@angular/core';
 import { App } from 'src/app/app.common';
 import { Utils } from 'src/app/utils/Utils';
 import { MESSAGES } from 'src/app/app.constants';
@@ -24,50 +24,50 @@ declare var $: any;
   templateUrl: './registration.component.html',
   styleUrls: ['./registration.component.scss']
 })
-export class RegistrationComponent implements OnInit{
+export class RegistrationComponent implements OnInit {
 
-  @Input() user : User;
+  @Input() user: User;
   selectedDay: any;
   selectedMonth: any;
   selectedYear: any;
   public isCorrect;
-  public countryCodeNum:any;
+  public countryCodeNum: any;
   // dialogRef: MdDialogRef<any>;
   isEdit: boolean = false;
   // state: StateService;
   userDetail: UserProfile;
   private inputFocused = new EventEmitter();
-  errorMap:any;
-  errStatusCode:any;
-  allCountries:any;
-  tel:any;
+  errorMap: any;
+  errStatusCode: any;
+  allCountries: any;
+  tel: any;
   isBusy: boolean;
-  datePicker:any;
+  datePicker: any;
   public cCodeJson;
   public localCCode;
-  isAutoComplete:boolean=false;
-  isReload:boolean=false;
+  isAutoComplete: boolean = false;
+  isReload: boolean = false;
   mobCountryCode;
   otp: string = "123456";  //default OTP
 
   constructor(public dialog: MatDialog, public vcr: ViewContainerRef,
-              private userService: UserServices,
-              // private trans: Transition,
-              private sharedUserProfile: SharedUserProfile,
-              // private translate: TranslateService,
-              private spinnerService:SpinnerService,
-              // public uiRouter: UIRouter,
-              private router : Router,
-              private activeRoute:ActivatedRoute,
-              public ErrorshowService:ErrorshowService,
-              private countryCode:CountryCodeService) {
-    $(window).on('load', function(){
-      this.isReload=true;
+    private userService: UserServices,
+    // private trans: Transition,
+    private sharedUserProfile: SharedUserProfile,
+    // private translate: TranslateService,
+    private spinnerService: SpinnerService,
+    // public uiRouter: UIRouter,
+    private router: Router,
+    private activeRoute: ActivatedRoute,
+    public ErrorshowService: ErrorshowService,
+    private countryCode: CountryCodeService) {
+    $(window).on('load', function () {
+      this.isReload = true;
       App.registerData = '';
     });
-    if(App.registerData && App.currentState &&  App.currentState != 'login.Home'){
-      this.user= this.getRegisterDetail(JSON.parse(App.registerData));
-    }else {
+    if (App.registerData && App.currentState && App.currentState != 'login.Home') {
+      this.user = this.getRegisterDetail(JSON.parse(App.registerData));
+    } else {
       this.user = new User();
     }
 
@@ -94,7 +94,7 @@ export class RegistrationComponent implements OnInit{
 
 
   ngOnInit() {
-    this.mobCountryCode="+91"
+    this.mobCountryCode = "+91"
     // clean cache
     $('#emailId').attr('autocomplete', 'off');
     this.getCountryCode();
@@ -137,18 +137,18 @@ export class RegistrationComponent implements OnInit{
 
 
   isAlphabet(event) {
-    let e = <KeyboardEvent> event;
-    if(e.keyCode == 86 && e.ctrlKey === true || e.keyCode == 161){
+    let e = <KeyboardEvent>event;
+    if (e.keyCode == 86 && e.ctrlKey === true || e.keyCode == 161) {
       var regexp = new RegExp('^[0-9]+$');
-      if(regexp.test(this.user.cntNo)){
+      if (regexp.test(this.user.cntNo)) {
         return;
-      }else {
+      } else {
         this.user.cntNo = '';
       }
     }
   }
 
-  isFocusOn(){
+  isFocusOn() {
     $("#phone").focus();
   }
 
@@ -156,32 +156,32 @@ export class RegistrationComponent implements OnInit{
     this.allCountries = this.countryCode.countryCodeList();
   }
   registerUser() {
-    if(this.validateRegister(0)) {
-      
-      this.user.cCode =  this.user.cCode ? this.user.cCode : 'in';
+    if (this.validateRegister(0)) {
+
+      this.user.cCode = this.user.cCode ? this.user.cCode : 'in';
       this.user.mbNo = this.user.cntNo
 
       this.isBusy = true;
       let user: User;
       user = Utils.cleanObject<User>(JSON.parse(JSON.stringify(this.user)));
       this.userService.addUser(user).subscribe(
-          (res) => {
-            this.userDetail = this.getUserProfile(res.user);
-            App.userId = this.userDetail.id;
-            this.checkOtp();
-            // set user profile for future use in Profile setup.
-            SharedUserProfile.userProfile = this.userDetail;
-          },
-          (error) => {
-            this.isBusy = false;
-            this.errStatusCode = error.status;
-            this.ErrorshowService.Showerror(error.status);
-          });
+        (res) => {
+          this.userDetail = this.getUserProfile(res.user);
+          App.userId = this.userDetail.id;
+          this.checkOtp();
+          // set user profile for future use in Profile setup.
+          SharedUserProfile.userProfile = this.userDetail;
+        },
+        (error) => {
+          this.isBusy = false;
+          this.errStatusCode = error.status;
+          this.ErrorshowService.Showerror(error.status);
+        });
     }
 
   }
 
-  onCountryChange(event:any) {
+  onCountryChange(event: any) {
     console.log(event.iso2)
     this.user.cCode = event.iso2
 
@@ -202,120 +202,120 @@ export class RegistrationComponent implements OnInit{
     return userPro;
   }
 
-  validateRegister(validateCode:number):boolean {
+  validateRegister(validateCode: number): boolean {
 
-    if (validateCode == 0){
+    if (validateCode == 0) {
       this.errorMap = new MapService();
     }
     if (validateCode == 0 || validateCode == 1) {
       if (this.user.name == undefined ||
-            this.user.name ==null||
-            this.user.name.firstName == undefined
-          || this.user.name.firstName == null
-          || this.user.name.firstName == "") {
-        this.errorMap.put("fName",MESSAGES.msg["ERR5"]);
-      }else{
+        this.user.name == null ||
+        this.user.name.firstName == undefined
+        || this.user.name.firstName == null
+        || this.user.name.firstName == "") {
+        this.errorMap.put("fName", MESSAGES.msg["ERR5"]);
+      } else {
         this.errorMap.remove("fName");
       }
     }
     if (validateCode == 0 || validateCode == 2) {
       if (this.user.name == undefined ||
-          this.user.name ==null||
-          this.user.name.lastName == undefined
-          || this.user.name.lastName == null
-          || this.user.name.lastName == "") {
-        this.errorMap.put("lName",MESSAGES.msg["ERR6"]);
-      }else{
+        this.user.name == null ||
+        this.user.name.lastName == undefined
+        || this.user.name.lastName == null
+        || this.user.name.lastName == "") {
+        this.errorMap.put("lName", MESSAGES.msg["ERR6"]);
+      } else {
         this.errorMap.remove("lName");
       }
     }
     if (validateCode == 0 || validateCode == 4) {
       // console.log(`---------- this user ------`, this.user)
       if (this.user.cntNo == undefined
-          || this.user.cntNo == null
-          || this.user.cntNo == "") {
-        this.errorMap.put("cntNo",MESSAGES.msg["ERR7"]);
+        || this.user.cntNo == null
+        || this.user.cntNo == "") {
+        this.errorMap.put("cntNo", MESSAGES.msg["ERR7"]);
       }
-      else{
+      else {
         var regexp = new RegExp(REGEX.phoneNo);
         if (!regexp.test(this.user.cntNo)) {
-          this.errorMap.put("cntNo",MESSAGES.msg["ERR8"]);
-        }else{
+          this.errorMap.put("cntNo", MESSAGES.msg["ERR8"]);
+        } else {
           this.errorMap.remove("cntNo");
         }
       }
     }
 
     if (validateCode == 0 || validateCode == 5) {
-      console.log(`---------- this user ------`, this.user.password,validateCode)
+      console.log(`---------- this user ------`, this.user.password, validateCode)
       if (this.user.password == undefined
-          || this.user.password == null
-          || this.user.password == "") {
-            console.log("in to if",MESSAGES.msg["ERR4"])
-        this.errorMap.put("password",MESSAGES.msg["ERR4"]);
+        || this.user.password == null
+        || this.user.password == "") {
+        console.log("in to if", MESSAGES.msg["ERR4"])
+        this.errorMap.put("password", MESSAGES.msg["ERR4"]);
       }
-      else{
-        if (this.user.password.length < 8 ) {
-          this.errorMap.put("password",MESSAGES.msg["ERR52"]);
-        }else{
+      else {
+        if (this.user.password.length < 8) {
+          this.errorMap.put("password", MESSAGES.msg["ERR51"]);
+        } else {
           this.errorMap.remove("password");
         }
       }
     }
     if (validateCode == 0 || validateCode == 6) {
       if (this.user.dob == undefined
-          || this.user.dob == null
-          || this.user.dob== ""){
-          this.errorMap.put("dob",MESSAGES.msg["ERR9"]);
-      }else{
+        || this.user.dob == null
+        || this.user.dob == "") {
+        this.errorMap.put("dob", MESSAGES.msg["ERR9"]);
+      } else {
         this.errorMap.remove("dob");
       }
     }
 
     if (validateCode == 0 || validateCode == 9) {
       if (this.user.gender == undefined
-          || this.user.gender == null
-          || this.user.gender== "") {
-        this.errorMap.put("gender",MESSAGES.msg["ERR10"]);
+        || this.user.gender == null
+        || this.user.gender == "") {
+        this.errorMap.put("gender", MESSAGES.msg["ERR10"]);
       }
-      else{
-          this.errorMap.remove("gender");
+      else {
+        this.errorMap.remove("gender");
       }
     }
 
     if (validateCode == 0 || validateCode == 10) {
       if (this.user.emailId == undefined
-          || this.user.emailId == null
-          || this.user.emailId == "") {
-        this.errorMap.put("emailId",MESSAGES.msg["ERR2"]);
+        || this.user.emailId == null
+        || this.user.emailId == "") {
+        this.errorMap.put("emailId", MESSAGES.msg["ERR2"]);
       }
-      else{
-        if(this.user.emailId){
+      else {
+        if (this.user.emailId) {
           var regexp = new RegExp(REGEX.email);
           if (!regexp.test(this.user.emailId)) {
-            this.errorMap.put("emailId",MESSAGES.msg["ERR3"]);
-          }else{
+            this.errorMap.put("emailId", MESSAGES.msg["ERR3"]);
+          } else {
             this.errorMap.remove("emailId");
           }
         }
-        else{
+        else {
           this.errorMap.remove("email");
         }
       }
     }
 
-    if(this.errorMap.isEmpty()){
+    if (this.errorMap.isEmpty()) {
       return true;
-    }else{
+    } else {
       return false;
     }
   }
 
-  isChangeGender(event){
-    if(event.value){
+  isChangeGender(event) {
+    if (event.value) {
       this.errorMap.remove("gender");
-    }else {
-      this.errorMap.put("gender",MESSAGES.msg["ERR10"]);
+    } else {
+      this.errorMap.put("gender", MESSAGES.msg["ERR10"]);
     }
   }
 
@@ -323,13 +323,13 @@ export class RegistrationComponent implements OnInit{
     // const config = new MdDialogConfig();
     // config.viewContainerRef = this.vcr;
     var innerWindowHgt = $(window).innerHeight();
-    if(isFlag){
+    if (isFlag) {
       const dialogRef = this.dialog.open(PrivacyComponent, {
-        height:innerWindowHgt - 50 + 'px'
+        height: innerWindowHgt - 50 + 'px'
       });
-    }else {
+    } else {
       const dialogRef = this.dialog.open(TermsAndConditionsComponent, {
-        height:innerWindowHgt - 50 + 'px'
+        height: innerWindowHgt - 50 + 'px'
       });
     }
     // dialogRef.componentInstance.isDialog = true;
@@ -338,20 +338,20 @@ export class RegistrationComponent implements OnInit{
     // });
   }
 
-  backKeyHandler(){
+  backKeyHandler() {
     // if(this && this.dialogRef){
     //   this.dialogRef.close();
     //   this.dialogRef = null;
     // }
   }
 
-  onDateSelect(selectedDate: string){
+  onDateSelect(selectedDate: string) {
     this.user.dob = selectedDate;
     if (this.user.dob == undefined
-        || this.user.dob == null
-        || this.user.dob== ""){
-      this.errorMap.put("dob",MESSAGES.msg["ERR9"]);
-    }else{
+      || this.user.dob == null
+      || this.user.dob == "") {
+      this.errorMap.put("dob", MESSAGES.msg["ERR9"]);
+    } else {
       this.errorMap.remove("dob");
     }
   }
@@ -361,20 +361,20 @@ export class RegistrationComponent implements OnInit{
     if (ValidationHelper.isNullOrEmpty(this.otp) || (ValidationHelper.isNullOrEmpty(this.user.mbNo))) {
       return;
     }
-    this.isBusy=true;
-    this.userService.verifyOtp(this.otp, this.user.mbNo,null, null, "USER").subscribe(
-      (result:any) => {
+    this.isBusy = true;
+    this.userService.verifyOtp(this.otp, this.user.mbNo, null, null, "USER").subscribe(
+      (result: any) => {
         this.isBusy = false;
         App.authToken = result.authorization;
         App.userId = result.userId;
-        localStorage.setItem('libAddId',App.userId);
+        localStorage.setItem('libAddId', App.userId);
         // this.state.go('app.profileSelection');
         this.router.navigate(['/profile-setup/profile-register'])
 
       },
       (error) => {
         this.isBusy = false;
-        this.errStatusCode=error.status;
+        this.errStatusCode = error.status;
         this.ErrorshowService.Showerror(error.status);
       }
     );

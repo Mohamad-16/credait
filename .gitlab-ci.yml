@@ -1,0 +1,14 @@
+variables:
+  IMAGE_NAME: registry.digitalocean.com/hmport/credait/webang:$CI_COMMIT_REF_NAME
+
+before_script:
+  - docker login -u $DO_CRED -p $DO_CRED registry.digitalocean.com
+
+build_image:
+  only:
+    - tags
+  script:
+    - npm i && npm run build
+    - docker build -t $IMAGE_NAME .
+    - docker push $IMAGE_NAME
+  tags: [credait]

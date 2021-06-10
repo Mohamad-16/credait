@@ -56,7 +56,7 @@
   cursor: pointer;
   padding: 4px;
   position: relative;
-  z-index: 999;
+  z-index: 9; /* because of mat tool bar's index is 10 */
 }
 
 .inline-block{

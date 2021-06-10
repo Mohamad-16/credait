@@ -15,6 +15,7 @@ import { ToolbarComponent } from './layout/toolbar/toolbar.component';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { ProfilePageMainComponent } from './layout/profile-page-main/profile-page-main.component';
 import { observableServices } from './data/service/observables.services';
+// import { BackButtonDisableModule } from 'angular-disable-browser-back-button';
 
 @NgModule({
   declarations: [
@@ -37,10 +38,10 @@ import { observableServices } from './data/service/observables.services';
     FlexLayoutModule
   ],
   providers: [{
-    provide:HTTP_INTERCEPTORS,
-    useClass:TokenInterceptor,
-    multi:true
-  },observableServices],
+    provide: HTTP_INTERCEPTORS,
+    useClass: TokenInterceptor,
+    multi: true
+  }, observableServices],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
