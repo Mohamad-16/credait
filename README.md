@@ -31,3 +31,26 @@ Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protrac
 ## Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+
+
+Angular CLI: 11.2.3
+Node: 12.21.0
+OS: win32 x64
+
+Angular: <error>
+... animations, cdk, common, compiler, compiler-cli, core
+... flex-layout, forms, language-service, material
+... platform-browser, platform-browser-dynamic, router
+Ivy Workspace: Yes
+
+Package                         Version
+---------------------------------------------------------
+@angular-devkit/architect       0.1102.3 (cli-only)
+@angular-devkit/build-angular   <error>
+@angular-devkit/core            11.2.3 (cli-only)
+@angular-devkit/schematics      11.2.3 (cli-only)
+@angular/cli                    11.2.3 (cli-only)
+@schematics/angular             11.2.3 (cli-only)
+@schematics/update              0.1102.3 (cli-only)
+rxjs                            6.6.3 (cli-only)
+typescript                      <error>
