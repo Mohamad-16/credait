@@ -137,12 +137,13 @@
         <div class="cred-label loc_label">
           <span>City</span>
         </div>
-        <input type="text" (click)="triggerClick()" required class="location" id="location" style="font-size: 15px;"
+        <!-- <input type="text" (click)="triggerClick()" required class="location" id="location" style="font-size: 15px;"
           (keyup)="isCheckValue()"
           [(ngModel)]="city"
            (keyup.enter)="isEnter($event)"
            #placesRef="ngx-places" (blur)="validateCompany(5)"
-           placeholder="Ex : Mumbai" (onAddressChange) = "getAddress($event)" ngx-google-places-autocomplete/>
+           placeholder="Ex : Mumbai" (onAddressChange) = "getAddress($event)" ngx-google-places-autocomplete/> -->
+           <app-autocomplete [selectedValue]="city" (onSelectPlace)="onSelectPlace($event)" ></app-autocomplete>
       </div>
       <mat-hint align="start" *ngIf="errorMap.get('cLocation')!=null">{{errorMap.get('cLocation') }}</mat-hint>
 

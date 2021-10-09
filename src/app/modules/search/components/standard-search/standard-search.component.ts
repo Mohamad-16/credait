@@ -36,7 +36,8 @@ import { TokenfreedialogComponent } from '../tokenfreedialog/tokenfreedialog.com
 import { ActivateTokenfreedialogComponent } from '../activatetokenfreedialog/activatetokenfreedialog.component';
 import { Router, RouterEvent } from '@angular/router';
 import { GooglePlaceDirective } from 'ngx-google-places-autocomplete';
-import { filter } from 'rxjs/operators';
+import { debounceTime, distinctUntilChanged, filter } from 'rxjs/operators';
+import { FormControl } from '@angular/forms';
 
 @Component({
   selector: 'app-standard-search',
@@ -65,6 +66,12 @@ export class StandardSearchComponent implements OnInit {
   activateTokenDialog:boolean = true;
   btnPurchaseType = "Individual";
   catId;
+
+  //autocomplete
+  selectedCountry = new FormControl();
+  placeList:Array<any>=[];
+  public placeModel:any;
+  public selectedPlace = '';
 
   @Input() validSearchName:boolean;
   @Input() validSearchId:boolean;
@@ -173,6 +180,20 @@ export class StandardSearchComponent implements OnInit {
 
   ngOnInit() {
 
+    //autocomplete
+
+    this.selectedCountry.valueChanges
+    .pipe(debounceTime(300), distinctUntilChanged())
+    .subscribe(data => {
+      if(data == ''){
+
+      }else{
+        if (typeof (data) == 'string') {
+          this.getCountryData(data)
+        }
+      }
+    });
+
     //search draft result comes on this page auto fil the search location in search candidate page.
     if(this.searchParams)
   if(this.searchParams.searchLocation && this.searchParams.searchLocation[0] instanceof Array ){
@@ -196,7 +217,7 @@ export class StandardSearchComponent implements OnInit {
 
   city: any;
   getAddress(event: any){
-    var address = event['formatted_address'];
+    var address = event;
     console.log("address>>>",address);
     if(address) {
       this.city = '';
@@ -1203,5 +1224,38 @@ export class StandardSearchComponent implements OnInit {
     });
 
   }
+
+  //autocomplete
+
+  getCountryData(data){
+    let url = `/superservice/suggest_places?q=${data}`;
+    this.placeList = [];
+    this.accountService.getPlace(url).subscribe(
+      (resp:any) =>{
+        let refPlaceList = resp.data;
+        if(refPlaceList && refPlaceList.length > 0){
+          refPlaceList.forEach(item =>{
+            if(item.city && item.state && item.country){
+              this.placeList.push(item);
+            }
+          })
+        }else{
+          this.placeList = refPlaceList;
+        }
+        
+      }
+    )
+  }
+
+  displayFn(data: any) {
+   return data ? `${data.city}, ${data.state}, ${data.country}` : '';
+  }
+
+  optionSelected(e){
+    let data = e.option.value;
+    this.city = `${data.city}, ${data.state}, ${data.country}`;
+    this.getAddress(this.city);
+  }
+
 
 }

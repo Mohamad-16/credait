@@ -16,14 +16,16 @@
       <md-hint style="position: absolute;top: 30px;" align="start" *ngIf="validSearchId">This field is required</md-hint>
     </section> -->
 
-      <mat-form-field class="selectCategory" style="position: relative;height: 40px;">
+    <mat-form-field class="selectCategory" style="position: relative;height: 40px;">
 
-      <mat-select class="md-menu" [disabled]="isRecruiter" name="selectCategory" placeholder="Perform search as ..." [(ngModel)]="searchForName" (selectionChange)="OnClosed()">
+      <mat-select class="md-menu" [disabled]="isRecruiter" name="selectCategory" placeholder="Perform search as ..."
+        [(ngModel)]="searchForName" (selectionChange)="OnClosed()">
         <mat-option class="capitalize" [value]="'Me'">Me</mat-option>
-        <mat-option class="capitalize" *ngFor="let item of searchForList" [value]="item.name">{{item.name}} {{ (item.category == "COMPANY")? "(Company)":"(Associate)"}}</mat-option>
+        <mat-option class="capitalize" *ngFor="let item of searchForList" [value]="item.name">{{item.name}} {{
+          (item.category == "COMPANY")? "(Company)":"(Associate)"}}</mat-option>
       </mat-select>
       <div>
-      <mat-hint *ngIf="validSearchId">This field is required</mat-hint>
+        <mat-hint *ngIf="validSearchId">This field is required</mat-hint>
       </div>
     </mat-form-field>
 
@@ -33,7 +35,7 @@
         <span class="gren-txt">{{token}}</span>
       </div>
       <div class="buymore-btn-sec">
-        <button (click)="buyMoreBtn(btnPurchaseType)" class="buymore-btn" >Buy More</button>
+        <button (click)="buyMoreBtn(btnPurchaseType)" class="buymore-btn">Buy More</button>
       </div>
     </div>
     <!-- <md-input style="margin-top:10px;margin-bottom:0px;" [disabled]="isRecruiter || isHiringManager" name="fileName" placeholder="Search Name (for later reference from Draft / Active / Completed Search)" [(ngModel)]="searchParams.searchName"  (keyup)="isValidField()">
@@ -41,27 +43,35 @@
     </md-input> -->
 
     <mat-form-field class="nameCls">
-      <input matInput  [disabled]="isRecruiter || isHiringManager" name="fileName" placeholder="Search Name (for later reference from Draft / Active / Completed Search)" [(ngModel)]="searchParams.searchName"  (keyup)="isValidField()">
+      <input matInput [disabled]="isRecruiter || isHiringManager" name="fileName"
+        placeholder="Search Name (for later reference from Draft / Active / Completed Search)"
+        [(ngModel)]="searchParams.searchName" (keyup)="isValidField()">
       <mat-hint *ngIf="validSearchName">Search name is mandatory</mat-hint>
     </mat-form-field>
     <!-- <md-input [disabled]="isRecruiter || isHiringManager" name="candidateLocation" placeholder="Search Candidate from (City, State, or Country)" [(ngModel)]="searchParams.searchLocation"></md-input> -->
 
     <div class="ngTagInput">
-        <mat-form-field class="nameCls">
-            <mat-label>City</mat-label>
+      <mat-form-field class="nameCls">
+        <mat-label>City</mat-label>
 
-            <mat-chip-list #location >
-              <mat-chip *ngFor="let location of searchParams.searchLocation" [selectable]="true"
-                       [removable]="true" (removed)="searchParams.searchLocation.splice(searchParams.searchLocation.indexOf(location),1)">
-                {{location}}
-                <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
-              </mat-chip>
-              <input matInput flex="100" class="location" id="location" style="font-size: 15px;"
-          [(ngModel)]="city" [matChipInputFor]="location" placeholder="Ex : Mumbai" #placesRef="ngx-places" (onAddressChange)="getAddress($event)" ngx-google-places-autocomplete/>
-            </mat-chip-list>
-          </mat-form-field>
+        <mat-chip-list #location>
+          <mat-chip *ngFor="let location of searchParams.searchLocation" [selectable]="true" [removable]="true"
+            (removed)="searchParams.searchLocation.splice(searchParams.searchLocation.indexOf(location),1)">
+            {{location}}
+            <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
+          </mat-chip>
+          <input matInput flex="100" class="location" id="location" style="font-size: 15px;" [(ngModel)]="city"
+            [matChipInputFor]="location" placeholder="Ex : Mumbai" [formControl]="selectedCountry"
+            [matAutocomplete]="auto" />
+          <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" (optionSelected)="optionSelected($event)">
+            <mat-option *ngFor="let item of placeList" [value]="item">
+              {{item.city}},{{item.state}},{{item.country}}
+            </mat-option>
+          </mat-autocomplete>
+        </mat-chip-list>
+      </mat-form-field>
 
-        <!-- <mat-form-field >
+      <!-- <mat-form-field >
 
 
         </mat-form-field> -->
@@ -104,13 +114,13 @@
                  [modelAsStrings]="true"
                  (keypress)="onType($event)"
                  [displayBy]="'value'"> -->
-        <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForIndustory"></tag-input-dropdown>
+      <!--<tag-input-dropdown [autocompleteItems]="autocompleteItemsForIndustory"></tag-input-dropdown>
       </tag-input> -->
 
       <mat-form-field>
         <mat-chip-list #industry (click)="showCredential('INDUSTRY')">
-          <mat-chip *ngFor="let industry of searchParams.credentials.industry" [selectable]="true"
-                   [removable]="true" (removed)="searchParams.credentials.industry.splice(searchParams.credentials.industry.indexOf(industry),1)">
+          <mat-chip *ngFor="let industry of searchParams.credentials.industry" [selectable]="true" [removable]="true"
+            (removed)="searchParams.credentials.industry.splice(searchParams.credentials.industry.indexOf(industry),1)">
             {{industry}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
@@ -118,14 +128,16 @@
         </mat-chip-list>
       </mat-form-field>
 
-      <button mat-raised-button color="primary"   class="btn btn-2" (click)="showCredential('INDUSTRY')">
+      <button mat-raised-button color="primary" class="btn btn-2" (click)="showCredential('INDUSTRY')">
         <!--<i class="material-icons">more_vert</i>--> Pick
       </button>
-      <small [hidden]="canShowIndustryHint" *ngIf="searchParams.credentials.industry && searchParams.credentials.industry.length == 0">
+      <small [hidden]="canShowIndustryHint"
+        *ngIf="searchParams.credentials.industry && searchParams.credentials.industry.length == 0">
         You can add up to {{3 - strLength}} Industry
       </small>
 
-      <small [hidden]="canShowIndustryHint" *ngIf="searchParams.credentials.industry && searchParams.credentials.industry.length > 0 && searchParams.credentials.industry.length <= 2">
+      <small [hidden]="canShowIndustryHint"
+        *ngIf="searchParams.credentials.industry && searchParams.credentials.industry.length > 0 && searchParams.credentials.industry.length <= 2">
         You can add {{3 - strLength}} more Industry
       </small>
     </div>
@@ -149,8 +161,8 @@
 
       <mat-form-field>
         <mat-chip-list #subindustry (click)="showCredential('SUBINDUSTRY')">
-          <mat-chip *ngFor="let subIn of searchParams.credentials.subIndustry" [selectable]="true"
-                   [removable]="true" (removed)="searchParams.credentials.subIndustry.splice(searchParams.credentials.subIndustry.indexOf(industry),1)">
+          <mat-chip *ngFor="let subIn of searchParams.credentials.subIndustry" [selectable]="true" [removable]="true"
+            (removed)="searchParams.credentials.subIndustry.splice(searchParams.credentials.subIndustry.indexOf(industry),1)">
             {{subIn}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
@@ -158,14 +170,16 @@
         </mat-chip-list>
       </mat-form-field>
 
-      <button mat-raised-button color="primary"  class="btn btn-2" (click)="showCredential('SUBINDUSTRY')">
+      <button mat-raised-button color="primary" class="btn btn-2" (click)="showCredential('SUBINDUSTRY')">
         <!--<i class="material-icons">more_vert</i>--> Pick
       </button>
-      <small [hidden]="canShowsubIndustryHint" *ngIf="searchParams.credentials.subIndustry && searchParams.credentials.subIndustry.length == 0">
+      <small [hidden]="canShowsubIndustryHint"
+        *ngIf="searchParams.credentials.subIndustry && searchParams.credentials.subIndustry.length == 0">
         You can add up to {{3 - strLength}} Sub Industry
       </small>
 
-      <small [hidden]="canShowsubIndustryHint" *ngIf="searchParams.credentials.subIndustry && searchParams.credentials.subIndustry.length > 0 && searchParams.credentials.subIndustry.length <= 2">
+      <small [hidden]="canShowsubIndustryHint"
+        *ngIf="searchParams.credentials.subIndustry && searchParams.credentials.subIndustry.length > 0 && searchParams.credentials.subIndustry.length <= 2">
         You can add {{3 - strLength}} more Sub Industry
       </small>
     </div>
@@ -190,7 +204,8 @@
       <mat-form-field>
         <mat-chip-list #subexperties (click)="showCredential('SUBJECTEXPERTISE')">
           <mat-chip *ngFor="let subIn of searchParams.credentials.subjectExpertise" [selectable]="true"
-                   [removable]="true" (removed)="searchParams.credentials.subjectExpertise.splice(searchParams.credentials.subjectExpertise.indexOf(industry),1)">
+            [removable]="true"
+            (removed)="searchParams.credentials.subjectExpertise.splice(searchParams.credentials.subjectExpertise.indexOf(industry),1)">
             {{subIn}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
@@ -198,14 +213,16 @@
         </mat-chip-list>
       </mat-form-field>
 
-      <button mat-raised-button color="primary"  class="btn btn-2" (click)="showCredential('SUBJECTEXPERTISE')">
+      <button mat-raised-button color="primary" class="btn btn-2" (click)="showCredential('SUBJECTEXPERTISE')">
         <!--<i class="material-icons">more_vert</i>--> Pick
       </button>
-      <small [hidden]="canShowSubjectHint" *ngIf="searchParams.credentials.subjectExpertise && searchParams.credentials.subjectExpertise.length == 0">
+      <small [hidden]="canShowSubjectHint"
+        *ngIf="searchParams.credentials.subjectExpertise && searchParams.credentials.subjectExpertise.length == 0">
         You can add up to {{3 - strLength}} Subject Expertise
       </small>
 
-      <small [hidden]="canShowSubjectHint" *ngIf="searchParams.credentials.subjectExpertise && searchParams.credentials.subjectExpertise.length > 0 && searchParams.credentials.subjectExpertise.length <= 2">
+      <small [hidden]="canShowSubjectHint"
+        *ngIf="searchParams.credentials.subjectExpertise && searchParams.credentials.subjectExpertise.length > 0 && searchParams.credentials.subjectExpertise.length <= 2">
         You can add {{3 - strLength}} more Subject Expertise
       </small>
     </div>
@@ -227,9 +244,9 @@
       </tag-input> -->
 
       <mat-form-field>
-        <mat-chip-list #talentVal (click)="showCredential('SKILL')" >
-          <mat-chip *ngFor="let talent of searchParams.credentials.talents" [selectable]="true"
-                   [removable]="true" (removed)="searchParams.credentials.talents.splice(searchParams.credentials.talents.indexOf(industry),1)">
+        <mat-chip-list #talentVal (click)="showCredential('SKILL')">
+          <mat-chip *ngFor="let talent of searchParams.credentials.talents" [selectable]="true" [removable]="true"
+            (removed)="searchParams.credentials.talents.splice(searchParams.credentials.talents.indexOf(industry),1)">
             {{talent}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
@@ -238,14 +255,16 @@
         <mat-hint *ngIf="ValidSuperSkill">Search name is mandatory</mat-hint>
       </mat-form-field>
 
-      <button mat-raised-button color="primary"  class="btn btn-2" (click)="showCredential('SKILL')">
+      <button mat-raised-button color="primary" class="btn btn-2" (click)="showCredential('SKILL')">
         <!--<i class="material-icons">more_vert</i>--> Pick
       </button>
-      <small [hidden]="canShowSkillHint" *ngIf="searchParams.credentials.talents && searchParams.credentials.talents.length == 0">
+      <small [hidden]="canShowSkillHint"
+        *ngIf="searchParams.credentials.talents && searchParams.credentials.talents.length == 0">
         You can add up to {{3 - strLength}} Super Skills
       </small>
 
-      <small [hidden]="canShowSkillHint" *ngIf="searchParams.credentials.talents && searchParams.credentials.talents.length > 0 && searchParams.credentials.talents.length <= 2">
+      <small [hidden]="canShowSkillHint"
+        *ngIf="searchParams.credentials.talents && searchParams.credentials.talents.length > 0 && searchParams.credentials.talents.length <= 2">
         You can add {{3 - strLength}} more Super Skills
       </small>
     </div>
@@ -267,8 +286,8 @@
 
       <mat-form-field>
         <mat-chip-list #toolsSoft (click)="showCredential('TOOLS')">
-          <mat-chip *ngFor="let sftools of searchParams.credentials.tools" [selectable]="true"
-                   [removable]="true" (removed)="searchParams.credentials.tools.splice(searchParams.credentials.tools.indexOf(sftools),1)">
+          <mat-chip *ngFor="let sftools of searchParams.credentials.tools" [selectable]="true" [removable]="true"
+            (removed)="searchParams.credentials.tools.splice(searchParams.credentials.tools.indexOf(sftools),1)">
             {{sftools}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
@@ -276,7 +295,7 @@
         </mat-chip-list>
       </mat-form-field>
 
-      <button mat-raised-button color="primary"   class="btn btn-2 " (click)="showCredential('TOOLS')">
+      <button mat-raised-button color="primary" class="btn btn-2 " (click)="showCredential('TOOLS')">
         <!--<i class="material-icons">more_vert</i> -->Pick
       </button>
       <!-- <small [hidden]="canShowToolHint" *ngIf="searchParams.credentials.tools && searchParams.credentials.tools.length == 0">
@@ -306,8 +325,8 @@
 
       <mat-form-field>
         <mat-chip-list #spLanguage (click)="showCredential('LANGUAGES')">
-          <mat-chip *ngFor="let lan of searchParams.credentials.spokenLanguages" [selectable]="true"
-                   [removable]="true" (removed)="searchParams.credentials.spokenLanguages.splice(searchParams.credentials.spokenLanguages.indexOf(industry),1)">
+          <mat-chip *ngFor="let lan of searchParams.credentials.spokenLanguages" [selectable]="true" [removable]="true"
+            (removed)="searchParams.credentials.spokenLanguages.splice(searchParams.credentials.spokenLanguages.indexOf(industry),1)">
             {{lan}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
@@ -315,14 +334,16 @@
         </mat-chip-list>
       </mat-form-field>
 
-      <button mat-raised-button color="primary"  class="btn btn-2" (click)="showCredential('LANGUAGES')">
+      <button mat-raised-button color="primary" class="btn btn-2" (click)="showCredential('LANGUAGES')">
         <!--<i class="material-icons">more_vert</i>--> Pick
       </button>
-      <small [hidden]="canShowLanguageHint" *ngIf="searchParams.credentials.spokenLanguages && searchParams.credentials.spokenLanguages.length == 0">
+      <small [hidden]="canShowLanguageHint"
+        *ngIf="searchParams.credentials.spokenLanguages && searchParams.credentials.spokenLanguages.length == 0">
         You can add up to {{3 - strLength}} Spoken Languages
       </small>
 
-      <small [hidden]="canShowLanguageHint" *ngIf="searchParams.credentials.spokenLanguages && searchParams.credentials.spokenLanguages.length > 0 && searchParams.credentials.spokenLanguages.length <= 2">
+      <small [hidden]="canShowLanguageHint"
+        *ngIf="searchParams.credentials.spokenLanguages && searchParams.credentials.spokenLanguages.length > 0 && searchParams.credentials.spokenLanguages.length <= 2">
         You can add {{3 - strLength}} more Spoken Language
       </small>
     </div>
@@ -330,11 +351,11 @@
       <div class="labelSection">
         <label name="chooseTraits">Choose Top 4 Traits</label>
       </div>
-      <button  mat-raised-button (click)="showTraits()" class="btn-2">
+      <button mat-raised-button (click)="showTraits()" class="btn-2">
         {{( searchParams.traitMatrix && (searchParams.traitMatrix.length > 0)) ? 'Edit Traits': 'Select Traits'}}
       </button>
       <span class="selectedTraitLabel" *ngIf="  searchParams.traitMatrix && (searchParams.traitMatrix.length > 0)">
-        <span *ngFor="let trait of searchParams.traitMatrix; let i = index" >{{i+1}}.{{trait}} </span>
+        <span *ngFor="let trait of searchParams.traitMatrix; let i = index">{{i+1}}.{{trait}} </span>
       </span>
     </div>
   </div>

@@ -17,7 +17,9 @@ import { AlertPopupComponent } from './components/alert-popup/alert-popup.compon
 import { NorefundCheckboxComponent } from './components/norefund-checkbox/norefund-checkbox.component';
 import { CheckoutAddressComponent } from './components/checkout-address/checkout-address.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input'
+import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input';
+import { AutocompleteComponent } from './components/autocomplete/autocomplete.component';
+import { PlaceAutocompleteDirective } from './directives/place-autocomplete.directive'
 
 @NgModule({
   declarations: [
@@ -32,7 +34,9 @@ import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input'
     ConfirmDialogComponent,
     SuccessPopupComponent,
     GoBackComponent,
-    AlertPopupComponent],
+    AlertPopupComponent,
+    AutocompleteComponent,
+    PlaceAutocompleteDirective],
   exports: [
     LoginComponent,
     MoreComponent,
@@ -44,6 +48,8 @@ import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input'
     DatePickerComponent,
     ConfirmDialogComponent,
     SuccessPopupComponent,AlertPopupComponent,FormsModule,
+    AutocompleteComponent,
+    PlaceAutocompleteDirective,
     GoBackComponent],
   imports: [
     CommonModule,

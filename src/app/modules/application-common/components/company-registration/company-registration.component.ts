@@ -492,6 +492,11 @@ export class CompanyRegistrationComponent implements OnInit {
   //   });
   // }
 
+  onSelectPlace(event){
+    this.city = event;
+    this.validateCompany(5);
+  }
+
   validateCompany(validateCode:number) {
     if (validateCode == 0){
       this.errorMap = new MapService();

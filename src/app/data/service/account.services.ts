@@ -45,6 +45,12 @@ export class AccountServices {
 
         return this.http.post(Constants.baseUrl()+'/account/credentials/add', { type : type, name: name,userId:userID })
     }
+
+    //search Country
+
+    getPlace(url){
+        return this.http.get(Constants.baseUrl()+url);
+    }
 }
 
 // userId:userID

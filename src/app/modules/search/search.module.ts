@@ -46,7 +46,7 @@ import { GooglePlaceModule } from "ngx-google-places-autocomplete";
     GooglePlaceModule,
     ApplicationCommonModule,
     AngularMaterialModule,MatFormFieldModule,
-    MatInputModule,MatRippleModule,FormsModule,ReactiveFormsModule,
+    MatInputModule,MatRippleModule,FormsModule,ReactiveFormsModule
   ],
   exports:[MatFormFieldModule,
     MatInputModule,MatRippleModule

@@ -163,12 +163,13 @@
         <span fxFlex="nogrow" fxLayoutAlign="end">:&nbsp;&nbsp;</span>
       </div>
       <div fxFlex>
-        <div fxFlexOffset="80px">
-          <input type="text" (click)="triggerClick()" required class="location" id="location" style="font-size: 15px;"
+        <!-- <div fxFlexOffset="80px"> -->
+          <!-- <input type="text" (click)="triggerClick()" required class="location" id="location" style="font-size: 15px;"
             (keyup)="isAllChecked()" [(ngModel)]="userProfile.location" (keyup.enter)="isEnter($event)"
             #placesRef="ngx-places" placeholder="Ex : Mumbai" (onAddressChange)="getAddress($event)"
-            ngx-google-places-autocomplete />
-        </div>
+            PlaceAutocomplete /> -->
+            <app-autocomplete [selectedValue]="userProfile.location" (onSelectPlace)="onSelectPlace($event)" [placeholder]="'Ex. Mumbai'" ></app-autocomplete>
+        <!-- </div> -->
       </div>
     </div>
   </div>

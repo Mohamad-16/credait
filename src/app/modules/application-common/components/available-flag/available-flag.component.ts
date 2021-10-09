@@ -113,6 +113,11 @@ export class AvailableFlagComponent implements OnInit {
     }
   }
 
+  onSelectPlace(event){
+    this.userProfile.location = event;
+    this.isAllChecked();
+  }
+
   isAllChecked(){
     if(this.userProfile.flag.full && this.userProfile.flag.part && this.userProfile.flag.freelance && this.userProfile.experienceLevel && this.userProfile.location){
       this.validatorEmit.emit(false);
