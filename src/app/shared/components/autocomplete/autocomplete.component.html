@@ -3,7 +3,7 @@
         [formControl]="selectedCountry" [matAutocomplete]="auto">
     <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" (optionSelected)="optionSelected($event)">
         <mat-option *ngFor="let item of placeList" [value]="item">
-            {{item.city}},{{item.state}},{{item.country}}
+            {{item.city}}, {{item.state}}, {{item.country}}
         </mat-option>
     </mat-autocomplete>
 </mat-form-field>
