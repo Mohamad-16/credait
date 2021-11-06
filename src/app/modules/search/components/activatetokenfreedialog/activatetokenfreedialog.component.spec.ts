@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { ActivateTokenfreedialogComponent } from './activatetokenfreedialog.component';
 
@@ -6,7 +6,7 @@ describe('ActivateTokenfreedialogComponent', () => {
   let component: ActivateTokenfreedialogComponent;
   let fixture: ComponentFixture<ActivateTokenfreedialogComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ ActivateTokenfreedialogComponent ]
     })

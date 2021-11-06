@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { CredentialShowPopupComponent } from './credential-show-popup.component';
 import 'jasmine';
@@ -7,7 +7,7 @@ describe('CredentialShowPopupComponent', () => {
   let component: CredentialShowPopupComponent;
   let fixture: ComponentFixture<CredentialShowPopupComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ CredentialShowPopupComponent ]
     })

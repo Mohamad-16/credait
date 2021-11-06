@@ -1,4 +1,4 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { PfilterComponent } from './pfilter.component';
 
@@ -6,7 +6,7 @@ describe('PfilterComponent', () => {
   let component: PfilterComponent;
   let fixture: ComponentFixture<PfilterComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ PfilterComponent ]
     })
