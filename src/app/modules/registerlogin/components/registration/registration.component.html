@@ -24,14 +24,11 @@
         <span align="start" style="font-size: 11px;" *ngIf="errorMap.get('cntNo')!=null">{{errorMap.get('cntNo')|translate}}</span>
     </section> -->
     <mat-form-field class="fill-100">
-      <!-- <ngx-mat-intl-tel-input [cssClass]="'custom'" [preferredCountries]="['in', 'us']" [enablePlaceholder]="false"
+      <ngx-mat-intl-tel-input [cssClass]="'custom'" [preferredCountries]="['in', 'us']" [enablePlaceholder]="false"
         placeholder="Your Mobile Number" name="phone" [(ngModel)]="user.cntNo" (blur)="validateRegister(4)"
-        (countryChanged)="onCountryChange($event)"></ngx-mat-intl-tel-input> -->
+        (countryChanged)="onCountryChange($event)"></ngx-mat-intl-tel-input>
 
-      <intl-tel-input [label]="'Your Mobile Number'" [name]="'phone'" [cssClass]="'custom'"
-        [labelCssClass]="'col-sm-2 col-form-label'" [required]="true" [options]="{
-      preferredCountries: ['in', 'us']
-  }" [onlyLocalized]="true" [(ngModel)]="user.cntNo"></intl-tel-input>
+
 
       <mat-hint *ngIf="errorMap.get('cntNo')!=null">{{errorMap.get("cntNo") }}</mat-hint>
 

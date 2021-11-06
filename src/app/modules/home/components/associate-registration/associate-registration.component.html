@@ -41,14 +41,10 @@
       <span align="start">You can add only 5 associates without mobile numbers under your responsibility.</span>
       </section> -->
     <mat-form-field class="fill-100">
-      <!-- <ngx-mat-intl-tel-input [cssClass]="'mytelinput'" [preferredCountries]="['in', 'us']" [enablePlaceholder]="false"
+      <ngx-mat-intl-tel-input [cssClass]="'mytelinput'" [preferredCountries]="['in', 'us']" [enablePlaceholder]="false"
         placeholder="Their Mobile Number" name="mobile" [(ngModel)]="associate.cntNo"
-        (countryChanged)="onCountryChange($event)"></ngx-mat-intl-tel-input> -->
+        (countryChanged)="onCountryChange($event)"></ngx-mat-intl-tel-input>
 
-      <intl-tel-input [label]="'Your Mobile Number'" [name]="'mobile'" [cssClass]="'custom'"
-        [labelCssClass]="'col-sm-2 col-form-label'" [required]="true" [options]="{
-      preferredCountries: ['in', 'us']
-  }" [onlyLocalized]="true" [(ngModel)]="associate.cntNo"></intl-tel-input>
 
       <!-- <mat-label>Their Mobile Number</mat-label>
         <span matPrefix>+91 &nbsp;</span>

@@ -83,21 +83,11 @@
     </mat-form-field> -->
       <div class="mobTag">
         <mat-form-field style="width: 100%;">
-          <!-- <ngx-mat-intl-tel-input
-      [cssClass]="'mytelinput'"
-      [preferredCountries]="['in', 'us']"
-      [enablePlaceholder]="false"
-      placeholder="Your Mobile Number"
-      name="cPhone"
-        [(ngModel)]="company.cntNo"
-        (countryChanged)="onCountryChange($event)"
-        ></ngx-mat-intl-tel-input> -->
+          <ngx-mat-intl-tel-input [cssClass]="'mytelinput'" [preferredCountries]="['in', 'us']"
+            [enablePlaceholder]="false" placeholder="Your Mobile Number" name="cPhone" [(ngModel)]="company.cntNo"
+            (countryChanged)="onCountryChange($event)"></ngx-mat-intl-tel-input>
 
 
-          <intl-tel-input [label]="'Your Mobile Number'" [name]="'cPhone'" [cssClass]="'mytelinput'"
-            [labelCssClass]="'col-sm-2 col-form-label'" [required]="true" [options]="{
-            preferredCountries: ['in', 'us']
-        }" [onlyLocalized]="true" [(ngModel)]="company.cntNo"></intl-tel-input>
           <!-- <mat-hint *ngIf="errorMap.get('phone')!=null">Please specify your mobile number</mat-hint> -->
 
           <!-- <mat-label>Your Mobile Number</mat-label> -->

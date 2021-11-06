@@ -7,8 +7,8 @@ import { RegistrationComponent } from './components/registration/registration.co
 import { FormsModule } from '@angular/forms';
 import { RegistrationLandingComponent } from './page/registration-landing/registration-landing.component';
 import { FlexLayoutModule } from '@angular/flex-layout';
-// import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input'
-import { IntlTelInputNgModule } from 'intl-tel-input-ng'
+import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input'
+
 import { AngularMaterialModule } from '../../material.module';
 import { RegistrationMobileComponent } from './components/registration-mobile/registration-mobile.component';
 import { ForgotPasswordComponent } from './components/forgot-password/forgot-password.component';
@@ -30,8 +30,7 @@ import { OtpChangePasswordComponent } from './components/otp-change-password/otp
     FlexLayoutModule,
     SharedModule,
     FormsModule,
-    // NgxMatIntlTelInputModule
-    IntlTelInputNgModule.forRoot()
+    NgxMatIntlTelInputModule
   ],
 })
 export class RegisterloginModule { }

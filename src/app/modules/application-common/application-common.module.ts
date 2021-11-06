@@ -13,8 +13,8 @@ import { CompanyRegistrationComponent, CompanyRegistrationDialog } from './compo
 import { CredentialsPickerDialogComponent } from './components/credentials-picker-dialog/credentials-picker-dialog.component';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import { BreadCrumbComponent } from './components/breadCrumb/breadCrumb.component';
-// import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input'
-import { IntlTelInputNgModule } from 'intl-tel-input-ng'
+import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input'
+
 
 
 
@@ -61,8 +61,7 @@ import { IntlTelInputNgModule } from 'intl-tel-input-ng'
     GooglePlaceModule,
     FlexLayoutModule,
     InfiniteScrollModule,
-    // NgxMatIntlTelInputModule
-    IntlTelInputNgModule.forRoot()
+    NgxMatIntlTelInputModule
   ],
   entryComponents: [CompanyRegistrationDialog]
 })

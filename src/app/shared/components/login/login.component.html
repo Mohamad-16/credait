@@ -3,22 +3,13 @@
     <mat-form-field>
       <mat-label>Mobile</mat-label>
       <!-- <input matInput placeholder="Mobile" name="username" (keypress)="isCheckValid($event)" (keyup)="isCheckValid($event)" [(ngModel)]="userName" OnlyNumber="true"> -->
-      <!-- <ngx-mat-intl-tel-input
-        [cssClass]="'custom'"
-        [preferredCountries]="['in', 'us']"
-        [enablePlaceholder]="false"
-        placeholder="Your Mobile Number"
-        name="username"
-        (keypress)="isCheck($event)"
-        (keyup)="isCheck($event)"
+      <ngx-mat-intl-tel-input [cssClass]="'custom'" [preferredCountries]="['in', 'us']" [enablePlaceholder]="false"
+        placeholder="Your Mobile Number" name="username" (keypress)="isCheck($event)" (keyup)="isCheck($event)"
         [(ngModel)]="userName">
-      </ngx-mat-intl-tel-input> -->
+      </ngx-mat-intl-tel-input>
 
 
-      <intl-tel-input [label]="'Your Mobile Number'" [name]="'userName'" [cssClass]="'custom'"
-        [labelCssClass]="'col-sm-2 col-form-label'" [required]="true" [options]="{
-      preferredCountries: ['in', 'us']
-  }" [onlyLocalized]="true" [(ngModel)]="userName"></intl-tel-input>
+
 
 
       <!-- (keyup)="isCheck($event)" -->

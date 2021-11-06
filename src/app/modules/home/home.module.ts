@@ -32,8 +32,8 @@ import { PagerService } from 'src/app/data/service/pagination.service';
 import { PaymentHistoryComponent } from './page/payment-history/payment-history.component';
 import { AssociateProfileSetupComponent } from './components/associate-profile-setup/associate-profile-setup.component';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-// import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input'
-import { IntlTelInputNgModule } from 'intl-tel-input-ng'
+import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input'
+
 
 @NgModule({
   declarations: [
@@ -79,8 +79,8 @@ import { IntlTelInputNgModule } from 'intl-tel-input-ng'
     MatCheckboxModule,
     MatInputModule,
     MatDialogModule,
-    // NgxMatIntlTelInputModule
-    IntlTelInputNgModule.forRoot()
+    NgxMatIntlTelInputModule
+
   ],
   providers: [observableServices, SearchServices, PagerService, {
     provide: MatDialogRef,

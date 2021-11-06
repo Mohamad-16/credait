@@ -17,8 +17,7 @@ import { AlertPopupComponent } from './components/alert-popup/alert-popup.compon
 import { NorefundCheckboxComponent } from './components/norefund-checkbox/norefund-checkbox.component';
 import { CheckoutAddressComponent } from './components/checkout-address/checkout-address.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-// import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input';
-import { IntlTelInputNgModule } from 'intl-tel-input-ng'
+import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input';
 import { AutocompleteComponent } from './components/autocomplete/autocomplete.component';
 import { PlaceAutocompleteDirective } from './directives/place-autocomplete.directive'
 
@@ -58,8 +57,7 @@ import { PlaceAutocompleteDirective } from './directives/place-autocomplete.dire
     FontAwesomeModule,
     FlexLayoutModule,
     FormsModule, ReactiveFormsModule,
-    // NgxMatIntlTelInputModule
-    IntlTelInputNgModule.forRoot()
+    NgxMatIntlTelInputModule
   ]
 })
 export class SharedModule { }
