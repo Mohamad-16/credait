@@ -25,18 +25,19 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ProfileMainRoutingModule } from './home-routing.module';
 import { observableServices } from 'src/app/data/service/observables.services';
 import { SearchServices } from 'src/app/data/service/search.services';
-import {MatCheckboxModule} from '@angular/material/checkbox';
-import {MatInputModule} from '@angular/material/input';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatInputModule } from '@angular/material/input';
 import { PaymentComponent } from './page/payment/payment.component';
 import { PagerService } from 'src/app/data/service/pagination.service';
 import { PaymentHistoryComponent } from './page/payment-history/payment-history.component';
 import { AssociateProfileSetupComponent } from './components/associate-profile-setup/associate-profile-setup.component';
-import {MatDialogModule,MatDialogRef} from '@angular/material/dialog';
-import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input'
+import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+// import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input'
+import { IntlTelInputNgModule } from 'intl-tel-input-ng'
 
 @NgModule({
   declarations: [
-    AssociateProfileComponent,PaymentComponent,PaymentHistoryComponent,AssociateProfileSetupComponent,
+    AssociateProfileComponent, PaymentComponent, PaymentHistoryComponent, AssociateProfileSetupComponent,
     CompanyHomeComponent,
     ProfilePageComponent,
     CredaitInboxComponent,
@@ -78,9 +79,10 @@ import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input'
     MatCheckboxModule,
     MatInputModule,
     MatDialogModule,
-    NgxMatIntlTelInputModule
+    // NgxMatIntlTelInputModule
+    IntlTelInputNgModule.forRoot()
   ],
-  providers:[observableServices,SearchServices,PagerService, {
+  providers: [observableServices, SearchServices, PagerService, {
     provide: MatDialogRef,
     useValue: {}
   },]

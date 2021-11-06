@@ -1,41 +1,49 @@
 <form>
-    <div class="loginTab" *ngIf="!passwordStatus">
-      <mat-form-field>
-        <mat-label>Mobile</mat-label>
-        <!-- <input matInput placeholder="Mobile" name="username" (keypress)="isCheckValid($event)" (keyup)="isCheckValid($event)" [(ngModel)]="userName" OnlyNumber="true"> -->
-        <ngx-mat-intl-tel-input
+  <div class="loginTab" *ngIf="!passwordStatus">
+    <mat-form-field>
+      <mat-label>Mobile</mat-label>
+      <!-- <input matInput placeholder="Mobile" name="username" (keypress)="isCheckValid($event)" (keyup)="isCheckValid($event)" [(ngModel)]="userName" OnlyNumber="true"> -->
+      <!-- <ngx-mat-intl-tel-input
         [cssClass]="'custom'"
         [preferredCountries]="['in', 'us']"
         [enablePlaceholder]="false"
         placeholder="Your Mobile Number"
         name="username"
-        (keypress)="isCheck($event)" 
+        (keypress)="isCheck($event)"
         (keyup)="isCheck($event)"
         [(ngModel)]="userName">
-      </ngx-mat-intl-tel-input>
-        <!-- (keyup)="isCheck($event)" -->
-        <!-- (keypress)="isCheck($event)"  -->
-        <!-- <mat-hint *ngIf="errorMap.get('phone')!=null">Please specify your mobile number</mat-hint> -->
-      </mat-form-field>
-      &nbsp;
-      <mat-form-field>
-        <mat-label>Password</mat-label>
-        <input matInput  type="password" placeholder="Password" name="password" (keyup)="processKeyUp($event)" [(ngModel)]="password">
-        <a class="mobileotp" (click)="reset()" >Forgot Password?</a>
-      </mat-form-field>
-      &nbsp;
-      <!-- <md-input placeholder="Mobile" name="username" (keypress)="isCheckValid($event)" (keyup)="isCheckValid($event)" [(ngModel)]="userName" OnlyNumber="true">
+      </ngx-mat-intl-tel-input> -->
+
+
+      <intl-tel-input [label]="'Your Mobile Number'" [name]="'userName'" [cssClass]="'custom'"
+        [labelCssClass]="'col-sm-2 col-form-label'" [required]="true" [options]="{
+      preferredCountries: ['in', 'us']
+  }" [onlyLocalized]="true" [(ngModel)]="userName"></intl-tel-input>
+
+
+      <!-- (keyup)="isCheck($event)" -->
+      <!-- (keypress)="isCheck($event)"  -->
+      <!-- <mat-hint *ngIf="errorMap.get('phone')!=null">Please specify your mobile number</mat-hint> -->
+    </mat-form-field>
+    &nbsp;
+    <mat-form-field>
+      <mat-label>Password</mat-label>
+      <input matInput type="password" placeholder="Password" name="password" (keyup)="processKeyUp($event)"
+        [(ngModel)]="password">
+      <a class="mobileotp" (click)="reset()">Forgot Password?</a>
+    </mat-form-field>
+    &nbsp;
+    <!-- <md-input placeholder="Mobile" name="username" (keypress)="isCheckValid($event)" (keyup)="isCheckValid($event)" [(ngModel)]="userName" OnlyNumber="true">
         <mat-hint align="start" *ngIf="errorMap.get('userName')!=null">{{errorMap.get('userName') }}</mat-hint>
       </md-input> -->
-      <!-- <md-input-container style="position: relative"> -->
-          <!--<mat-hint align="start" *ngIf="errorMap.get('passwordLogin')!=null">{{errorMap.get('passwordLogin') }}</mat-hint>-->
-      <!-- </md-input-container> -->
+    <!-- <md-input-container style="position: relative"> -->
+    <!--<mat-hint align="start" *ngIf="errorMap.get('passwordLogin')!=null">{{errorMap.get('passwordLogin') }}</mat-hint>-->
+    <!-- </md-input-container> -->
 
-      <button mat-raised-button color="primary"  type="submit" (click)="login()">Sign In</button>
-    </div>
-    <div *ngIf="passwordStatus">
-      <span class="backCls" (click)="backTologin()" > Back to Sign in </span>
-    </div>
-    </form>
-    <app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>
-
+    <button mat-raised-button color="primary" type="submit" (click)="login()">Sign In</button>
+  </div>
+  <div *ngIf="passwordStatus">
+    <span class="backCls" (click)="backTologin()"> Back to Sign in </span>
+  </div>
+</form>
+<app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>

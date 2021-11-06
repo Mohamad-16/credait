@@ -17,13 +17,14 @@ import { AlertPopupComponent } from './components/alert-popup/alert-popup.compon
 import { NorefundCheckboxComponent } from './components/norefund-checkbox/norefund-checkbox.component';
 import { CheckoutAddressComponent } from './components/checkout-address/checkout-address.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input';
+// import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input';
+import { IntlTelInputNgModule } from 'intl-tel-input-ng'
 import { AutocompleteComponent } from './components/autocomplete/autocomplete.component';
 import { PlaceAutocompleteDirective } from './directives/place-autocomplete.directive'
 
 @NgModule({
   declarations: [
-    LoginComponent,NorefundCheckboxComponent,CheckoutAddressComponent,
+    LoginComponent, NorefundCheckboxComponent, CheckoutAddressComponent,
     MoreComponent,
     FillingInstructions,
     ProgressSpinnerComponent,
@@ -47,7 +48,7 @@ import { PlaceAutocompleteDirective } from './directives/place-autocomplete.dire
     TermsAndConditionsComponent,
     DatePickerComponent,
     ConfirmDialogComponent,
-    SuccessPopupComponent,AlertPopupComponent,FormsModule,
+    SuccessPopupComponent, AlertPopupComponent, FormsModule,
     AutocompleteComponent,
     PlaceAutocompleteDirective,
     GoBackComponent],
@@ -56,8 +57,9 @@ import { PlaceAutocompleteDirective } from './directives/place-autocomplete.dire
     AngularMaterialModule,
     FontAwesomeModule,
     FlexLayoutModule,
-    FormsModule,ReactiveFormsModule,
-    NgxMatIntlTelInputModule
+    FormsModule, ReactiveFormsModule,
+    // NgxMatIntlTelInputModule
+    IntlTelInputNgModule.forRoot()
   ]
 })
 export class SharedModule { }
