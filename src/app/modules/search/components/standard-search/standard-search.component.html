@@ -61,14 +61,14 @@
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
           <input matInput flex="100" class="location" id="location" style="font-size: 15px;" [(ngModel)]="city"
-            [matChipInputFor]="location" placeholder="Ex : Mumbai" [formControl]="selectedCountry"
-            [matAutocomplete]="auto" />
-          <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" (optionSelected)="optionSelected($event)">
-            <mat-option *ngFor="let item of placeList" [value]="item">
-              {{item.city}},{{item.state}},{{item.country}}
-            </mat-option>
-          </mat-autocomplete>
+            placeholder="Ex : Mumbai" [matChipInputFor]="location" [formControl]="selectedCountry"
+            (matChipInputTokenEnd)="addCityInput($event)" [matAutocomplete]="auto" />
         </mat-chip-list>
+        <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" (optionSelected)="optionSelected($event)">
+          <mat-option *ngFor="let item of placeList" [value]="item">
+            {{item.city}},{{item.state}},{{item.country}}
+          </mat-option>
+        </mat-autocomplete>
       </mat-form-field>
 
       <!-- <mat-form-field >

@@ -1,18 +1,20 @@
 <form class="container" style="position: relative;" [style.width]="isEdit ? '100%' : '50%' " [hidden]="isShowVCode">
   <p *ngIf="!isEdit">Register Your Associate</p>
   <p *ngIf="isEdit">Update Associate</p>
-  <br/>
+  <br />
   <div class="form-inline">
     <div class="relation">
-      <mat-select name="relation" placeholder="Choose Your Relationship ?" [(ngModel)]="associate.relation" [disabled]="isChangeMobileNo">
+      <mat-select name="relation" placeholder="Choose Your Relationship ?" [(ngModel)]="associate.relation"
+        [disabled]="isChangeMobileNo">
         <mat-option *ngFor="let item of relations" [value]="item">{{item}}</mat-option>
       </mat-select>
-      <mat-hint align="start" class="relationErrMsg" *ngIf="errorMap.get('relation')!=null">{{errorMap.get('relation') }}</mat-hint>
+      <mat-hint align="start" class="relationErrMsg" *ngIf="errorMap.get('relation')!=null">{{errorMap.get('relation')
+        }}</mat-hint>
     </div>
 
     <mat-form-field class="example-full-width fill-50">
-      <input matInput name="first" class="" placeholder="First Name" [(ngModel)]="associate.name.firstName" (blur)="validateassociateRegister(2)"
-      [disabled]="isChangeMobileNo">
+      <input matInput name="first" class="" placeholder="First Name" [(ngModel)]="associate.name.firstName"
+        (blur)="validateassociateRegister(2)" [disabled]="isChangeMobileNo">
       <mat-hint align="start" *ngIf="errorMap.get('fName')!=null">{{errorMap.get('fName') }}</mat-hint>
     </mat-form-field>
 
@@ -22,8 +24,8 @@
     </md-input> -->
 
     <mat-form-field class="example-full-width fill-50">
-      <input matInput name="last" class="" placeholder="Last Name" [(ngModel)]="associate.name.lastName" (blur)="validateassociateRegister(3)"
-      [disabled]="isChangeMobileNo">
+      <input matInput name="last" class="" placeholder="Last Name" [(ngModel)]="associate.name.lastName"
+        (blur)="validateassociateRegister(3)" [disabled]="isChangeMobileNo">
       <mat-hint align="start" *ngIf="errorMap.get('lName')!=null">{{errorMap.get('lName') }}</mat-hint>
     </mat-form-field>
 
@@ -38,49 +40,48 @@
       <input type="tel"  (keyup)="isAlphabet($event)" placeholder="Their Mobile Number" class="inputField"  (input)="changeNo()" max-length="15" [(ngModel)]="associate.cntNo" OnlyNumber="true"  id="phone" name="mobile">
       <span align="start">You can add only 5 associates without mobile numbers under your responsibility.</span>
       </section> -->
-      <mat-form-field class="fill-100">
-        <ngx-mat-intl-tel-input
-      [cssClass]="'mytelinput'"
-      [preferredCountries]="['in', 'us']"
-      [enablePlaceholder]="false"
-      placeholder="Their Mobile Number"
-      name="mobile"
-        [(ngModel)]="associate.cntNo"
-        (countryChanged)="onCountryChange($event)"
-        ></ngx-mat-intl-tel-input>
-        <!-- <mat-label>Their Mobile Number</mat-label>
+    <mat-form-field class="fill-100">
+      <ngx-mat-intl-tel-input [cssClass]="'mytelinput'" [preferredCountries]="['in', 'us']" [enablePlaceholder]="false"
+        placeholder="Their Mobile Number" name="mobile" [(ngModel)]="associate.cntNo"
+        (countryChanged)="onCountryChange($event)"></ngx-mat-intl-tel-input>
+      <!-- <mat-label>Their Mobile Number</mat-label>
         <span matPrefix>+91 &nbsp;</span>
         <input type="tel" matInput  (keyup)="isAlphabet($event)" placeholder="Their Mobile Number" class="inputField"  (input)="changeNo()" max-length="15" [(ngModel)]="associate.cntNo" OnlyNumber="true"  id="phone" name="mobile"> -->
-      </mat-form-field>
+    </mat-form-field>
 
-      <span align="start" class="des">You can add only 5 associates without mobile numbers under your responsibility.</span>
+    <span align="start" class="des">You can add only 5 associates without mobile numbers under your
+      responsibility.</span>
 
-      <!--<section class="w-20per mobileNo" >-->
-        <button mat-raised-button class="disableBtn" color="primary" *ngIf="isEdit" [disabled]="!isChangeMobileNo" (click)="changeMobileNum()">Change</button>
-      <!--</section>-->
+    <!--<section class="w-20per mobileNo" >-->
+    <button mat-raised-button class="disableBtn" color="primary" *ngIf="isEdit" [disabled]="!isChangeMobileNo"
+      (click)="changeMobileNum()">Change</button>
+    <!--</section>-->
     <!-- </section> -->
     <!-- Otp-->
     <section style="display: flex;justify-content: flex-end;height: 40px;" *ngIf="canShowVerificationCode">
       <mat-form-field class="example-full-width">
-        <input matInput name="vCode"   class="w-30per" placeholder="Verification Code" (keyup)="onKeyOtp()" [(ngModel)]="otpNumber">
+        <input matInput name="vCode" class="w-30per" placeholder="Verification Code" (keyup)="onKeyOtp()"
+          [(ngModel)]="otpNumber">
       </mat-form-field>
       <!-- <md-input name="vCode"   class="w-30per" placeholder="Verification Code" (keyup)="onKeyOtp()" [(ngModel)]="otpNumber" ></md-input> -->
-      <button mat-raised-button name="vcodeBtn" style="height: 32px;margin-top: 8px;" color="primary"  [disabled]="canEnableVerifyBtn" (click)="verifyAssociateOtp()">Verify</button>
+      <button mat-raised-button name="vcodeBtn" style="height: 32px;margin-top: 8px;" color="primary"
+        [disabled]="canEnableVerifyBtn" (click)="verifyAssociateOtp()">Verify</button>
     </section>
 
     <mat-form-field class="fill-100">
-      <input matInput name="email" class="fill-100 margin-bottom-20" placeholder="Associate's Email ID" max-length="100"  [(ngModel)]="associate.emailId"
-      [disabled]="isChangeMobileNo">
+      <input matInput name="email" class="fill-100 margin-bottom-20" placeholder="Associate's Email ID" max-length="100"
+        [(ngModel)]="associate.emailId" [disabled]="isChangeMobileNo">
     </mat-form-field>
 
     <!-- <md-input name="email" class="fill-100 margin-bottom-20" placeholder="Associate's Email ID" max-length="100"  [(ngModel)]="associate.emailId"
       [disabled]="isChangeMobileNo">
-      <!--<mat-hint align="start" *ngIf="errorMap.get('email')!=null">{{errorMap.get('email') }}</mat-hint>
+      <mat-hint align="start" *ngIf="errorMap.get('email')!=null">{{errorMap.get('email') }}</mat-hint>
     </md-input> -->
-    <label class="label-input">Associate's Date of Birth<span>
-    <i title="Strictly for verification by your associate's prospective employer only and prevent fake profile creation.">(Why?)</i>
-  </span>
-</label>
+    <label class="label-input">Associate's Date of Birth
+      <small class="small-txt"
+        matTooltip="Strictly for 18+ age verification by your prospective employer and prevent fake profile creation.">
+        <i style="color:#683091;cursor: pointer;font-size: 12px;">(Why?)</i></small>
+    </label>
     <section class="dob">
       <app-date-picker [setDate]="associate.dob" (select)="onDateSelect($event)"></app-date-picker>
       <span class="dobErrMsg" *ngIf="errorMap.get('dob')!=null">{{errorMap.get('dob') }}</span>
@@ -93,25 +94,27 @@
       -- <span align="start" class="genderErrMsg" *ngIf="errorMap.get('gender')!=null">{{errorMap.get('gender') }}</span>
     </mat-radio-group> -->
     <section class="dob">
-    <mat-radio-group name="genderGroup" class="radio-group" (change)="isChangeGender($event)" [(ngModel)]="associate.gender" (blur)="validateassociateRegister(8)"
-    [disabled]="isChangeMobileNo">
-      <mat-radio-button name="genderGroup" value="MALE">Male</mat-radio-button>
-      <mat-radio-button name="genderGroup" value="FEMALE" >Female</mat-radio-button>
-      <mat-radio-button name="genderGroup" value="TRANSGENDER" >Transgender</mat-radio-button>
-    </mat-radio-group>
-          <span class="dobErrMsg" *ngIf="errorMap.get('gender')!=null">{{errorMap.get('gender') }}</span>
+      <mat-radio-group name="genderGroup" class="radio-group" (change)="isChangeGender($event)"
+        [(ngModel)]="associate.gender" (blur)="validateassociateRegister(8)" [disabled]="isChangeMobileNo">
+        <mat-radio-button name="genderGroup" value="MALE">Male</mat-radio-button>
+        <mat-radio-button name="genderGroup" value="FEMALE">Female</mat-radio-button>
+        <mat-radio-button name="genderGroup" value="TRANSGENDER">Transgender</mat-radio-button>
+      </mat-radio-group>
+      <span class="dobErrMsg" *ngIf="errorMap.get('gender')!=null">{{errorMap.get('gender') }}</span>
 
-</section>
+    </section>
 
     <div class="button-container">
-      <button name="register" *ngIf="!isEdit" mat-raised-button color="primary" type="submit" class="button-register button-text"
-        (click)="registerAssociate()">Add Associate</button>
+      <button name="register" *ngIf="!isEdit" mat-raised-button color="primary" type="submit"
+        class="button-register button-text" (click)="registerAssociate()">Add Associate</button>
       <!--uiSref="app.CredaitHome.associateprofilesetup"-->
-      <button name="update" *ngIf="isEdit" mat-raised-button color="primary" type="submit" class="button-register button-text" [disabled]="isChangeMobileNo"
-        (click)="updateAssociate()">Update Associate</button>
+      <button name="update" *ngIf="isEdit" mat-raised-button color="primary" type="submit"
+        class="button-register button-text" [disabled]="isChangeMobileNo" (click)="updateAssociate()">Update
+        Associate</button>
     </div>
   </div>
-  <mat-hint style="position: absolute;bottom: 4px;right: 12px" *ngIf="isShowAssociateDetach">Please update associate mobile number</mat-hint>
+  <mat-hint style="position: absolute;bottom: 4px;right: 12px" *ngIf="isShowAssociateDetach">Please update associate
+    mobile number</mat-hint>
 </form>
 
 <section class="VCode" *ngIf="isShowVCode">

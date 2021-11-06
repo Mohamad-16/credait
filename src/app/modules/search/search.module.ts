@@ -15,11 +15,12 @@ import { RequestContactDetailPopupComponent } from './page/request-contact-detai
 import { CredentialShowPopupComponent } from './page/credential-show-popup/credential-show-popup.component';
 import { TraitMatrixDialogComponent } from './components/trait-matrix-dialog/trait-matrix-dialog.component';
 import { AssignHRComponent } from './page/assign-hr/assign-hr.component';
-import {MatProgressBarModule} from '@angular/material/progress-bar';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatChipsModule } from '@angular/material/chips';
 import { MatRippleModule } from '@angular/material/core';
-import {  MatDialog, MatDialogConfig, MatDialogRef } from '@angular/material/dialog'
+import { MatDialog, MatDialogConfig, MatDialogRef } from '@angular/material/dialog'
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SearchServices } from 'src/app/data/service/search.services';
 import { GooglePlaceModule } from "ngx-google-places-autocomplete";
@@ -39,18 +40,18 @@ import { GooglePlaceModule } from "ngx-google-places-autocomplete";
     AssignHRComponent
   ],
   imports: [
-    CommonModule,MatProgressBarModule,
+    CommonModule, MatProgressBarModule,
     SearchRoutingModule,
     SharedModule,
     FlexLayoutModule,
     GooglePlaceModule,
     ApplicationCommonModule,
-    AngularMaterialModule,MatFormFieldModule,
-    MatInputModule,MatRippleModule,FormsModule,ReactiveFormsModule
+    AngularMaterialModule, MatFormFieldModule,
+    MatInputModule, MatRippleModule, FormsModule, ReactiveFormsModule, MatChipsModule
   ],
-  exports:[MatFormFieldModule,
-    MatInputModule,MatRippleModule
+  exports: [MatFormFieldModule,
+    MatInputModule, MatRippleModule
   ],
-  providers:[{provide: MatDialogRef, useValue: {}}]
+  providers: [{ provide: MatDialogRef, useValue: {} }]
 })
 export class SearchModule { }

@@ -1,64 +1,75 @@
-<form class="containerUpdate"  >
+<form class="containerUpdate">
   <p>Update Credait</p>
   <br>
-  <div class="form-inline" >
+  <div class="form-inline">
     <mat-form-field class="example-full-width">
-      <input matInput name="first"   class="fill-49" placeholder="First Name" [(ngModel)]="cloneProfile.name.firstName" (blur)="validateRegisterUpdate(1)" [disabled]="isDisable">
+      <input matInput name="first" class="fill-49" placeholder="First Name" [(ngModel)]="cloneProfile.name.firstName"
+        (blur)="validateRegisterUpdate(1)" [disabled]="isDisable">
     </mat-form-field>
 
     <!-- <md-input name="first"   class="fill-49" placeholder="First Name" [(ngModel)]="cloneProfile.name.firstName" (blur)="validateRegisterUpdate(1)" [disabled]="isDisable" >
-      <!-- <mat-hint align="start" *ngIf="errorMap.get('fName')!=null">{{errorMap.get('fName') }}</mat-hint> 
+      <!-- <mat-hint align="start" *ngIf="errorMap.get('fName')!=null">{{errorMap.get('fName') }}</mat-hint>
     </md-input> -->
     <mat-form-field class="example-full-width">
-      <input matInput name="last"   class="fill-49" placeholder="Last Name" [(ngModel)]="cloneProfile.name.lastName" (blur)="validateRegisterUpdate(2)" [disabled]="isDisable">
+      <input matInput name="last" class="fill-49" placeholder="Last Name" [(ngModel)]="cloneProfile.name.lastName"
+        (blur)="validateRegisterUpdate(2)" [disabled]="isDisable">
     </mat-form-field>
 
     <!-- <md-input name="last"   class="fill-49" placeholder="Last Name" [(ngModel)]="cloneProfile.name.lastName" (blur)="validateRegisterUpdate(2)" [disabled]="isDisable" >
-      <!-- <mat-hint align="start" *ngIf="errorMap.get('lName')!=null">{{errorMap.get('lName') }}</mat-hint> 
+      <!-- <mat-hint align="start" *ngIf="errorMap.get('lName')!=null">{{errorMap.get('lName') }}</mat-hint>
     </md-input> -->
     <section class="MblNoUpdate">
-      <input type="tel" class="inputField" OnlyNumber="true" [disabled]="isMobileNumDisable" id="phone" (input)="onMobileChanged()" name="mobile" placeholder="Mobile Number" [(ngModel)]="cloneProfile.cntNo" max-length="15" >
-      <span>&nbsp; &nbsp;	</span>
-      <button mat-raised-button class="disableBtn" color="primary" name="changeMbNo" (click)="updatePhoneNumber(cloneProfile.cntNo)" [disabled]="mobileNotChanged">Change &nbsp;&nbsp;</button>
+      <input type="tel" class="inputField" OnlyNumber="true" [disabled]="isMobileNumDisable" id="phone"
+        (input)="onMobileChanged()" name="mobile" placeholder="Mobile Number" [(ngModel)]="cloneProfile.cntNo"
+        max-length="15">
+      <span>&nbsp; &nbsp; </span>
+      <button mat-raised-button class="disableBtn" color="primary" name="changeMbNo"
+        (click)="updatePhoneNumber(cloneProfile.cntNo)" [disabled]="mobileNotChanged">Change &nbsp;&nbsp;</button>
     </section>
-     <!--  style="display: flex;justify-content: flex-end;height: 40px;"-->
+    <!--  style="display: flex;justify-content: flex-end;height: 40px;"-->
     <section style="display: flex;justify-content: flex-end;height: 40px;" *ngIf="canShowVerificationCode">
 
       <mat-form-field class="example-full-width">
-        <input matInput name="vCode"   class="w-30per" placeholder="Verification Code" (keyup)="onKeyOtp()" [(ngModel)]="otpNumber">
+        <input matInput name="vCode" class="w-30per" placeholder="Verification Code" (keyup)="onKeyOtp()"
+          [(ngModel)]="otpNumber">
       </mat-form-field>
 
       <!-- <md-input name="vCode"   class="w-30per" placeholder="Verification Code" (keyup)="onKeyOtp()" [(ngModel)]="otpNumber" ></md-input> -->
-      <button mat-raised-button name="vcodeBtn" style="height: 32px;margin-top: 8px;" color="primary"  [disabled]="canEnableVerifyBtn" (click)="oldVerifyOtp()">Verify</button>
+      <button mat-raised-button name="vcodeBtn" style="height: 32px;margin-top: 8px;" color="primary"
+        [disabled]="canEnableVerifyBtn" (click)="oldVerifyOtp()">Verify</button>
     </section>
 
     <mat-form-field class="example-full-width">
-      <input matInput name="email" (blur)="validateRegisterUpdate(10)" class="fill-100" placeholder="Your Email ID" max-length="100" [(ngModel)]="cloneProfile.emailId" [disabled]="false">
+      <input matInput name="email" (blur)="validateRegisterUpdate(10)" class="fill-100" placeholder="Your Email ID"
+        max-length="100" [(ngModel)]="cloneProfile.emailId" [disabled]="false">
     </mat-form-field>
-<!-- 
+    <!--
     <md-input name="email" (blur)="validateRegisterUpdate(10)" class="fill-100" placeholder="Your Email ID" max-length="100" [(ngModel)]="cloneProfile.emailId" [disabled]="isDisable">
-      <!-- <mat-hint align="start" *ngIf="errorMap.get('email')!=null">{{errorMap.get('email') }}</mat-hint> 
+      <!-- <mat-hint align="start" *ngIf="errorMap.get('email')!=null">{{errorMap.get('email') }}</mat-hint>
     </md-input> -->
 
     <!-- <md-textarea   class="fill-100" placeholder="Address Line 1" [(ngModel)]="cloneProfile.userAddress1" (blur)="validateRegisterUpdate(11)" name="userAddress1">
-      <!-- <mat-hint align="start" *ngIf="errorMap.get('userAddress1Valid')!=null">{{errorMap.get('userAddress1Valid') }}</mat-hint> 
+      <!-- <mat-hint align="start" *ngIf="errorMap.get('userAddress1Valid')!=null">{{errorMap.get('userAddress1Valid') }}</mat-hint>
     </md-textarea> -->
     <div></div>
     <mat-form-field class="example-full-width">
-      <input matInput class="fill-100" placeholder="Address Line 1" [(ngModel)]="cloneProfile.userAddress1" (blur)="validateRegisterUpdate(11)" name="userAddress1">
+      <input matInput class="fill-100" placeholder="Address Line 1" [(ngModel)]="cloneProfile.userAddress1"
+        (blur)="validateRegisterUpdate(11)" name="userAddress1">
     </mat-form-field>
 
     <!-- <md-textarea   class="fill-100" placeholder="Address Line 2" [(ngModel)]="cloneProfile.userAddress2" (blur)="validateRegisterUpdate(12)" name="userAddress2">
-      <!-- <mat-hint align="start" *ngIf="errorMap.get('userAddress2Valid')!=null">{{errorMap.get('userAddress2Valid') }}</mat-hint> 
+      <!-- <mat-hint align="start" *ngIf="errorMap.get('userAddress2Valid')!=null">{{errorMap.get('userAddress2Valid') }}</mat-hint>
     </md-textarea> -->
     <div></div>
     <mat-form-field class="example-full-width">
-      <input matInput  placeholder="Address Line 2" [(ngModel)]="cloneProfile.userAddress2" (blur)="validateRegisterUpdate(12)" name="userAddress2">
+      <input matInput placeholder="Address Line 2" [(ngModel)]="cloneProfile.userAddress2"
+        (blur)="validateRegisterUpdate(12)" name="userAddress2">
     </mat-form-field>
     <!--<md-input name="password" type="password"   class="fill-100" placeholder="Set a Password" max-length="20" [(ngModel)]="cloneProfile.password" [disabled]="isDisable"></md-input>-->
-    <label class="label-input">Date of Birth<span>
-    <i mat-tooltip="Strictly for verification by your prospective employer only and prevent fake profile creation.">(Why?)</i>
-    </span>
+    <label class="label-input">Date of Birth
+      <small class="small-txt"
+        matTooltip="Strictly for 18+ age verification by your prospective employer and prevent fake profile creation.">
+        <i style="color:#683091;cursor: pointer;font-size: 12px;">(Why?)</i></small>
     </label>
     <section class="dob fill-100">
       <app-date-picker [setDate]="cloneProfile.dob" (select)="onDateSelected($event)"></app-date-picker>
@@ -68,24 +79,27 @@
       <mat-radio-button style="width: 20%;" name="genderGroup" value="MALE" ngDefaultControl>Male</mat-radio-button>
       <mat-radio-button style="width: 20%;" name="genderGroup" value="FEMALE" ngDefaultControl>Female</mat-radio-button>
       <mat-radio-button class="fill-30" name="genderGroup" value="TRANSGENDER" ngDefaultControl>Transgender</mat-radio-button>
-      <!-- <span align="start" class="genderErrMsg" *ngIf="errorMap.get('gender')!=null">{{errorMap.get('gender') }}</span> 
+      <!-- <span align="start" class="genderErrMsg" *ngIf="errorMap.get('gender')!=null">{{errorMap.get('gender') }}</span>
     </mat-radio-group> -->
 
-    <mat-radio-group name="genderGroup" (change)="isChangeGender($event)"   class="radio-group" [(ngModel)]="cloneProfile.gender" [disabled]="isDisable" (blur)="validateRegisterUpdate(8)">
+    <mat-radio-group name="genderGroup" (change)="isChangeGender($event)" class="radio-group"
+      [(ngModel)]="cloneProfile.gender" [disabled]="isDisable" (blur)="validateRegisterUpdate(8)">
       <mat-radio-button style="width: 20%;" name="genderGroup" value="MALE" ngDefaultControl>Male</mat-radio-button>
       <mat-radio-button style="width: 20%;" name="genderGroup" value="FEMALE" ngDefaultControl>Female</mat-radio-button>
-      <mat-radio-button class="fill-30" name="genderGroup" value="TRANSGENDER" ngDefaultControl>Transgender</mat-radio-button>
+      <mat-radio-button class="fill-30" name="genderGroup" value="TRANSGENDER" ngDefaultControl>Transgender
+      </mat-radio-button>
 
     </mat-radio-group>
-    
+
     <div class="button-container">
-      <button  name="register" mat-raised-button color="primary"  type="submit" (click)="updateUser()" class="button-register button-text" [disabled]="isDisable">Update</button>
+      <button name="register" mat-raised-button color="primary" type="submit" (click)="updateUser()"
+        class="button-register button-text" [disabled]="isDisable">Update</button>
     </div>
   </div>
 </form>
 <!-- <section style="overflow: hidden;display: flex;" *ngIf="canShowVerificationCode" class="verify-digits"> -->
-  <!--<md-input name="vCode"   class="w-30per" placeholder="Verification Code" (keyup)="onKeyOtp()" [(ngModel)]="otpNumber" ></md-input>-->
-  <!--<button mat-raised-button name="vcodeBtn" style="height: 32px;margin-top: 8px;" color="primary"  [disabled]="canEnableVerifyBtn" (click)="verifyOtp()">Verify</button>-->
+<!--<md-input name="vCode"   class="w-30per" placeholder="Verification Code" (keyup)="onKeyOtp()" [(ngModel)]="otpNumber" ></md-input>-->
+<!--<button mat-raised-button name="vcodeBtn" style="height: 32px;margin-top: 8px;" color="primary"  [disabled]="canEnableVerifyBtn" (click)="verifyOtp()">Verify</button>-->
 <!-- </section> -->
 
 <app-progress-spinner [spinnerStatus]="isBusy"></app-progress-spinner>
