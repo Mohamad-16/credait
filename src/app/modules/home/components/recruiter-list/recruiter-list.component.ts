@@ -22,6 +22,7 @@ export class RecruiterListComponent implements OnInit {
   set company(v : Company) {
     this._company = v;
     this.recruiterList = new Array<Recruiter>();
+    this.company.isAdmin = true;
     this.getRecruiterList();
   } 
   get company():Company {

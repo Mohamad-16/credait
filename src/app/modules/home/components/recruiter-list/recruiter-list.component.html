@@ -47,7 +47,7 @@
           <td style="overflow: hidden;text-overflow: ellipsis; max-width: 12%;" name="hrDepartment" ngDefaultControl>{{recruiter.activeTokenRecruiter?.searchCountRemaining ? recruiter.activeTokenRecruiter.searchCountRemaining : "0" }}</td>
           <td style="overflow: hidden;text-overflow: ellipsis; max-width: 14%;" name="hrDepartment" ngDefaultControl>{{ recruiter.activeTokenRecruiter?.expireDate ? (recruiter.activeTokenRecruiter.expireDate | date:'MMM d, h:mm a') : "--"}}</td>
           <td style="overflow: hidden;text-overflow: ellipsis; max-width: 14%;" name="hrDepartment" ngDefaultControl>
-            <mat-slide-toggle class="tog-recu" [checked]="recruiter.status == 'ACTIVE' ? 1 : 0" (change)="recruiterActive(recruiter,$event)"></mat-slide-toggle>
+            <mat-slide-toggle class="tog-recu" [checked]="recruiter.status == 'ACTIVE' ? true : false" (change)="recruiterActive(recruiter,$event)"></mat-slide-toggle>
           </td>
 
           <td style="overflow: hidden; max-width: 14%;" *ngIf="company && company.owner">
