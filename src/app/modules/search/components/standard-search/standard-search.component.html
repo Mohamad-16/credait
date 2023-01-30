@@ -3,7 +3,7 @@
     <span>Standard Search</span>
     <br>
     <span class="filterInti" [style.color]="isValidCredentials ? 'red' : '#683091'">
-      Super skills and any 1 other field mandatory
+      IMPORTANT : Super skills and any 1 other field mandatory
     </span>
   </div>
   <div class="standfilterForm" *ngIf="searchParams">
@@ -124,7 +124,7 @@
             {{industry}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
-          <input placeholder="Industry" [matChipInputFor]="industry" disabled>
+          <input placeholder="Industry (Not applicable for freshers)" [matChipInputFor]="industry" disabled>
         </mat-chip-list>
       </mat-form-field>
 
@@ -166,7 +166,7 @@
             {{subIn}}
             <mat-icon matChipRemove *ngIf="true">cancel</mat-icon>
           </mat-chip>
-          <input placeholder="Sub Industry" [matChipInputFor]="subindustry">
+          <input placeholder="Sub Industry (Not applicable for freshers)" [matChipInputFor]="subindustry">
         </mat-chip-list>
       </mat-form-field>
 

@@ -29,8 +29,10 @@ import { SharedUserProfile } from 'src/app/data/service/shared-user-profile.serv
           <img style="width:20px" src="../../../../../assets/images/download.png" alt="">
           </span>
           <div class="industry-select">
-              <span>{{titleName}}</span>
-              <br>
+            <span>{{titleName}}</span>
+            <p>{{hint}}</p>
+          </div>
+          <div class="info-content"> 
               <span>Your 1st entry should represent your best {{titleName}} and so on</span>
           </div>
           <div class="choose-container">
@@ -92,6 +94,7 @@ export class IndustryDialog implements OnInit {
   searchText: string;
   isBtnDone: boolean = true;
   titleName: string;
+  hint: string;
   strLength: any;
   msgInitiLength: any;
   InitName:string;
@@ -698,6 +701,7 @@ export class PastCredentialComponent implements OnInit {
         this.dialogRef.componentInstance.catagory = key;
         this.dialogRef.componentInstance.titleName = 'Industry';
         this.dialogRef.componentInstance.InitName = 'Industry';
+        this.dialogRef.componentInstance.hint = 'For experienced candidates only. There are only 20 Industries as shown below. So choose any 3 from below.';
         break;
       case 'SUBINDUSTRY':
         if (!this.userProfile.past.subIndustry) {
@@ -714,6 +718,7 @@ export class PastCredentialComponent implements OnInit {
         this.dialogRef.componentInstance.titleName = 'Sub Industry';
         this.dialogRef.componentInstance.InitName = 'Sub Industry';
         this.dialogRef.componentInstance.strLength = this.strLength;
+        this.dialogRef.componentInstance.hint = '';
         break;
       case 'SUBJECTEXPERTISE':
         if (!this.userProfile.past.subjectExpertise) {
@@ -729,6 +734,7 @@ export class PastCredentialComponent implements OnInit {
         this.dialogRef.componentInstance.catagory = key;
         this.dialogRef.componentInstance.titleName = 'Subject Expertise';
         this.dialogRef.componentInstance.InitName = 'Subject Expertise';
+        this.dialogRef.componentInstance.hint = 'Subject expertise include knowledge from books and learning from teachers - This can include degree subjects and certification';
         break;
       case 'SKILL':
         if (!this.userProfile.past.talents) {
@@ -744,6 +750,7 @@ export class PastCredentialComponent implements OnInit {
         this.dialogRef.componentInstance.catagory = key;
         this.dialogRef.componentInstance.titleName = 'Super Skills';
         this.dialogRef.componentInstance.InitName = 'Super Skill';
+        this.dialogRef.componentInstance.hint = 'Super skills are what you are naturally good at doing - For example, driving, writing, talking, people management, etc.';
         break;
       case 'TOOLS':
         if (!this.userProfile.past.tools) {
@@ -759,6 +766,7 @@ export class PastCredentialComponent implements OnInit {
         this.dialogRef.componentInstance.catagory = key;
         this.dialogRef.componentInstance.titleName = 'Software / Tools';
         this.dialogRef.componentInstance.InitName = 'Software / Tools';
+        this.dialogRef.componentInstance.hint = '';
         break;
       case 'LANGUAGES':
         if (!this.userProfile.past.spokenLanguages) {
@@ -774,6 +782,7 @@ export class PastCredentialComponent implements OnInit {
         this.dialogRef.componentInstance.catagory = key;
         this.dialogRef.componentInstance.titleName = 'Spoken Languages';
         this.dialogRef.componentInstance.InitName = 'Spoken Language';
+        this.dialogRef.componentInstance.hint = '';
         break;
     }
     this.dialogRef.afterClosed().subscribe(

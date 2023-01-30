@@ -29,6 +29,7 @@ export class CredentialsPickerDialogComponent implements OnInit{
   isBusy: boolean = false;
   isCompany:boolean;
   titleName:string;
+  hint:string;
   msgInitiLength:any;
   meaningArray : Array<any>;  
   rawCredentials: Array<any>;

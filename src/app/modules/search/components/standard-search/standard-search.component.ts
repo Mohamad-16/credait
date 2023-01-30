@@ -774,6 +774,7 @@ export class StandardSearchComponent implements OnInit {
         this.dialogRef.componentInstance.credentials = this.autocompleteItemsForIndustory;
         this.dialogRef.componentInstance.catagory = key;
         this.dialogRef.componentInstance.titleName = 'Industry';
+        this.dialogRef.componentInstance.hint = 'For experienced candidates only. There are only 20 Industries as shown below. So choose any 3 from below.';
         break;
       case 'SUBINDUSTRY':
         if (!this.searchParams.credentials.subIndustry) {
@@ -787,6 +788,7 @@ export class StandardSearchComponent implements OnInit {
         this.dialogRef.componentInstance.rawCredentials = this.filteredRawCredentials;
         this.dialogRef.componentInstance.catagory = key;
         this.dialogRef.componentInstance.titleName = 'Sub Industry';
+        this.dialogRef.componentInstance.hint = '';
         break;
       case 'SUBJECTEXPERTISE':
         if (!this.searchParams.credentials.subjectExpertise) {
@@ -800,6 +802,7 @@ export class StandardSearchComponent implements OnInit {
         this.dialogRef.componentInstance.rawCredentials = this.filteredRawCredentials;
         this.dialogRef.componentInstance.catagory = key;
         this.dialogRef.componentInstance.titleName = 'Subject Expertise';
+        this.dialogRef.componentInstance.hint = 'Subject expertise include knowledge from books and learning from teachers - This can include degree subjects and certification';
         break;
       case 'SKILL':
         if (!this.searchParams.credentials.talents) {
@@ -813,6 +816,7 @@ export class StandardSearchComponent implements OnInit {
         this.dialogRef.componentInstance.rawCredentials = this.filteredRawCredentials;
         this.dialogRef.componentInstance.catagory = key;
         this.dialogRef.componentInstance.titleName = 'Super Skills';
+        this.dialogRef.componentInstance.hint = 'Super skills are what you are naturally good at doing - For example, driving, writing, talking, people management, etc.';
         break;
       case 'TOOLS':
         if (!this.searchParams.credentials.tools) {
@@ -826,6 +830,7 @@ export class StandardSearchComponent implements OnInit {
         this.dialogRef.componentInstance.rawCredentials = this.filteredRawCredentials;
         this.dialogRef.componentInstance.catagory = key;
         this.dialogRef.componentInstance.titleName = 'Tools / Software';
+        this.dialogRef.componentInstance.hint = '';
         break;
       case 'LANGUAGES':
         if (!this.searchParams.credentials.spokenLanguages) {
@@ -838,6 +843,7 @@ export class StandardSearchComponent implements OnInit {
         this.dialogRef.componentInstance.credentials = this.autocompleteItemsForLanguages;
         this.dialogRef.componentInstance.catagory = key;
         this.dialogRef.componentInstance.titleName = 'Spoken Language';
+        this.dialogRef.componentInstance.hint = '';
         break;
 
       case 'CITY':

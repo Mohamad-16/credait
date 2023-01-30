@@ -1,6 +1,6 @@
 <div class="tm-main " *ngIf="userProfile">
   <div class="tm-title">
-    Trait Matrix
+    Personality Trait Matrix
     <span matTooltip="Employers will choose up to 4 traits that they deem appropriate for a job role. Filling the trait matrix that describes your best 4 traits will ensure that those employers who look for your triats will find you. Your profile will show up among top ranks in their search results" class="tm-question">(Why fill this?)</span>
   </div>
    <!--*ngIf="isShow"-->
@@ -21,8 +21,8 @@
       </mat-card>
     </div>
   <div class="tm-notifi">
-    <span *ngIf="showTraitLegend">Rank your top 4 traits - With your 1st choice representing your MOST prominent trait and so on</span>
-    <span *ngIf="!showTraitLegend">Rank your candidate's top 4 traits - With your 1st choice representing your MOST prominent trait and so on</span>
+    <span *ngIf="showTraitLegend">Rank your top 4 Personality traits - With your 1st choice representing your MOST prominent trait and so on</span>
+    <span *ngIf="!showTraitLegend">Rank your candidate's top 4 Personality traits - With your 1st choice representing your MOST prominent trait and so on</span>
   </div>
   <div class="tm-panel" *ngIf="traits">
     <div class="traitPanel textCntr" *ngFor="let trait of traits; let i=index" id="{{i}}" (click)="getChoosen(trait)">
