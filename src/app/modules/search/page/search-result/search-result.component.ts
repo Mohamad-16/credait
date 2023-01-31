@@ -145,6 +145,12 @@ export class SearchResultComponent implements OnInit,OnDestroy {
             this.isNewSearch = false;
         }
 
+      if (!this.searchRequestResult.searchData)
+        this.searchRequestResult.searchData = {}
+
+      if (!this.searchRequestResult.searchData.prioritizeBy)
+        this.searchRequestResult.searchData.prioritizeBy = 'PAST'
+
         if (!App.searchId) { //New search
             this.searchRequestResult.isNewCreatedSearch = true;
             this.searchRequestResult.isAnyChangeinOldSearch = false;
@@ -326,6 +332,12 @@ export class SearchResultComponent implements OnInit,OnDestroy {
     applyFilter() {
         this.index = 0;
         this.limit = 10;
+      if (!this.searchRequestResult.searchData)
+        this.searchRequestResult.searchData = {}
+
+      if (!this.searchRequestResult.searchData.prioritizeBy)
+        this.searchRequestResult.searchData.prioritizeBy = 'PAST'
+
         App.isCredential=this.searchRequestResult.searchData.prioritizeBy;
         App.searchResultData = JSON.stringify(this.searchRequestResult);
         this.searchRequestResult.isNewCreatedSearch = false;
