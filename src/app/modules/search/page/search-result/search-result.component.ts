@@ -198,9 +198,9 @@ export class SearchResultComponent implements OnInit,OnDestroy {
       });
 
 
-      document.getElementById("search-static-notifi").innerHTML+= "Do not press the browser ‘back’ button. Your search results will be lost."
-      var element = document.getElementById("search-static-notifi");
-      element.classList.add("search-static-notifi");
+      // document.getElementById("search-static-notifi").innerHTML+= "Do not press the browser ‘back’ button. Your search results will be lost."
+      // var element = document.getElementById("search-static-notifi");
+      // element.classList.add("search-static-notifi");
 
       // let IsScroll = $('#my_div1').hasScrollBar();
 
