@@ -56,10 +56,10 @@ export class SearchCandidateProfileComponent implements OnInit {
     if(App.selectedUserData){
       this.userDetails = JSON.parse(App.selectedUserData);
     }
-    if(App.isCredential == 'PAST'){
-      this.isCredFuture=false;
-    }else {
+    if(App.isCredential == 'FUTURE'){
       this.isCredFuture=true;
+    }else {
+      this.isCredFuture=false;
     }
   }
 
