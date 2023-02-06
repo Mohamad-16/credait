@@ -48,7 +48,7 @@ export class PaymentComponent implements OnInit, OnDestroy {
     private serv:SharedNavigate,private router:Router,
     private snackBar: MatSnackBar,private acRoute:ActivatedRoute,
     public vcr: ViewContainerRef,public dialog: MatDialog) {
-      
+
   }
 
   // @ViewChild('frm') public userFrm: NgForm;
@@ -73,6 +73,24 @@ export class PaymentComponent implements OnInit, OnDestroy {
       "numberOfToken": this.token_num,
       "promoCode": this.promocode
     }
+
+    console.log("<><><><>", this.typeId)
+    if (this.typeId == "profile") {
+      console.log("into if>>>>")
+      data = {
+        "type": "INDIVIDUAL",
+        "numberOfToken": this.token_num,
+        "promoCode": this.promocode
+      }
+    } else {
+      console.log("in to else>>>>")
+      data = {
+        "type": "COMPANY",
+        "numberOfToken": this.token_num,
+        "promoCode": this.promocode
+      }
+    }
+    console.log("data", data)
 
     if(this.promocode){
       this.creditServices.creditAmountCalculation(data).subscribe(
