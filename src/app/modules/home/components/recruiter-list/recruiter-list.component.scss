@@ -1,8 +1,23 @@
-.tog-recu{
+.tog-recu {
     padding-left: 35px;
 }
 
-.posR{
+.posR {
     position: relative;
     top: 10px;
+}
+.d-flex{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.seachCandidateBtn {
+    height: 32px !important;
+    font-size: 14px;
+    width: 22%;    
+    margin: 0px 5px;
+    box-shadow: none;
+    font-weight: 500;
+    color: #fff !important;
+    text-align: center;
 }

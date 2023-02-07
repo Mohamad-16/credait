@@ -1,7 +1,9 @@
 <div class="HMmainCard">
-  <div class="HMpanelHead">
+  <div class="HMpanelHead d-flex">
     <label>Recruiter/ Hiring Manager List</label>
-    <i class="material-icons" *ngIf="company.owner || company.isAdmin" (click)="addHr()">add</i>
+      <button mat-raised-button color="primary" class="seachCandidateBtn" *ngIf="company.owner || company.isAdmin" (click)="addHr()" >
+        Add new Recruiter / Hiring Manager
+      </button>
   </div>
   <!--*ngIf="company && company.owner"-->
   <div class="HMpanelContainer">
