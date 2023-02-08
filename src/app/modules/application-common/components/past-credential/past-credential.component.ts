@@ -701,7 +701,7 @@ export class PastCredentialComponent implements OnInit {
         this.dialogRef.componentInstance.catagory = key;
         this.dialogRef.componentInstance.titleName = 'Industry';
         this.dialogRef.componentInstance.InitName = 'Industry';
-        this.dialogRef.componentInstance.hint = 'For experienced candidates only. There are only 20 Industries as shown below. So choose any 3 from below.';
+        this.dialogRef.componentInstance.hint = 'For experienced candidates only. Freshers / Blue collar need not to fill. There are only 20 Industries as shown below. So choose any 3 from below.';
         break;
       case 'SUBINDUSTRY':
         if (!this.userProfile.past.subIndustry) {
