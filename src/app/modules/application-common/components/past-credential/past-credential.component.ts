@@ -32,7 +32,7 @@ import { SharedUserProfile } from 'src/app/data/service/shared-user-profile.serv
             <span>{{titleName}}</span>
             <p>{{hint}}</p>
           </div>
-          <div class="info-content"> 
+          <div class="info-content">
               <span>Your 1st entry should represent your best {{titleName}} and so on</span>
           </div>
           <div class="choose-container">
@@ -54,6 +54,7 @@ import { SharedUserProfile } from 'src/app/data/service/shared-user-profile.serv
               <mat-card>
                   <form>
                       <mat-form-field class="mySearch">
+                      <mat-label>Search</mat-label>
                       <input matInput name="search" placeholder="Search {{titleName}}" [(ngModel)]="searchText" (input)="search()">
                     </mat-form-field>
                       <button name="add" mat-raised-button color="primary" *ngIf="canShowAdd" (click)="add()">Suggest</button>
