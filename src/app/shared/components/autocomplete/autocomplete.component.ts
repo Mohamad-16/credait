@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { AccountServices } from 'src/app/data/service/account.services';
@@ -21,10 +21,10 @@ export class AutocompleteComponent implements OnInit {
   @Output() onSelectPlace = new EventEmitter();
 
 
-  constructor(private accountService : AccountServices) {
-    
+  constructor(private accountService : AccountServices,private cg:ChangeDetectorRef) {
+
   }
-  
+
   ngOnInit(): void {
     if(this.selectedValue){
       let selectedArr= this.selectedValue.split(',');
@@ -60,10 +60,11 @@ export class AutocompleteComponent implements OnInit {
               this.placeList.push(item);
             }
           })
+          this.cg.detectChanges();
         }else{
           this.placeList = refPlaceList;
+          this.cg.detectChanges();
         }
-        
       }
     )
   }
