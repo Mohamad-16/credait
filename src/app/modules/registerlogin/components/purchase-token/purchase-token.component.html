@@ -1,0 +1,38 @@
+<div>
+    <app-toolbar [isShowLogin]="false"></app-toolbar>
+<div *ngIf="!isReg">
+    <!-- <div class="con">
+        <p>Choose only one option from below</p>
+    </div>
+    <div class="content">
+        <div class="content1">
+            <h3>Individuals or small companies with less than 5 recruiters</h3>
+            <button [routerLink]="['/registerlogin/mypay',{isCategory : 'profile' }]" routerLinkActive="router-link-active"  type="button" class="btn">Purchase prime search token/s</button>
+        </div>
+        <div class="content2"></div>
+        <div class="content1">
+            <h3>Enterprises with more than 5 recruiters</h3>
+            <button (click)="addCompany()" type="button" class="btn">Purchase corporate search token/s</button>
+        </div>
+    </div> -->
+    <div class="con">
+        <p>Choose only one option from below</p>
+    </div>
+        <div class="content">
+            
+            <div class="content1">
+                <h3>I am an individual / freelance recruiter / small company with less than 5 recruiters</h3>
+                <button type="button" (click)="purchase('SMALL')" class="btn">Purchase prime search token/s</button>
+            </div>
+            <div class="content2"></div>
+            <div class="content3">
+                <h3>I am an enterprises with more than 5 recruiters</h3>
+                <button (click)="purchase('ENTERPRISE')" type="button" class="btn">Purchase corporate search token/s</button>
+            </div>
+        </div>
+</div>
+<div *ngIf="isReg">
+    <app-company-registration></app-company-registration>
+</div>
+</div>
+<app-footer></app-footer>

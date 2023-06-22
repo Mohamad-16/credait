@@ -27,7 +27,6 @@ import { observableServices } from 'src/app/data/service/observables.services';
 import { SearchServices } from 'src/app/data/service/search.services';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatInputModule } from '@angular/material/input';
-import { PaymentComponent } from './page/payment/payment.component';
 import { PagerService } from 'src/app/data/service/pagination.service';
 import { PaymentHistoryComponent } from './page/payment-history/payment-history.component';
 import { AssociateProfileSetupComponent } from './components/associate-profile-setup/associate-profile-setup.component';
@@ -37,7 +36,7 @@ import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input'
 
 @NgModule({
   declarations: [
-    AssociateProfileComponent, PaymentComponent, PaymentHistoryComponent, AssociateProfileSetupComponent,
+    AssociateProfileComponent, PaymentHistoryComponent, AssociateProfileSetupComponent,
     CompanyHomeComponent,
     ProfilePageComponent,
     CredaitInboxComponent,
@@ -65,7 +64,7 @@ import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input'
     TokenDialogComponent,
     AssociateRegistrationComponent,
     AssociateMobileOtpComponent,
-    RegistrationUpdateComponent
+    RegistrationUpdateComponent,
   ],
   imports: [
     CommonModule,

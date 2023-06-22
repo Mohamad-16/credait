@@ -15,6 +15,11 @@ import { ToolbarComponent } from './layout/toolbar/toolbar.component';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { ProfilePageMainComponent } from './layout/profile-page-main/profile-page-main.component';
 import { observableServices } from './data/service/observables.services';
+import { ProfilePurchaseComponent } from './modules/registerlogin/components/profile-purchace/profile-purchace.component';
+import { PurchaseTokenComponent } from './modules/registerlogin/components/purchase-token/purchase-token.component';
+import { PaymentComponent } from './modules/home/page/payment/payment.component';
+import { ApplicationCommonModule } from './modules/application-common/application-common.module';
+import { ProfilecreationCallbackComponent } from './modules/registerlogin/components/profilecreation-callback/profilecreation-callback.component';
 // import { BackButtonDisableModule } from 'angular-disable-browser-back-button';
 
 @NgModule({
@@ -24,7 +29,11 @@ import { observableServices } from './data/service/observables.services';
     RegisterLayoutComponent,
     FooterComponent,
     ToolbarComponent,
-    ProfilePageMainComponent
+    ProfilePageMainComponent,
+    ProfilePurchaseComponent,
+    PurchaseTokenComponent,
+    ProfilecreationCallbackComponent,
+    PaymentComponent
   ],
   imports: [
     BrowserModule,
@@ -35,7 +44,8 @@ import { observableServices } from './data/service/observables.services';
     BrowserAnimationsModule,
     AngularMaterialModule,
     FontAwesomeModule,
-    FlexLayoutModule
+    FlexLayoutModule,
+    ApplicationCommonModule
   ],
   providers: [{
     provide: HTTP_INTERCEPTORS,

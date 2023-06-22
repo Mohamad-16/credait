@@ -1,0 +1,19 @@
+<div>
+    <app-toolbar [isShowLogin]="false"></app-toolbar>
+    <div class="con">
+    <p>Choose only one option from below</p>
+</div>
+    <div class="content">
+        
+        <div class="content1">
+            <h3>I want a job or opportunity based on my skills / passion / personality</h3>
+            <button type="button"(click)="profilePurchace('CANDIDATE')" class="btn">Create personal profile</button>
+        </div>
+        <div class="content2"></div>
+        <div class="content1">
+            <h3>I want to hire candidates based on unique skills / passion / personality</h3>
+            <button type="button" (click)="profilePurchace('RECRUITER')" class="btn">Purchase search token/s</button>
+        </div>
+    </div>
+    <app-footer></app-footer>
+</div>

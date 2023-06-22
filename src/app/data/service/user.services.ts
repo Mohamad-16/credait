@@ -141,4 +141,16 @@ export class UserServices {
         // return this.http.post( '/user/otp_signin', forgotPasswordRequest);
         return this.http.post( Constants.baseUrl() +'/user/otp_signin',{userName:userKey,osType:osType});
     }
+    profilePurchace(userValue){
+        return this.http.post( Constants.baseUrl() +'/user/choice_page_1',userValue);
+    }
+
+    purchace(userValue){
+        return this.http.post( Constants.baseUrl() +'/user/choice_page_2',userValue);
+    }
+
+    profileCallBack(userValue){
+        return this.http.post( Constants.baseUrl() +'/user/choice_page_3',userValue);
+    }
+
 } 

@@ -56,6 +56,12 @@ const routes: Routes = [
     ]
   },
   {
+    path: 'registerlogin/social',
+    component: RegisterLayoutComponent,
+    loadChildren: () =>
+      import('./modules/registerlogin/registerlogin.module').then(m => m.RegisterloginModule)
+  },
+  {
     path: 'registerlogin',
     component: RegisterLayoutComponent,
     loadChildren: () =>

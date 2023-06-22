@@ -1,0 +1,18 @@
+<div>
+    <app-toolbar [isShowLogin]="false"></app-toolbar>
+    <div class="con">
+    <p>Create your personal profile</p><br>
+    <p style="font-size: 20px;">I will take only 3 minutes and you may be reach out </p><p style="font-size: 20px;">with opportunities based on your skills,passion and personality</p>
+</div>
+    <div class="content">
+        
+        <div class="content1">
+            <button type="button" (click)="profileCallBack('INSTANT')" class="btn">Sure,take me to profile creation</button>
+        </div>
+        <div class="content2"></div>
+        <div class="content1">
+            <button type="button" (click)="profileCallBack('LATER')" class="btn">Maybe later! I want to hire now</button>
+        </div>
+    </div>
+    <app-footer></app-footer>
+</div>

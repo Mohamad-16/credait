@@ -49,7 +49,8 @@ export class RegistrationComponent implements OnInit {
   isReload: boolean = false;
   mobCountryCode;
   otp: string = "123456";  //default OTP
-
+  socialMedia = window.location.pathname.split('/').slice(2).join('');
+  
   constructor(public dialog: MatDialog, public vcr: ViewContainerRef,
     private userService: UserServices,
     // private trans: Transition,
@@ -369,8 +370,13 @@ export class RegistrationComponent implements OnInit {
         App.userId = result.userId;
         localStorage.setItem('libAddId', App.userId);
         // this.state.go('app.profileSelection');
-        this.router.navigate(['/profile-setup/profile-register'])
-
+        if(this.socialMedia === 'social'){
+          this.router.navigate(['/registerlogin/purchace-token'])
+          localStorage.setItem('socialMedia',JSON.stringify(this.socialMedia));
+        }
+        else{
+        this.router.navigate(['/registerlogin/profile-purchace'])
+        }
       },
       (error) => {
         this.isBusy = false;

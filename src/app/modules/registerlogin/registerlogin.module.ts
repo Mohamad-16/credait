@@ -13,7 +13,7 @@ import { AngularMaterialModule } from '../../material.module';
 import { RegistrationMobileComponent } from './components/registration-mobile/registration-mobile.component';
 import { ForgotPasswordComponent } from './components/forgot-password/forgot-password.component';
 import { OtpChangePasswordComponent } from './components/otp-change-password/otp-change-password.component';
-
+import { MatDialogRef } from '@angular/material/dialog';
 @NgModule({
   declarations: [
     RegistrationLandingComponent,
@@ -30,7 +30,13 @@ import { OtpChangePasswordComponent } from './components/otp-change-password/otp
     FlexLayoutModule,
     SharedModule,
     FormsModule,
-    NgxMatIntlTelInputModule
+    NgxMatIntlTelInputModule,
+  ],
+  providers: [
+    {
+      provide: MatDialogRef,
+      useValue: {}
+    }
   ],
 })
 export class RegisterloginModule { }
