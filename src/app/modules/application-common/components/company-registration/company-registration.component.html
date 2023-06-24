@@ -14,6 +14,7 @@
     <div class="form-brand" *ngIf="isUpdateCompany">
       <span>Update Company</span>
     </div>
+    <mat-hint style="display: flex; justify-content: center;" *ngIf="!isUpdateCompany">*Company registration mandatory to search candidates on behalf of your company</mat-hint>
     <div class="form-container ">
       <!-- <mat-form-field>
         <mat-label>Your Google Business Link</mat-label>

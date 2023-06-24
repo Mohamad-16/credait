@@ -61,15 +61,25 @@ export class PaymentResultComponent implements OnInit {
 
     //after 5sec this page redirected to home
     setTimeout(()=> {
-      if(JSON.parse(localStorage.getItem('socialMedia')) === 'social'){
-          this.router.navigate(['/payment/callback/profile-creation'])
-          localStorage.removeItem('socialMedia')
-      }else{
       if(this.isSuccess === 1){
-        this.gotoHome();
-      }else{
-        this.gotoPayment();
+              if(JSON.parse(localStorage.getItem('socialMedia')) === 'social'){
+                this.router.navigate(['/payment/callback/profile-creation'])
+                localStorage.removeItem('socialMedia')
+              }else if(!JSON.parse(localStorage.getItem('socialMedia'))){
+                this.gotoHome();
+              }
       }
+      else if(this.isSuccess != 1){
+        if(JSON.parse(localStorage.getItem('socialMedia')) === 'social'){
+          this.router.navigate(['/payment/callback/myPay',{isCategory:'company'}]);
+        }else{
+          this.gotoPayment();
+        }
+      // if(this.isSuccess === 1){
+      //   this.gotoHome();
+      // }else{
+      //   this.gotoPayment();
+      // }
     }
     }, 5000);
 
@@ -89,7 +99,7 @@ export class PaymentResultComponent implements OnInit {
       }else{
         this.catId = 'company';
       }
-      this.router.navigate(['/home/myPay'], { queryParams: { isCategory: this.catId }});
+      this.router.navigate(['/payment/callback/myPay',{ isCategory: this.catId }]);
       this.serv.raiseEvent(this.catId)
       localStorage.removeItem('paymentType')
   }

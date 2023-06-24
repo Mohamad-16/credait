@@ -276,7 +276,11 @@ export class CompanyRegistrationComponent implements OnInit {
             var context = this;
             App.currentState="app.CredaitHome.CompanyHomeComponent";
             // context.state.go('app.CredaitHome.CompanyHomeComponent');
-            this.route.navigate(['/home/company']);
+              if(JSON.parse(localStorage.getItem('socialMedia')) === 'social'){
+                this.route.navigate(['/application/myPay',{isCategory:'company'}]);
+              }else{
+                this.route.navigate(['/home/company']);
+              }
             this.registerCompleted.emit(true)
             context.isBusy = false;
           }
@@ -406,7 +410,12 @@ export class CompanyRegistrationComponent implements OnInit {
             var context = this;
             // setTimeout(()=>{
               App.currentState="app.CredaitHome.CompanyHomeComponent";
-              this.route.navigate(['/home/company']);
+              
+              if(JSON.parse(localStorage.getItem('socialMedia')) === 'social'){
+                this.route.navigate(['/application/myPay',{isCategory:'company'}]);
+              }else{
+                this.route.navigate(['/home/company']);
+              }
               this.registerCompleted.emit(true)
               // context.state.go('app.CredaitHome.CompanyHomeComponent');
               context.isBusy = false;

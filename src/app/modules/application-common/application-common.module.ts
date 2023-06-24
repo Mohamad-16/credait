@@ -14,6 +14,7 @@ import { CredentialsPickerDialogComponent } from './components/credentials-picke
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import { BreadCrumbComponent } from './components/breadCrumb/breadCrumb.component';
 import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input'
+import { ApplicationCommonRoutingModule } from './application-common-routing.module';
 
 
 
@@ -61,7 +62,8 @@ import { NgxMatIntlTelInputModule } from 'ngx-mat-intl-tel-input'
     GooglePlaceModule,
     FlexLayoutModule,
     InfiniteScrollModule,
-    NgxMatIntlTelInputModule
+    NgxMatIntlTelInputModule,
+    ApplicationCommonRoutingModule
   ],
   entryComponents: [CompanyRegistrationDialog]
 })

@@ -680,17 +680,18 @@ export class StandardSearchComponent implements OnInit {
 
 
   buyMoreBtn(type) {
+    console.log('type',type)
     //redirect the payment page when user dont have token
     if (type == "Individual") {
       this.catId = 'profile';
       // this.state.go('app.CredaitHome.Payment');
-      this.router.navigate(['/home/myPay', { isCategory: this.catId }])
+      this.router.navigate(['/search/myPay', { isCategory: this.catId }])
       localStorage.setItem('fromSearch', this.catId);
       this.serv.raiseEvent("me")
     } else {
       this.catId = 'company';
       // this.state.go('app.CredaitHome.CompanyPayment');
-      this.router.navigate(['/home/myPay', { isCategory: this.catId }])
+      this.router.navigate(['/search/myPay', { isCategory: this.catId }])
       localStorage.setItem('fromSearch', this.catId);
       this.serv.raiseEvent("company")
     }

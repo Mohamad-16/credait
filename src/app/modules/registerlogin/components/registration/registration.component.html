@@ -1,6 +1,7 @@
 <form class="containerX" auto-complete="off">
   <br>
-  <p>Signup for Credait</p>
+  <p *ngIf="!socialMedia">Signup for Credait</p>
+  <p *ngIf="socialMedia === 'social'">Please register to buy Credait search tokens - takes 15 seconds only!</p>
   <br>
   <div class="form-inline">
     <div class="flex-l-f">

@@ -52,7 +52,8 @@ const routes: Routes = [
       { path: 'search', loadChildren: () => import('./modules/search/search.module').then(m => m.SearchModule)},
       { path: 'setting', loadChildren: () => import('./modules/settings/settings.module').then(m => m.settingModule)},
       { path: 'payment/callback', loadChildren: () => import('./modules/payment-callback/payment-callback.module').then(m => m.PaymentCallbackModule)},
-      { path: 'test', loadChildren: () => import('./modules/test/test.module').then(m => m.TestModule)}
+      { path: 'test', loadChildren: () => import('./modules/test/test.module').then(m => m.TestModule)},
+      { path: 'application', loadChildren: () => import('./modules/application-common/application-common.module').then(m => m.ApplicationCommonModule)}
     ]
   },
   {

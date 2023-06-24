@@ -59,7 +59,7 @@ export class ActivateTokenfreedialogComponent implements OnInit {
         this.catId = 'company';
         this.serv.raiseEvent("company")
       }
-      this.router.navigate(['/home/myPay',{isCategory:this.catId}])
+      this.router.navigate(['/search/myPay',{isCategory:this.catId}])
        localStorage.setItem('fromSearch',this.catId);
     });
       this.dialogRef.close();

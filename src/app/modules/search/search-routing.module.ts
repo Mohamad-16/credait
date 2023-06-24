@@ -3,6 +3,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { SearchCandidateComponent } from './page/search-candidate/search-candidate.component';
 import { SearchResultComponent } from './page/search-result/search-result.component';
 import { SearchCandidateProfileComponent } from './page/search-candidate-profile/search-candidate-profile.component';
+import { PaymentComponent } from '../home/page/payment/payment.component';
 
 
 const routes: Routes = [
@@ -17,6 +18,10 @@ const routes: Routes = [
   {
     path: 'candidate-profile',
     component: SearchCandidateProfileComponent
+  },
+  {
+    path:'myPay',
+    component:PaymentComponent
   }
 ];
 
