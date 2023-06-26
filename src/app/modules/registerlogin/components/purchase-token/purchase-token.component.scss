@@ -1,10 +1,8 @@
 .content{
     display: grid;
-    grid-template-columns: 30% auto 30%;
+    grid-template-columns: 20% auto 18%;
     justify-content: center;
-    
-    
-    
+    gap: 10px;
 }
 .con{
     display: flex;
@@ -29,25 +27,56 @@ h3{
     text-align: center;
     padding-top: 2rem;
     padding-bottom: 2rem;
-    width: 80%;
+    width: 100%;
     margin-left: auto;
     margin-right: auto;
 }
 .content2{
     border-left: solid 5px grey;
-    
 }
-.content3{
-    text-align: center;
-    padding-top: 2rem;
-    padding-bottom: 2rem;
-    width: 60%;
-    margin-left: auto;
-    margin-right: auto;
-}
+
 
 .content1 button{
     display: flex;
     margin-left: auto;
     margin-right: auto;
+}
+.content3{
+    text-align: center;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+.pop{
+    color: rgb(76, 74, 74);
+    width: 100%;
+    margin-bottom: 1rem;
+}
+@media (max-width:1600px){
+    .btn{
+        background-color: green;
+        color: #ffff;
+        font-size: 10px;
+    }
+    .content{
+        display: grid;
+        grid-template-columns: 30% auto auto;
+        justify-content: center;
+        gap: 10px;
+    }
+    .pop{
+        color: rgb(76, 74, 74);
+        width: 88%;
+        margin-bottom: 2.4rem;
+    }
+}
+@media (max-width:540px){
+    .content{
+        display: grid;
+        grid-template-columns: auto auto auto;
+        justify-content: center;
+        gap: 10px;
+    }
 }
