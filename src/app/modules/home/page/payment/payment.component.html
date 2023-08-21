@@ -20,7 +20,7 @@
   </div>
 
    <div class="tokeninp-sec">Enter the number of individual tokens for purchase
-     <input type="number" min='0' oninput="validity.valid||(value='');" [(ngModel)]="token_num" (keyup)="creditOrder()" class="ipt-box" name="token" [disabled]="readonly">
+     <input type="number" min='0' oninput="validity.valid||(value='');" [(ngModel)]="token_num" (keyup)="creditOrder()" (focusout)="creditOrder()" class="ipt-box" name="token" [disabled]="readonly">
    </div>
    <div class="tokentxt-sec">You have chosen <span class="num-clr">{{token_num}}</span> Tokens</div>
 </div>
